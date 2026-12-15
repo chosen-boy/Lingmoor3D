@@ -104,7 +104,7 @@ sudo make install
 lm_camera_info
 # 期望输出：
 #   SDK version : 1.0.0
-#   Device      : LingMou 3D (SC132GS x2)
+#   Device      : LingMou 3D (IMX219 x2)
 #   Left  node  : /dev/video0
 #   Right node  : /dev/video2
 #   Calib file  : /opt/lingmou/calib/stereo_calib.yaml

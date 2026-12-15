@@ -2,6 +2,9 @@
 
 所有示例随 SDK 一起分发，源码位于 `lingmou-sdk/examples/`。运行前请先完成 [相机标定](calibration.md)，确保 `/opt/lingmou/calib/stereo_calib.yaml` 存在。
 
+!!! note "分辨率说明"
+    示例按 SC132GS 的 `1280×1080` 编写。使用默认 **IMX219** 时，请把代码里的 `width=1280, height=1080` 改为 `1920×1080`（或 `3280×2464`），并同步重新标定。
+
 ## 示例清单
 
 | 目录 | 语言 | 说明 | 依赖 |

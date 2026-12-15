@@ -7,9 +7,9 @@
 ![灵眸双目相机系统框图](assets/images/system-arch.svg){ .doc-figure }
 
 ```
-左目 SC132GS ─┐                        ┌─→ /image_left_raw   ─┐
+左目传感器  ─┐                        ┌─→ /image_left_raw   ─┐
               ├─ MIPI CSI-2 (4-lane) ──┤                      ├─→ 双目匹配(BPU) ─→ 深度图 ─→ 点云
-右目 SC132GS ─┘         ↓              └─→ /image_right_raw  ─┘         ↑
+右目传感器  ─┘         ↓              └─→ /image_right_raw  ─┘         ↑
                    RDK X5 ISP                                     标定文件 stereo_calib.yaml
                         ↓
                    IMU (选配) ─→ /imu/data ──────────────────→ VIO / SLAM 融合

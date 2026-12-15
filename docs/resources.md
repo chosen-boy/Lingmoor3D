@@ -20,7 +20,8 @@
 | 原理图 | 相机模组完整原理图（PDF） | <span class="tbd">待上传</span> |
 | PCB 封装 | 连接器与安装孔封装（Altium / KiCad） | <span class="tbd">待上传</span> |
 | 引脚定义表 | 30 Pin FPC 完整信号定义（Excel） | <span class="tbd">待上传</span> |
-| SC132GS Datasheet | 图像传感器原厂手册 | 联系技术支持获取 |
+| IMX219 Datasheet | 默认传感器原厂手册 | 联系技术支持获取 |
+| SC132GS Datasheet | 可选传感器原厂手册 | 联系技术支持获取 |
 | ICM42688-P Datasheet | IMU 原厂手册 | 联系技术支持获取 |
 
 ## 软件与代码
@@ -60,4 +61,4 @@
 
 | 文档版本 | 适用产品 | 适用 SDK | 说明 |
 | --- | --- | --- | --- |
-| V1.0 | LM-3D / LM-3D-IR / LM-3D-KIT / LM-3D-DK | 1.0.x | 首个公开发布版本 |
+| V1.0 | LM-3D / LM-3D-GS / LM-3D-KIT / LM-3D-DK | 1.0.x | 首个公开发布版本 |

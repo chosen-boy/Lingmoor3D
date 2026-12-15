@@ -127,7 +127,7 @@ ros2 launch lingmou_camera stereo.launch.py \
 
 ## I²C 寄存器
 
-传感器 SCCB 地址 `0x30`（7 位）。以下为常用寄存器，写入需通过 SDK 或 `lm_i2c_write()` 完成，**不建议**直接操作。
+传感器 SCCB 地址（7 位）：IMX219 为 `0x10`，SC132GS 为 `0x30`。下表以 SC132GS 为例，写入需通过 SDK 或 `lm_i2c_write()` 完成，**不建议**直接操作。
 
 | 寄存器 | 名称 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -144,7 +144,7 @@ ros2 launch lingmou_camera stereo.launch.py \
 | `0x3E01` | SYNC_DELAY | 0x00 | 触发到曝光的延时（行） |
 
 !!! note "寄存器以传感器手册为准"
-    上表为 SC132GS 常用寄存器摘要，完整定义请参阅随货《SC132GS Datasheet》。不同固件版本可能存在差异。
+    上表为 SC132GS 常用寄存器摘要；IMX219 的寄存器定义不同，请参阅对应《IMX219 Datasheet》。不同固件版本可能存在差异。
 
 ## 触发模式
 

@@ -54,12 +54,12 @@
     <text x="106" y="131" font-size="9.5" fill="#b98a5f">3.3 V 方波 / 主控</text>
 
     <rect x="40" y="170" width="132" height="42" rx="6" fill="#e8eef4" stroke="#6f8090" stroke-width="1.5"/>
-    <text x="106" y="188" fill="#2c3e50" font-weight="600">左目 SC132GS</text>
-    <text x="106" y="204" font-size="9.5" fill="#7a8a99">1280×1080 全局快门</text>
+    <text x="106" y="188" fill="#2c3e50" font-weight="600">左目传感器</text>
+    <text x="106" y="204" font-size="9.5" fill="#7a8a99">IMX219 / SC132GS</text>
 
     <rect x="40" y="226" width="132" height="42" rx="6" fill="#e8eef4" stroke="#6f8090" stroke-width="1.5"/>
-    <text x="106" y="244" fill="#2c3e50" font-weight="600">右目 SC132GS</text>
-    <text x="106" y="260" font-size="9.5" fill="#7a8a99">1280×1080 全局快门</text>
+    <text x="106" y="244" fill="#2c3e50" font-weight="600">右目传感器</text>
+    <text x="106" y="260" font-size="9.5" fill="#7a8a99">IMX219 / SC132GS</text>
 
     <rect x="40" y="300" width="132" height="42" rx="6" fill="#e8eef4" stroke="#6f8090" stroke-width="1.5" stroke-dasharray="4 3"/>
     <text x="106" y="318" fill="#2c3e50" font-weight="600">IMU（选配）</text>

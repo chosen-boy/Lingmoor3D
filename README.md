@@ -107,7 +107,7 @@ grep -rn "class=\"tbd\"" docs/
 ### 修改品牌色 / Logo
 
 - 品牌色：`docs/stylesheets/extra.css` 顶部的 `--lm-navy` / `--lm-teal`
-- Logo：替换 `docs/assets/images/logo.svg`（同时作为 favicon）
+- Logo / favicon：替换 `docs/assets/images/logo.png`（当前为灵鲛鲨鱼电路标，300×300 PNG）
 - 站点名称、公司名：`mkdocs.yml` 的 `site_name` / `copyright`
 
 ---
