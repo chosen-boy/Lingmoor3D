@@ -35,6 +35,8 @@ RDK_markdown/
 ├── requirements.txt            # Python 依赖
 ├── README.md                   # 本文件
 ├── build.bat / serve.bat       # Windows 一键构建 / 预览
+├── hooks/
+│   └── embed_markdown.py       # 构建钩子：把每页 Markdown 原文嵌入 HTML
 ├── docs/                       # 所有文档内容
 │   ├── index.md                # 产品简介（首页）
 │   ├── specifications.md       # 规格参数
@@ -53,9 +55,50 @@ RDK_markdown/
 │   ├── assets/
 │   │   ├── images/             # 图片（SVG 示意图 / 实拍图）
 │   │   └── files/              # 可下载文件（规格书 PDF、3D 模型等）
+│   ├── javascripts/
+│   │   └── lm-tools.js         # 「复制为 Markdown / 发给 AI」工具条
 │   └── stylesheets/extra.css   # 品牌样式
 └── site/                       # 构建产物（不纳入版本管理）
 ```
+
+---
+
+## 页面工具条：复制为 Markdown / 发给 AI
+
+每个页面右上角（标题上方）有两个按钮，效果与 Waveshare 文档站一致：
+
+| 按钮 | 行为 |
+| --- | --- |
+| **复制为 Markdown** | 把本页 Markdown **原文**复制到剪贴板（含表格、代码块、提示块），可直接粘贴到 AI 对话框或 Typora |
+| **发给 AI ▾** | 展开菜单选择 AI 工具（DeepSeek / Kimi / 豆包 / 腾讯元宝 / 通义千问 / 智谱清言 / ChatGPT），点击后自动复制「引导语 + 全文」并新开该工具页面，粘贴即可 |
+
+实现方式（纯前端，无额外插件）：
+
+- `hooks/embed_markdown.py`：构建时把每页的 Markdown 原文以 base64 写入隐藏节点 `#lm-md-source`
+- `docs/javascripts/lm-tools.js`：读取该节点，渲染按钮、处理复制与菜单；用 `document$` 订阅，兼容 Material 的 instant loading
+- 样式在 `docs/stylesheets/extra.css` 末尾的「页面工具条」段落
+
+### 修改 AI 工具列表
+
+编辑 `docs/javascripts/lm-tools.js` 顶部的 `AI_TOOLS` 数组即可，例如增加通义灵码：
+
+```js
+{ name: "通义灵码", url: "https://lingma.aliyun.com/" },
+```
+
+### 修改发给 AI 的引导语
+
+同文件顶部的 `PROMPT_HEAD`：
+
+```js
+var PROMPT_HEAD = "以下是我正在阅读的产品文档页面（Markdown 格式），请先阅读，再回答我的问题：\n\n";
+```
+
+### 注意
+
+- 剪贴板 API 需要 HTTPS 或 localhost；在 `file://` 或旧浏览器下会自动回退到 `execCommand("copy")`
+- 代码块右上角的「复制代码」按钮由 Material 主题自带（`content.code.copy`），**鼠标悬停**在代码块上才显示，不需要额外配置
+- 如果新增了页面但按钮没出现，检查该页是否有内容（空页面不会注入原文节点）
 
 ---
 

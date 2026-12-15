@@ -209,3 +209,162 @@
     display: none;
   }
 }
+
+/* ============================================================
+   页面工具条：复制为 Markdown / 发给 AI
+   ============================================================ */
+.lm-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.9rem;
+  flex-wrap: wrap;
+}
+
+.md-typeset .lm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #0b5c66;
+  background: #f2fafb;
+  border: 1px solid #c5e0e4;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  white-space: nowrap;
+}
+
+.md-typeset .lm-btn:hover {
+  background: #e2f4f6;
+  border-color: #8fcbd2;
+}
+
+.md-typeset .lm-btn:active {
+  transform: translateY(1px);
+}
+
+.md-typeset .lm-btn--primary {
+  color: #ffffff;
+  background: linear-gradient(90deg, #0b3c5d 0%, #0e7c86 100%);
+  border-color: #0e7c86;
+}
+
+.md-typeset .lm-btn--primary:hover {
+  background: linear-gradient(90deg, #0a3350 0%, #0c6e77 100%);
+  border-color: #0b6a73;
+}
+
+.lm-ai {
+  position: relative;
+}
+
+.lm-ai-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 168px;
+  padding: 0.25rem;
+  background: #ffffff;
+  border: 1px solid #d6dee8;
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(11, 60, 93, 0.16);
+  display: none;
+  z-index: 60;
+}
+
+.lm-ai.open .lm-ai-menu {
+  display: block;
+}
+
+.md-typeset .lm-ai-menu button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.38rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-align: left;
+  color: #2c3e50;
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.md-typeset .lm-ai-menu button:hover {
+  background: #eef7f8;
+  color: #0b5c66;
+}
+
+.lm-ai-hint {
+  margin-top: 0.2rem;
+  padding: 0.3rem 0.6rem 0.25rem;
+  font-size: 0.58rem;
+  line-height: 1.5;
+  color: #8a97a3;
+  border-top: 1px solid #eef2f6;
+}
+
+#lm-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  transform: translateX(-50%) translateY(10px);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.7rem;
+  color: #ffffff;
+  background: rgba(11, 60, 93, 0.94);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(11, 60, 93, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 100;
+}
+
+#lm-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 深色模式 */
+[data-md-color-scheme="slate"] .md-typeset .lm-btn {
+  color: #9fd7de;
+  background: #16262f;
+  border-color: #2b4b57;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .lm-btn:hover {
+  background: #1c323d;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .lm-btn--primary {
+  color: #ffffff;
+  background: linear-gradient(90deg, #0e5f6e 0%, #0e7c86 100%);
+  border-color: #0e7c86;
+}
+
+[data-md-color-scheme="slate"] .lm-ai-menu {
+  background: #17242d;
+  border-color: #2b3f4c;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .lm-ai-menu button {
+  color: #cfe0e8;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .lm-ai-menu button:hover {
+  background: #1f3340;
+  color: #ffffff;
+}
+
+[data-md-color-scheme="slate"] .lm-ai-hint {
+  color: #8fa3b5;
+  border-top-color: #24363f;
+}

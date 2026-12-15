@@ -56,6 +56,20 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+extra_javascript:
+  - javascripts/lm-tools.js
+
+# 构建钩子：把每页 Markdown 原文嵌入 HTML，供「复制为 Markdown / 发给 AI」使用
+hooks:
+  - hooks/embed_markdown.py
+
+extra_javascript:
+  - javascripts/lm-tools.js
+
+# 构建钩子：把每页 Markdown 原文嵌入 HTML，供「复制为 Markdown / 发给 AI」使用
+hooks:
+  - hooks/embed_markdown.py
+
 extra:
   generator: false
   social:
