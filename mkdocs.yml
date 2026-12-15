@@ -12,9 +12,9 @@ site_name: 灵眸双目相机文档
 site_description: 灵眸（LingMou）双目立体视觉相机 —— 基于 RDK X5 平台的双目相机产品文档
 site_author: 广州灵鲛科技有限公司
 # 部署到 Gitee Pages 后，把下面地址改成你的实际地址
-site_url: https://your-name.gitee.io/lingmou-docs/
-repo_name: lingjiao/lingmou-docs
-repo_url: https://gitee.com/your-name/lingmou-docs
+site_url: https://sandwiched-milk-candy.gitee.io/lingmoor3-d/
+repo_name: sandwiched-milk-candy/lingmoor3-d
+repo_url: https://gitee.com/sandwiched-milk-candy/lingmoor3-d
 edit_uri: edit/master/docs/
 copyright: Copyright &copy; 2026 广州灵鲛科技有限公司 · 灵眸 LingMou
 
@@ -76,6 +76,10 @@ markdown_extensions:
   - toc:
       permalink: "#"
       toc_depth: 3
+      # 关键：启用 Unicode slugify，否则中文标题的锚点会退化成 _1 / _2
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.tabbed:

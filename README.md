@@ -129,7 +129,7 @@ grep -rn "class=\"tbd\"" docs/
 | `docs/resources.md` | 所有下载链接 | 上传文件到 `docs/assets/files/` 后改为真实链接 |
 | `docs/support.md` | 电话、企业微信、地址 | 联系方式 |
 | `docs/index.md` 底部 | 文档反馈问卷链接 | 腾讯问卷地址 |
-| `docs/*.md` | Gitee 仓库地址（`lingjiao/lingmou-sdk`） | 实际仓库路径 |
+| `docs/*.md` | SDK 仓库地址（`sandwiched-milk-candy/lingmou-sdk`） | SDK 仓库建好后改为真实路径 |
 
 ---
 
@@ -138,28 +138,35 @@ grep -rn "class=\"tbd\"" docs/
 ### 方式一：Gitee Pages（最简单）
 
 ```bash
-# 1. 在 Gitee 新建仓库 lingmou-docs（不要勾选初始化 README）
-git init
+# 1. 提交源码
 git add .
-git commit -m "docs: 灵眸双目相机文档站首版"
-git remote add origin https://gitee.com/<你的用户名>/lingmou-docs.git
-git push -u origin master
+git commit -m "docs: 更新文档"
+git push origin master
 
 # 2. 构建静态文件
 mkdocs build
 
-# 3. 把 site/ 目录内容推到 gh-pages 分支
+# 3. 把 site/ 内容推到 pages 分支
 cd site
 git init
 git add .
 git commit -m "build: 站点构建"
-git push -f https://gitee.com/<你的用户名>/lingmou-docs.git master:gh-pages
+git push -f git@gitee.com:sandwiched-milk-candy/lingmoor3-d.git master:pages
 ```
 
-然后在 Gitee 仓库页面 → **服务** → **Gitee Pages** → 部署分支选 `gh-pages` → 启动。
+然后在 Gitee 仓库页面 → **服务** → **Gitee Pages** → 部署分支选 `pages` → 启动。
+访问地址：<https://sandwiched-milk-candy.gitee.io/lingmoor3-d/>
 
 !!! warning "Gitee Pages 说明"
-    Gitee Pages 服务政策时有调整，部分账号需实名认证或已停止新开通。若无法开启，请使用方式二或方式三。
+    免费版 Gitee Pages 已停止新开通，部分账号「服务」里没有这个入口。如果找不到，请用方式二或方式三，或直接看下面的「不部署也能看」。
+
+### 不部署也能看
+
+Gitee 网页会自动渲染仓库里的 Markdown，即使不开 Pages 也能阅读：
+
+- 仓库首页：`README.md`（本文件）
+- 文档入口：<https://gitee.com/sandwiched-milk-candy/lingmoor3-d/blob/master/docs/index.md>
+- 图片、相对链接在 Gitee 网页上均可正常显示
 
 ### 方式二：Gitee Go 自动构建（推荐团队使用）
 
@@ -181,15 +188,15 @@ jobs:
           python-version: '3.10'
       - run: pip install -r requirements.txt
       - run: mkdocs build --strict
-      - name: 推送到 gh-pages
+      - name: 推送到 pages 分支
         run: |
           cd site
           git init
           git config user.name "ci-bot"
-          git config user.email "ci@lingjiao.com"
+          git config user.email "ci-bot@example.com"
           git add .
           git commit -m "auto build"
-          git push -f https://oauth2:${{ secrets.GITEE_TOKEN }}@gitee.com/${{ github.repository }}.git master:gh-pages
+          git push -f https://oauth2:${{ secrets.GITEE_TOKEN }}@gitee.com/sandwiched-milk-candy/lingmoor3-d.git master:pages
 ```
 
 需要在仓库 **设置 → 私密仓库令牌** 中添加 `GITEE_TOKEN`。
@@ -207,8 +214,8 @@ Nginx 配置示例：
 ```nginx
 server {
     listen 80;
-    server_name docs.lingjiao.com;
-    root /var/www/lingmou-docs/site;
+    server_name docs.example.com;
+    root /var/www/lingmoor3-d/site;
     index index.html;
 
     location / {

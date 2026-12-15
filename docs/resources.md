@@ -27,14 +27,14 @@
 
 | 资源 | 地址 | 说明 |
 | --- | --- | --- |
-| 灵眸 SDK | `https://gitee.com/lingjiao/lingmou-sdk` | C / C++ / Python SDK 与示例 |
-| ROS 2 功能包 | `https://gitee.com/lingjiao/lingmou_ros2` | `lingmou_camera` 节点 |
+| 灵眸 SDK | `https://gitee.com/sandwiched-milk-candy/lingmou-sdk`（待建） | C / C++ / Python SDK 与示例 |
+| ROS 2 功能包 | `https://gitee.com/sandwiched-milk-candy/lingmou_ros2`（待建） | `lingmou_camera` 节点 |
 | 出厂镜像 | 联系技术支持获取 | 预装驱动与示例的 RDK X5 镜像 |
 | 标定工具 | `lingmou-sdk/tools/calibrate.py` | 双目标定脚本 |
-| 问题反馈 | `https://gitee.com/lingjiao/lingmou-docs/issues` | Bug 与文档纠错 |
+| 问题反馈 | `https://gitee.com/sandwiched-milk-candy/lingmoor3-d/issues` | Bug 与文档纠错 |
 
 !!! note "仓库地址说明"
-    上表中的 Gitee 地址为占位示例，正式仓库创建后请在本页与 `mkdocs.yml` 的 `repo_url` 中同步修改。
+    文档仓库为 <https://gitee.com/sandwiched-milk-candy/lingmoor3-d>。SDK 与 ROS 2 功能包仓库尚未创建，表中地址为预留路径，创建后请在本页同步修改。
 
 ## 第三方参考资料
 

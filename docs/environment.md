@@ -86,7 +86,7 @@ ros2 topic list
 
 ```bash
 # 从 Gitee 克隆（示例仓库地址，正式地址见《相关资料》）
-git clone https://gitee.com/lingjiao/lingmou-sdk.git
+git clone https://gitee.com/sandwiched-milk-candy/lingmou-sdk.git   # 仓库待建，暂可用随货 U 盘中的 sdk/ 目录
 cd lingmou-sdk
 
 # Python 依赖
