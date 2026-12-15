@@ -11,11 +11,11 @@
 site_name: 灵眸双目相机文档
 site_description: 灵眸（LingMou）双目立体视觉相机 —— 基于 RDK X5 平台的双目相机产品文档
 site_author: 广州灵鲛科技有限公司
-# 部署到 Gitee Pages 后，把下面地址改成你的实际地址
-site_url: https://sandwiched-milk-candy.gitee.io/lingmoor3-d/
-repo_name: sandwiched-milk-candy/lingmoor3-d
-repo_url: https://gitee.com/sandwiched-milk-candy/lingmoor3-d
-edit_uri: edit/master/docs/
+# 部署到 GitHub Pages 后，把下面地址改成你的实际地址
+site_url: https://chosen-boy.github.io/Lingmoor3D/
+repo_name: chosen-boy/Lingmoor3D
+repo_url: https://github.com/chosen-boy/Lingmoor3D
+edit_uri: edit/main/docs/
 copyright: Copyright &copy; 2026 广州灵鲛科技有限公司 · 灵眸 LingMou
 
 theme:
@@ -24,7 +24,7 @@ theme:
   logo: assets/images/logo.png
   favicon: assets/images/logo.png
   icon:
-    repo: fontawesome/brands/git
+    repo: fontawesome/brands/github
   features:
     - navigation.instant
     - navigation.tracking

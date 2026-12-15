@@ -165,7 +165,7 @@ grep -rn "class=\"tbd\"" docs/
 
 | 位置 | 内容 | 说明 |
 | --- | --- | --- |
-| `mkdocs.yml` | `site_url`、`repo_url` | Gitee 仓库地址 |
+| `mkdocs.yml` | `site_url`、`repo_url` | GitHub 仓库地址 |
 | `docs/index.md` | 型号命名（LM-3D 等） | 按实际产品线调整 |
 | `docs/index.md` | 外形尺寸、安装孔距、重量 | 机械参数 |
 | `docs/specifications.md` | 功耗、重量、认证 | 电气与环境参数 |
@@ -180,73 +180,68 @@ grep -rn "class=\"tbd\"" docs/
 
 ---
 
-## 部署到 Gitee
+## 部署到 GitHub Pages
 
-### 方式一：Gitee Pages（最简单）
+仓库地址：<https://github.com/chosen-boy/Lingmoor3D>，`main` 分支放源码，`gh-pages` 分支放 `site/` 构建产物。
+
+### 方式一：手动推送 gh-pages（最简单）
 
 ```bash
-# 1. 提交源码
+# 1. 提交源码并推送到 main
 git add .
 git commit -m "docs: 更新文档"
-git push origin master
+git push origin master:main
 
 # 2. 构建静态文件
-mkdocs build
+mkdocs build --strict
 
-# 3. 把 site/ 内容推到 pages 分支
-cd site
+# 3. 把 site/ 内容推到 gh-pages 分支
+# 注意：mkdocs build 会清空 site/，site/.git 无法保留，需在临时目录初始化仓库
+rm -rf /tmp/lm_pages && mkdir -p /tmp/lm_pages && cp -r site/. /tmp/lm_pages/
+cd /tmp/lm_pages
 git init
-git add .
+git add -A
 git commit -m "build: 站点构建"
-git push -f git@gitee.com:sandwiched-milk-candy/lingmoor3-d.git master:pages
+git push -f git@github.com:chosen-boy/Lingmoor3D.git HEAD:gh-pages
 ```
 
-然后在 Gitee 仓库页面 → **服务** → **Gitee Pages** → 部署分支选 `pages` → 启动。
-访问地址：<https://sandwiched-milk-candy.gitee.io/lingmoor3-d/>
+然后在 GitHub 仓库页面 → **Settings → Pages**：
+- **Source** 选 `Deploy from a branch`
+- **Branch** 选 `gh-pages` / `(root)` → **Save**
 
-!!! warning "Gitee Pages 说明"
-    免费版 Gitee Pages 已停止新开通，部分账号「服务」里没有这个入口。如果找不到，请用方式二或方式三，或直接看下面的「不部署也能看」。
+访问地址：<https://chosen-boy.github.io/Lingmoor3D/>
 
-### 不部署也能看
+!!! warning "关于 site/.git"
+    `mkdocs build` 每次都会清空 `site/` 目录，在 `site/` 内初始化的 `.git` 会被删除。构建产物请在临时目录提交后再推送到 `gh-pages`，或改用下面的 GitHub Actions 自动构建。
 
-Gitee 网页会自动渲染仓库里的 Markdown，即使不开 Pages 也能阅读：
+### 方式二：GitHub Actions 自动构建（推荐团队使用）
 
-- 仓库首页：`README.md`（本文件）
-- 文档入口：<https://gitee.com/sandwiched-milk-candy/lingmoor3-d/blob/master/docs/index.md>
-- 图片、相对链接在 Gitee 网页上均可正常显示
-
-### 方式二：Gitee Go 自动构建（推荐团队使用）
-
-在仓库根目录新建 `.gitee/workflows/deploy.yml`：
+在仓库根目录新建 `.github/workflows/deploy.yml`，推送到 `main` 后自动构建并发布到 `gh-pages`：
 
 ```yaml
 name: docs
 on:
   push:
-    branches: [master]
+    branches: [main]
+
+permissions:
+  contents: write
 
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: mkdocs build --strict
-      - name: 推送到 pages 分支
-        run: |
-          cd site
-          git init
-          git config user.name "ci-bot"
-          git config user.email "ci-bot@example.com"
-          git add .
-          git commit -m "auto build"
-          git push -f https://oauth2:${{ secrets.GITEE_TOKEN }}@gitee.com/sandwiched-milk-candy/lingmoor3-d.git master:pages
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
 ```
-
-需要在仓库 **设置 → 私密仓库令牌** 中添加 `GITEE_TOKEN`。
 
 ### 方式三：任意静态托管
 

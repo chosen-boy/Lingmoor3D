@@ -8,7 +8,7 @@
 | 销售咨询 | <sales@lingjiao.com> | 报价、批量采购、定制 | 1 个工作日 |
 | 电话 | <span class="tbd">待填写</span> | 紧急问题 | 工作日 9:00–18:00 |
 | 企业微信 | <span class="tbd">待填写</span> | 快速沟通 | 工作日 |
-| 开发者社区 | <https://gitee.com/sandwiched-milk-candy/lingmoor3-d/issues> | Bug、文档纠错 | 2 个工作日 |
+| 开发者社区 | <https://github.com/chosen-boy/Lingmoor3D/issues> | Bug、文档纠错 | 2 个工作日 |
 | 公司地址 | 广东省广州市 <span class="tbd">待填写</span> | 拜访、返修寄送 | — |
 
 !!! note "提交问题时请附上"

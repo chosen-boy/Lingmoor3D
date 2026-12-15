@@ -35,11 +35,11 @@
 | 网页标定工具 | `~/lings_ws/src/calib_web.py`、`run_calib_web.sh` | 采集标定图对并打包下载（端口 5000） |
 | 诊断脚本 | `~/lings_ws/src/diag_stereo.sh`、`check_stereo_ts_sync.py` | 只读排查话题 / QoS / 时间同步 |
 | 出厂镜像 | 联系技术支持获取 | 预装 `~/lings_ws`、nginx 与自启动配置的 RDK X5 镜像 |
-| 文档仓库 | <https://gitee.com/sandwiched-milk-candy/lingmoor3-d> | 本文档站源码，欢迎提 Issue 纠错 |
-| 问题反馈 | <https://gitee.com/sandwiched-milk-candy/lingmoor3-d/issues> | Bug 与文档纠错 |
+| 文档仓库 | <https://github.com/chosen-boy/Lingmoor3D> | 本文档站源码，欢迎提 Issue 纠错 |
+| 问题反馈 | <https://github.com/chosen-boy/Lingmoor3D/issues> | Bug 与文档纠错 |
 
 !!! note "代码仓库说明"
-    文档仓库为 <https://gitee.com/sandwiched-milk-candy/lingmoor3-d>，功能代码仓库为 <https://gitee.com/sandwiched-milk-candy/lings_ws>。板端默认部署路径 `~/lings_ws`。
+    文档仓库为 <https://github.com/chosen-boy/Lingmoor3D>，功能代码仓库为 <https://gitee.com/sandwiched-milk-candy/lings_ws>。板端默认部署路径 `~/lings_ws`。
 
 ## 第三方参考资料
 
