@@ -1,39 +1,244 @@
-# Lingmoor3D
+# 灵眸双目相机 · 产品文档站
 
-#### 介绍
-{**以下是 Gitee 平台说明，您可以替换此简介**
-Gitee 是 OSCHINA 推出的基于 Git 的代码托管平台（同时支持 SVN）。专为开发者提供稳定、高效、安全的云端软件开发协作平台
-无论是个人、团队、或是企业，都能够用 Gitee 实现代码托管、项目管理、协作开发。企业项目请看 [https://gitee.com/enterprises](https://gitee.com/enterprises)}
+广州灵鲛科技有限公司 · 灵眸（LingMou）系列双目立体视觉相机官方文档。
 
-#### 软件架构
-软件架构说明
+本站基于 **MkDocs + Material for MkDocs** 构建，纯 Markdown 编写，可托管到 Gitee Pages / GitHub Pages / 任意静态服务器。
 
+---
 
-#### 安装教程
+## 快速开始
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+```bash
+# 1. 安装依赖（建议使用虚拟环境）
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 
-#### 使用说明
+# 2. 本地预览（带热重载，改完 md 自动刷新）
+mkdocs serve
+# 浏览器打开 http://127.0.0.1:8000
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+# 3. 构建静态站点
+mkdocs build
+# 产物在 site/ 目录
+```
 
-#### 参与贡献
+Windows 用户可直接双击 `build.bat`（构建）或 `serve.bat`（预览）。
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+---
 
+## 目录结构
 
-#### 特技
+```
+RDK_markdown/
+├── mkdocs.yml                  # 站点配置（导航、主题、插件）
+├── requirements.txt            # Python 依赖
+├── README.md                   # 本文件
+├── build.bat / serve.bat       # Windows 一键构建 / 预览
+├── docs/                       # 所有文档内容
+│   ├── index.md                # 产品简介（首页）
+│   ├── specifications.md       # 规格参数
+│   ├── install.md              # 安装连接
+│   ├── quick-start.md          # 快速开始
+│   ├── environment.md          # 开发环境搭建
+│   ├── calibration.md          # 相机标定
+│   ├── depth.md                # 深度感知与点云
+│   ├── examples.md             # 示例代码
+│   ├── api.md                  # API 参考
+│   ├── flashing.md             # 系统镜像烧录
+│   ├── resources.md            # 相关资料下载
+│   ├── faq.md                  # 产品 FAQ
+│   ├── support.md              # 技术支持
+│   ├── changelog.md            # 更新日志
+│   ├── assets/
+│   │   ├── images/             # 图片（SVG 示意图 / 实拍图）
+│   │   └── files/              # 可下载文件（规格书 PDF、3D 模型等）
+│   └── stylesheets/extra.css   # 品牌样式
+└── site/                       # 构建产物（不纳入版本管理）
+```
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+---
+
+## 如何编辑内容
+
+### 修改文字
+
+直接用任意编辑器打开 `docs/*.md`，改完保存即可（`mkdocs serve` 会自动刷新）。
+
+### 新增一个页面
+
+1. 在 `docs/` 下新建 `xxx.md`
+2. 在 `mkdocs.yml` 的 `nav:` 中加入一行：
+
+```yaml
+nav:
+  - 产品简介: index.md
+  - 你的新页面: xxx.md
+```
+
+### 替换图片
+
+1. 把图片放到 `docs/assets/images/`，建议命名 `模块-用途.svg/png`，例如 `hardware-overview.png`
+2. 在 Markdown 中引用（**相对 `docs/` 的路径**）：
+
+```markdown
+![灵眸双目相机板载资源](assets/images/hardware-overview.png){ .doc-figure }
+```
+
+`{ .doc-figure }` 会应用统一边框与居中样式；产品主图用 `{ .product-hero }`。
+
+!!! tip "实拍图建议"
+    产品图建议 1600 px 宽、白底或浅灰底、45° 视角；接口标注图建议在图上用 1~12 的编号，与正文列表一一对应（与 Waveshare 文档风格一致）。
+
+### 标注“待确认”的内容
+
+文中所有需要你填写的参数都用橙色虚线标签标出：
+
+```markdown
+| 重量 | <span class="tbd">待确认</span> g |
+```
+
+全部找出：
+
+```bash
+grep -rn "class=\"tbd\"" docs/
+```
+
+### 修改品牌色 / Logo
+
+- 品牌色：`docs/stylesheets/extra.css` 顶部的 `--lm-navy` / `--lm-teal`
+- Logo：替换 `docs/assets/images/logo.svg`（同时作为 favicon）
+- 站点名称、公司名：`mkdocs.yml` 的 `site_name` / `copyright`
+
+---
+
+## 需要你确认并填写的内容清单
+
+以下是初稿中的占位项，建议上线前逐项补齐（可直接搜索定位）：
+
+| 位置 | 内容 | 说明 |
+| --- | --- | --- |
+| `mkdocs.yml` | `site_url`、`repo_url` | Gitee 仓库地址 |
+| `docs/index.md` | 型号命名（LM-S80 等） | 按实际产品线调整 |
+| `docs/index.md` | 外形尺寸、安装孔距、重量 | 机械参数 |
+| `docs/specifications.md` | 功耗、重量、认证 | 电气与环境参数 |
+| `docs/specifications.md` | 分辨率模式表 | 以实际固件支持的模式为准 |
+| `docs/specifications.md` | 测距性能表 | 按实测数据修正 |
+| `docs/index.md` | 30 Pin 引脚表 | **必须**按实际原理图核对 |
+| `docs/depth.md` | BPU 占用率、内存占用 | 实测数据 |
+| `docs/resources.md` | 所有下载链接 | 上传文件到 `docs/assets/files/` 后改为真实链接 |
+| `docs/support.md` | 电话、企业微信、地址 | 联系方式 |
+| `docs/index.md` 底部 | 文档反馈问卷链接 | 腾讯问卷地址 |
+| `docs/*.md` | Gitee 仓库地址（`lingjiao/lingmou-sdk`） | 实际仓库路径 |
+
+---
+
+## 部署到 Gitee
+
+### 方式一：Gitee Pages（最简单）
+
+```bash
+# 1. 在 Gitee 新建仓库 lingmou-docs（不要勾选初始化 README）
+git init
+git add .
+git commit -m "docs: 灵眸双目相机文档站首版"
+git remote add origin https://gitee.com/<你的用户名>/lingmou-docs.git
+git push -u origin master
+
+# 2. 构建静态文件
+mkdocs build
+
+# 3. 把 site/ 目录内容推到 gh-pages 分支
+cd site
+git init
+git add .
+git commit -m "build: 站点构建"
+git push -f https://gitee.com/<你的用户名>/lingmou-docs.git master:gh-pages
+```
+
+然后在 Gitee 仓库页面 → **服务** → **Gitee Pages** → 部署分支选 `gh-pages` → 启动。
+
+!!! warning "Gitee Pages 说明"
+    Gitee Pages 服务政策时有调整，部分账号需实名认证或已停止新开通。若无法开启，请使用方式二或方式三。
+
+### 方式二：Gitee Go 自动构建（推荐团队使用）
+
+在仓库根目录新建 `.gitee/workflows/deploy.yml`：
+
+```yaml
+name: docs
+on:
+  push:
+    branches: [master]
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict
+      - name: 推送到 gh-pages
+        run: |
+          cd site
+          git init
+          git config user.name "ci-bot"
+          git config user.email "ci@lingjiao.com"
+          git add .
+          git commit -m "auto build"
+          git push -f https://oauth2:${{ secrets.GITEE_TOKEN }}@gitee.com/${{ github.repository }}.git master:gh-pages
+```
+
+需要在仓库 **设置 → 私密仓库令牌** 中添加 `GITEE_TOKEN`。
+
+### 方式三：任意静态托管
+
+`mkdocs build` 产出的 `site/` 是纯静态文件，可直接放到：
+
+- 公司自有服务器（Nginx 指向 `site/` 目录）
+- 阿里云 OSS / 腾讯云 COS（开启静态网站托管）
+- Netlify / Vercel / Cloudflare Pages
+
+Nginx 配置示例：
+
+```nginx
+server {
+    listen 80;
+    server_name docs.lingjiao.com;
+    root /var/www/lingmou-docs/site;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ $uri.html =404;
+    }
+}
+```
+
+---
+
+## 写作约定
+
+为保持全站风格统一，新增内容请遵循：
+
+| 项目 | 约定 |
+| --- | --- |
+| 标题层级 | 页面唯一 `#` 一级标题；正文用 `##` / `###` |
+| 表格 | 参数类内容一律用表格，不要用列表罗列 |
+| 提示块 | 注意事项用 `!!! warning`，技巧用 `!!! tip`，补充说明用 `!!! note` |
+| 代码块 | 必须标注语言（`bash` / `python` / `cpp` / `yaml`） |
+| 命令 | 只写可直接执行的命令，不要写 `<待填>` 之外的占位符 |
+| 图片 | 统一放 `docs/assets/images/`，文件名用英文短横线 |
+| 单位 | 距离用 mm / m，角度用 °，温度用 ℃，频率用 Hz |
+| 链接 | 站内链接用相对路径 `xxx.md`，不要写绝对 URL |
+
+---
+
+## 许可
+
+- 文档内容：CC BY-NC-SA 4.0
+- 示例代码：Apache-2.0
+
+© 2026 广州灵鲛科技有限公司

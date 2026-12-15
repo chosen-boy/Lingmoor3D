@@ -1,0 +1,109 @@
+# ============================================================
+#  灵眸双目相机 · 产品文档站配置
+#  广州灵鲛科技有限公司  (Guangzhou Lingjiao Technology Co., Ltd.)
+# ------------------------------------------------------------
+#  修改说明：
+#    - site_name / site_url / copyright 请按实际情况填写
+#    - nav 决定左侧导航顺序，增删页面时同步修改 nav
+#    - 所有页面文件位于 docs/ 目录下，文件名即 URL（去掉 .md）
+# ============================================================
+
+site_name: 灵眸双目相机文档
+site_description: 灵眸（LingMou）双目立体视觉相机 —— 基于 RDK X5 平台的双目相机产品文档
+site_author: 广州灵鲛科技有限公司
+# 部署到 Gitee Pages 后，把下面地址改成你的实际地址
+site_url: https://your-name.gitee.io/lingmou-docs/
+repo_name: lingjiao/lingmou-docs
+repo_url: https://gitee.com/your-name/lingmou-docs
+edit_uri: edit/master/docs/
+copyright: Copyright &copy; 2026 广州灵鲛科技有限公司 · 灵眸 LingMou
+
+theme:
+  name: material
+  language: zh
+  logo: assets/images/logo.svg
+  favicon: assets/images/logo.svg
+  icon:
+    repo: fontawesome/brands/git
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - navigation.sections
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://www.lingjiao.com
+      name: 广州灵鲛科技有限公司官网
+    - icon: fontawesome/solid/envelope
+      link: mailto:support@lingjiao.com
+      name: 技术支持邮箱
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc:
+      permalink: "#"
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.caret
+  - pymdownx.mark
+  - pymdownx.tilde
+  - pymdownx.keys
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - 产品简介: index.md
+  - 规格参数: specifications.md
+  - 安装连接: install.md
+  - 快速开始: quick-start.md
+  - 开发环境搭建: environment.md
+  - 相机标定: calibration.md
+  - 深度感知与点云: depth.md
+  - 示例代码: examples.md
+  - API 参考: api.md
+  - 系统镜像烧录: flashing.md
+  - 相关资料: resources.md
+  - 产品 FAQ: faq.md
+  - 技术支持: support.md
+  - 更新日志: changelog.md
