@@ -1,11 +1,11 @@
 # 相机标定
 
-双目相机的深度精度**几乎完全取决于标定质量**。灵眸 3D 出厂已完成标定并随货提供 `stereo_calib.yaml`，但下列情况需要重新标定：
+双目相机的深度精度**几乎完全取决于标定质量**。灵眸 3D 出厂已完成标定，标定文件随工作空间放在 `~/lings_ws/src/hobot_mipi_cam/config/x5/`，由启动项通过 `stereo_calib_file_path` 指定。下列情况需要重新标定：
 
 - 拆卸或更换过镜头、改变了基线
 - 相机经历过跌落、强振动或高低温循环
 - 深度图整体偏斜、同一平面测距值不一致
-- 更换了分辨率模式（部分参数需重新拟合）
+- 更换了分辨率模式（内参与分辨率绑定）
 
 ## 标定原理
 
@@ -13,16 +13,30 @@
 
 | 参数 | 含义 | 输出 |
 | --- | --- | --- |
-| 内参 <i>K</i>、畸变 <i>D</i> | 单目焦距、主点、径向 / 切向畸变 | 左右目各一组 |
-| 外参 <i>R</i>、<i>T</i> | 右目相对左目的旋转与平移 | 一组，平移向量的模即基线 |
+| 内参 `intrinsics`、畸变 `distortion_coeffs` | 单目焦距、主点、径向畸变 | 左右目各一组 |
+| 外参 `T_cn_cnm1` | 右目相对左目的旋转与平移（4×4） | 一组，平移向量的模即基线 |
 
-标定后由 `stereoRectify` 生成极线校正映射，使左右目图像同名点位于同一水平行，此时视差 <b>d = x<sub>L</sub> − x<sub>R</sub></b>，深度 <b>Z = f · B / d</b>。
+极线校正后左右目同名点位于同一水平行，视差 `d = x_L − x_R`，深度 `Z = f · B / d`。
 
 ![双目测距原理](assets/images/stereo-principle.svg){ .doc-figure }
 
+## 标定文件与启动项的对应
+
+| 启动项 | 标定文件（`config/x5/` 下） |
+| --- | --- |
+| `imx219_1280_704_plus`（默认） | `imx219_1280x704_stereonet.yaml` |
+| `imx219_640x352` | `imx219_640x352_stereonet.yaml` |
+| `sc123_1280x704` | `sc123gs_1280_704_G.yaml` |
+| `sc123_640x352_160` | `sc123gs_640_352_G.yaml` |
+| `sc123_640x352_200` | `sc123gs_640_352_200_G.yaml` |
+| `run_stereo` | `sc123gs_640_352_G.yaml`（`calib_method=none` 时仅作 CameraInfo 参考） |
+
+!!! note "标定文件与相机一一对应"
+    标定文件与**具体这台相机**绑定，不能在不同相机之间混用。多台相机请按序列号区分备份，例如 `imx219_1280x704_stereonet_LM3D2601001.yaml`。
+
 ## 一、准备标定板
 
-推荐使用**棋盘格**（OpenCV 标准）：
+推荐使用 **OpenCV 标准棋盘格**：
 
 | 项目 | 建议值 |
 | --- | --- |
@@ -31,9 +45,23 @@
 | 材质 | 哑光相纸 / 铝板裱贴，**避免反光** |
 | 平整度 | 翘曲 < 1 mm，建议贴硬板 |
 
-标定板文件见 [相关资料](resources.md)（可直接 A3 打印，打印后**实测方格边长**并替换脚本中的 `SQUARE`）。
+标定板文件见 [相关资料](resources.md)。打印后**实测方格边长**并用于标定计算。
 
 ## 二、采集标定图像
+
+### 方式 A：网页标定程序（推荐）
+
+工作空间自带 `src/calib_web.py`，控制台可一键启停（端口 5000），订阅话题自动跟随本机身份（`/image_combine_raw<后缀>`）：
+
+1. 在控制台「附加服务」中启动 **网页标定**，或手动执行：
+
+   ```bash
+   source ~/lings_ws/src/lings_env.sh
+   bash ~/lings_ws/src/run_calib_web.sh
+   ```
+
+2. 浏览器打开 `http://<板子IP>:5000/`，页面显示实时拼接画面
+3. 把标定板放在画面中，按回车（或点「捕获」）保存一对图像；`/download` 可打包 zip 下载
 
 采集要求：
 
@@ -43,42 +71,16 @@
 - 标定板占画面 1/3 ~ 2/3，**必须完整可见**
 - 环境光均匀，避免过曝（棋盘格黑白交界处不能糊）
 
-采集脚本（按空格存一对，`q` 退出）：
+!!! tip "必须用当前启动项的分辨率采集"
+    标定文件与分辨率绑定。标定 `imx219_1280_704_plus` 时，采集到的拼接图是 1280 × 1408（上下各 1280 × 704），左右目各取 1280 × 704；不要用子码流的 1632 × 1232 去标主码流。
 
-```python
-import cv2, os, time
+### 方式 B：自定义采集脚本
 
-os.makedirs("pairs", exist_ok=True)
+若已有自己的取流程序，也可以直接保存左右目 PNG 对，命名如 `pairs/00_L.png`、`pairs/00_R.png`，再送入标定计算。
 
-def open_cam(dev):
-    pipe = (f"v4l2src device={dev} io-mode=dmabuf ! "
-            "video/x-raw,width=1280,height=1080,framerate=30/1 ! "
-            "videoconvert ! appsink")
-    return cv2.VideoCapture(pipe, cv2.CAP_GSTREAMER)
+## 三、计算标定参数
 
-left, right = open_cam("/dev/video0"), open_cam("/dev/video2")
-time.sleep(1.5)
-n = 0
-while True:
-    ok1, fl = left.read()
-    ok2, fr = right.read()
-    if not (ok1 and ok2):
-        break
-    cv2.imshow("left", fl)
-    cv2.imshow("right", fr)
-    key = cv2.waitKey(1) & 0xFF
-    if key == 32:                                  # 空格保存
-        cv2.imwrite(f"pairs/{n:02d}_L.png", fl)
-        cv2.imwrite(f"pairs/{n:02d}_R.png", fr)
-        print("已保存", n); n += 1
-    elif key == ord("q"):
-        break
-
-left.release(); right.release(); cv2.destroyAllWindows()
-print("共采集", n, "对")
-```
-
-## 三、执行标定
+可用 Kalibr 或 OpenCV `stereoCalibrate` 计算内参、畸变与 `T_cn_cnm1`。下面给出一份 OpenCV 计算脚本（棋盘格 9 × 6，方格边长按实测填写）：
 
 ```python
 import cv2, glob, numpy as np
@@ -108,11 +110,8 @@ for pl in sorted(glob.glob("pairs/*_L.png")):
 print("有效图像对:", len(obj_pts))
 assert len(obj_pts) >= 10, "有效图像对不足，请重新采集"
 
-# 单目标定
 rms1, K1, D1, _, _ = cv2.calibrateCamera(obj_pts, pts_l, size, None, None)
 rms2, K2, D2, _, _ = cv2.calibrateCamera(obj_pts, pts_r, size, None, None)
-
-# 双目标定（固定内参，只优化外参）
 rms, K1, D1, K2, D2, R, T, E, F = cv2.stereoCalibrate(
     obj_pts, pts_l, pts_r, K1, D1, K2, D2, size,
     flags=cv2.CALIB_FIX_INTRINSIC, criteria=criteria)
@@ -122,7 +121,6 @@ print(f"右目重投影误差 : {rms2:.4f} px")
 print(f"双目重投影误差 : {rms:.4f} px")
 print(f"基线长度       : {np.linalg.norm(T):.3f} mm")
 np.savez("stereo_calib.npz", K1=K1, D1=D1, K2=K2, D2=D2, R=R, T=T, size=size)
-print("已保存 stereo_calib.npz")
 ```
 
 ### 结果判定
@@ -133,99 +131,76 @@ print("已保存 stereo_calib.npz")
 | 基线长度偏差 | < 0.05 mm | < 0.15 mm | > 0.30 mm |
 | 左右目焦距差异 | < 0.3 % | < 1 % | > 2 % |
 
-## 四、标定文件格式
+## 四、写入标定文件
 
-将结果写入 `stereo_calib.yaml`，SDK 默认从 `/opt/lingmou/calib/stereo_calib.yaml` 读取：
+StereoNet 读取的是 **Kalibr 风格双目 YAML**，格式如下：
 
 ```yaml
-# 灵眸 3D 双目标定文件
-# 生成时间: 2026-01-01 10:00:00
-# 标定板  : 9x6, 20.0 mm
-image_width: 1280
-image_height: 1080
-baseline_mm: 80.012
-reprojection_error: 0.18
-
-left:
-  camera_matrix:
-    rows: 3
-    cols: 3
-    data: [568.21, 0.0, 639.42,
-           0.0, 568.05, 541.87,
-           0.0, 0.0, 1.0]
-  distortion_model: plumb_bob
-  distortion_coefficients:
-    rows: 1
-    cols: 5
-    data: [-0.31245, 0.10233, 0.00021, -0.00034, 0.0]
-
-right:
-  camera_matrix:
-    rows: 3
-    cols: 3
-    data: [567.98, 0.0, 638.91,
-           0.0, 567.80, 542.13,
-           0.0, 0.0, 1.0]
-  distortion_model: plumb_bob
-  distortion_coefficients:
-    rows: 1
-    cols: 5
-    data: [-0.31088, 0.09987, 0.00018, 0.00012, 0.0]
-
-# 右目相对左目的外参
-rotation:
-  rows: 3
-  cols: 3
-  data: [0.999998, 0.00124, -0.00101,
-         -0.00124, 0.999999, 0.00032,
-         0.00101, -0.00032, 1.0]
-translation:            # 单位 mm，指向右目
-  rows: 3
-  cols: 1
-  data: [-80.012, 0.041, 0.118]
+%YAML:1.0
+stereo0:
+  cam0:
+    cam_overlaps: [1]
+    camera_model: pinhole
+    distortion_model: equidistant
+    intrinsics: [fx, fy, cx, cy]
+    distortion_coeffs: [k1, k2, k3, k4]
+    resolution: [1280, 704]
+    rostopic: /cam0/image_raw
+  cam1:
+    T_cn_cnm1:
+      - [r00, r01, r02, tx]
+      - [r10, r11, r12, ty]
+      - [r20, r21, r22, tz]
+      - [0.0, 0.0, 0.0, 1.0]
+    cam_overlaps: [0]
+    camera_model: pinhole
+    distortion_model: equidistant
+    intrinsics: [fx, fy, cx, cy]
+    distortion_coeffs: [k1, k2, k3, k4]
+    resolution: [1280, 704]
+    rostopic: /cam1/image_raw
+    fov_scale: 0.62
 ```
 
-!!! tip "标定文件放哪里"
-    - 系统级：`/opt/lingmou/calib/stereo_calib.yaml`（所有用户可读）
-    - 用户级：`~/.config/lingmou/stereo_calib.yaml`（优先级更高）
-    - 指定路径：环境变量 `LM_CALIB_FILE=/path/to/file.yaml`
+| 字段 | 说明 |
+| --- | --- |
+| `intrinsics` | `[fx, fy, cx, cy]`，单位像素 |
+| `distortion_model` | `equidistant`（鱼眼 / 广角模型）或 `radtan` |
+| `distortion_coeffs` | 与模型对应的 4 个系数 |
+| `resolution` | `[width, height]`，必须与当前主码流一致 |
+| `T_cn_cnm1` | 右目相对左目的 4×4 变换矩阵，平移单位与标定计算一致（通常为 m） |
+| `fov_scale` | 视场裁剪系数，默认 `0.62` |
+
+!!! note "两种标定文件不要混用"
+    `config/x5/` 下还有 `imx219_1632x1232_G.yaml` 等 OpenCV 风格（`left_camera_matrix` / `R` / `T`）的标定文件，那是给驱动侧 `mipi_camera_calibration_file_path` 发布 CameraInfo 用的；StereoNet 的 `stereo_calib_file_path` 用上面的 Kalibr 格式。
+
+### 如何生效
+
+- **在线编辑（推荐）**：控制台「标定文件」卡片可直接查看、编辑、下载当前启动项的标定文件；保存前会自动备份为 `<文件名>.bak`，改完**重启相机**生效
+- **命令行替换**：把文件放到 `~/lings_ws/src/hobot_mipi_cam/config/x5/` 对应位置，然后在控制台重启相机
+- **临时指定**：手动运行脚本时加 `--stereo_calib_file_path /path/to/your.yaml`
 
 ## 五、验证标定结果
 
 ### 1. 极线校正检查
 
-校正后，同一物体在左右图中的**纵坐标应基本一致**（差值 < 1 px）。可用下面的脚本叠加检查：
+StereoNet 会发布校正后的左右图 `/StereoNetNode<后缀>/rectify_left_image` 与 `rectify_right_image`。校正正确时，同一物体在左右图中的纵坐标应基本一致（差值 < 1 px）。可在 PC 上用 `rqt_image_view` 或订阅话题叠加检查。
 
-```python
-import cv2, numpy as np
-calib = np.load("stereo_calib.npz")
-K1, D1, K2, D2, R, T = (calib[k] for k in ("K1","D1","K2","D2","R","T"))
+### 2. 深度图检查
 
-il, ir = cv2.imread("left.png"), cv2.imread("right.png")
-h, w = il.shape[:2]
-R1, R2, P1, P2, Q, _, _ = cv2.stereoRectify(K1, D1, K2, D2, (w, h), R, T, alpha=0)
-m1 = cv2.initUndistortRectifyMap(K1, D1, R1, P1, (w, h), cv2.CV_16SC2)
-m2 = cv2.initUndistortRectifyMap(K2, D2, R2, P2, (w, h), cv2.CV_16SC2)
-rl, rr = cv2.remap(il, *m1, cv2.INTER_LINEAR), cv2.remap(ir, *m2, cv2.INTER_LINEAR)
+打开 8000 端口网页预览：
 
-# 左右图叠加，极线校正正确时同一物体的边缘应水平对齐
-blend = cv2.addWeighted(rl, 0.5, rr, 0.5, 0)
-for y in range(0, h, 60):
-    cv2.line(blend, (0, y), (w, y), (0, 255, 0), 1)
-cv2.imwrite("rectify_check.png", blend)
-```
+- 对着平整墙面，深度伪彩应均匀；出现**倾斜渐变**通常是外参不准
+- 把标定板放在已知距离，读取中心区域深度中位数并与实际距离比对，误差应在 2 % 以内
+- 若深度整体偏大 / 偏小同一比例，检查基线（`T`）与 `intrinsics` 是否填错
 
-### 2. 实测距离校验
-
-把标定板置于 1 m 处，读取中心区域深度中位数，与实际距离比对：
+### 3. 现场诊断
 
 ```bash
-lm_depth_probe --distance 1000   # 输出测量值，误差应 < 1 %
+bash ~/lings_ws/src/diag_stereo.sh
 ```
 
-### 3. 平面度检查
-
-对着一面平整墙面，深度图上同一平面的颜色应均匀。若出现**倾斜渐变**，通常是外参 <i>R</i> 不准，需重标。
+确认 `mipi_cam` 与 `stereonet` 话题名、QoS 正常，排除链路问题后再判断标定。
 
 ## 常见问题
 
@@ -235,5 +210,5 @@ lm_depth_probe --distance 1000   # 输出测量值，误差应 < 1 %
 | 基线算出 79 mm 或 81 mm | 方格边长填错 | 实测打印后的方格边长 |
 | 只有部分图像对有效 | 标定板被裁切 / 反光 | 保证完整可见，改用哑光材质 |
 | 深度图整体偏斜 | 外参不准或标定板不平 | 重标，检查标定板翘曲 |
-| 校正后图像黑边很大 | `alpha=0` 裁剪 | 改用 `alpha=1` 保留全部像素（需同步修改映射） |
-| 换分辨率后深度错乱 | 内参与分辨率绑定 | 按新模式重新标定或按比例缩放内参 |
+| 换分辨率后深度错乱 | 标定文件 `resolution` 与主码流不匹配 | 用对应分辨率重新标定，或换用对应启动项 |
+| 网页标定页一直「等待图像」 | 话题没对上 / 相机未启动 | 先启动相机；确认 `run_calib_web.sh` 已 source `lings_env.sh` |

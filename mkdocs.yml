@@ -63,13 +63,6 @@ extra_javascript:
 hooks:
   - hooks/embed_markdown.py
 
-extra_javascript:
-  - javascripts/lm-tools.js
-
-# 构建钩子：把每页 Markdown 原文嵌入 HTML，供「复制为 Markdown / 发给 AI」使用
-hooks:
-  - hooks/embed_markdown.py
-
 extra:
   generator: false
   social:
@@ -115,9 +108,13 @@ nav:
   - 规格参数: specifications.md
   - 安装连接: install.md
   - 快速开始: quick-start.md
+  - 网页控制台: web-console.md
+  - 启动项与运行模式: camera-options.md
   - 开发环境搭建: environment.md
+  - 多板隔离与网络: multi-board.md
   - 相机标定: calibration.md
   - 深度感知与点云: depth.md
+  - 时间同步与诊断: diagnostics.md
   - 示例代码: examples.md
   - API 参考: api.md
   - 系统镜像烧录: flashing.md

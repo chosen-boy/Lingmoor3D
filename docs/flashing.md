@@ -105,23 +105,32 @@ Windows 可用 MobaXterm / PuTTY，选择对应 COM 口，波特率 921600。
 
 ## 八、相机配置的备份与恢复
 
-相机本身没有固件，但下列内容需要备份：
+相机本身没有固件，标定与运行配置都在 RDK X5 的 `~/lings_ws` 里，下列内容需要备份：
 
 | 内容 | 路径 | 说明 |
 | --- | --- | --- |
-| 标定文件 | `/opt/lingmou/calib/stereo_calib.yaml` | **最重要**，丢失需重标 |
-| 出厂参数 | `/opt/lingmou/factory/` | 序列号、出厂标定原始数据 |
-| 用户配置 | `~/.config/lingmou/` | 曝光、增益、触发设置 |
-| SDK 与示例 | `~/lingmou-sdk/` | 可从 Gitee 重新克隆 |
+| 标定文件 | `~/lings_ws/src/hobot_mipi_cam/config/x5/*.yaml` | **最重要**，丢失需重标；控制台在线编辑会自动生成 `.bak` |
+| 启动项配置 | `~/lings_ws/src/camera_options.json` | 启动项清单与开机默认项 |
+| 身份后缀覆盖 | `~/lings_ws/src/lings_env.local.sh` | 控制台固定的 `LINGS_IP_SUFFIX`（如设置过） |
+| 控制台密码 | `~/lings_ws/src/password.enc` | 用 `passwd_tool.py` 管理 |
+| 前端页面 | `~/lings_ws/src/www/` | 控制台前端源码 |
+| 运行结果 | `~/lings_ws/src/result/` | 保存的深度 / 点云 / 可视化结果 |
 
 ```bash
-# 一键备份
-tar czf lingmou_backup_$(date +%Y%m%d).tar.gz \
-  /opt/lingmou/calib /opt/lingmou/factory ~/.config/lingmou
+# 一键备份（排除编译产物）
+tar czf lings_ws_backup_$(date +%Y%m%d).tar.gz \
+  -C ~/lings_ws \
+  --exclude='build' --exclude='install' --exclude='log' \
+  src
 
 # 恢复
-sudo tar xzf lingmou_backup_20260101.tar.gz -C /
+tar xzf lings_ws_backup_20260101.tar.gz -C ~/lings_ws
 ```
 
+!!! tip "恢复后"
+    - 恢复标定 / 启动脚本后，在控制台重启相机即可生效
+    - 如果恢复的是 `src/www/`，执行一次 `bash ~/lings_ws/src/deploy_www.sh` 同步到 `/var/www/html`
+    - 如果重烧了系统镜像，按 [开发环境搭建](environment.md#四部署灵眸工作空间-lings_ws) 重新部署工作空间与开机自启
+
 !!! warning "标定文件与相机一一对应"
-    标定文件与**具体这台相机**绑定，不能在不同相机之间混用。若同时使用多台灵眸相机，请用序列号区分命名，例如 `stereo_calib_LM3D2601001.yaml`。
+    标定文件与**具体这台相机**绑定，不能在不同相机之间混用。若同时使用多台灵眸相机，请用序列号区分命名，例如 `imx219_1280x704_stereonet_LM3D2601001.yaml`。

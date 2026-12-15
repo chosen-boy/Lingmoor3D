@@ -14,11 +14,11 @@
 
 - 灵眸 3D 双目相机正式发布，80 mm 基线；默认 IMX219（8 MP），可选 SC132GS 全局快门版（LM-3D-GS）
 - 灵眸 3D 相机套件（LM-3D-KIT）与开发套件（LM-3D-DK）
-- 灵眸 SDK 1.0.0：C / C++ / Python 接口，支持双目同步取流、曝光控制、触发模式
-- ROS 2 功能包 `lingmou_camera`：发布双目图像、深度图、点云与 IMU 数据
-- 双目标定工具 `calibrate.py` 与出厂标定报告
-- 9 个示例工程：预览、采集、测距、避障、点云、体积测量、数据集、ROS 2 节点、外触发
-- 文档站首版：产品简介、规格参数、安装连接、快速开始、开发环境、标定、深度、示例、API、烧录、资料、FAQ、支持
+- 灵眸工作空间 `lings_ws`：双目采集驱动（软件时间同步）、StereoNet 启动脚本、网页控制台、网页标定、点云查看器与诊断脚本
+- 9 个内置启动项：IMX219 / SC132GS 不同分辨率与深度模型组合，可在网页控制台一键切换
+- 双目标定文件与网页标定采集工具（`calib_web.py`）
+- 多板 DDS 隔离（按 IP 后缀派生 `ROS_DOMAIN_ID`、节点名与话题后缀）
+- 文档站首版：产品简介、规格参数、安装连接、快速开始、网页控制台、启动项、开发环境、多板隔离、标定、深度、时间同步与诊断、示例、API、烧录、资料、FAQ、支持
 
 ### 已知问题
 
@@ -49,17 +49,20 @@
 ## 如何升级
 
 ```bash
-# SDK 升级
-cd ~/lingmou-sdk
+cd ~/lings_ws
 git pull
-sudo ./install.sh
 
-# 查看当前版本
-lm_camera_info --version
+# 改了 mipi_cam 驱动（C++）才需要重新编译
+source /opt/tros/humble/setup.bash
+colcon build --packages-select mipi_cam --cmake-args -DPLATFORM_X5=ON
+source install/setup.bash
+
+# 改了控制台前端页面
+bash src/deploy_www.sh
 
 # 备份标定文件（升级前务必执行）
-sudo cp /opt/lingmou/calib/stereo_calib.yaml ~/stereo_calib_backup.yaml
+cp -a src/hobot_mipi_cam/config/x5 ~/x5_calib_backup_$(date +%Y%m%d)
 ```
 
 !!! warning "升级注意"
-    跨次版本升级（如 1.0 → 1.1）可能调整标定文件格式或 ROS 话题名称，升级前请阅读对应版本的变更说明。
+    跨版本升级可能调整标定文件格式、启动脚本参数或 ROS 话题名称，升级前请阅读对应版本的变更说明；升级后如启动项异常，先在控制台查看运行日志并对照 [时间同步与诊断](diagnostics.md#常见故障对照)。

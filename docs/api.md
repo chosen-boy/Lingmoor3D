@@ -1,188 +1,265 @@
 # API 参考
 
-本页列出灵眸 3D 的 SDK 接口、ROS 2 接口与 I²C 寄存器定义。完整头文件见 `lingmou-sdk/include/lingmou/`。
+本页汇总灵眸 3D 实际对外提供的编程接口，内容与随货 `~/lings_ws` 工作空间源码一致：
 
-## Python SDK
-
-```python
-from lingmou import Camera, StereoMatcher
-
-cam = Camera(left="/dev/video0", right="/dev/video2",
-             width=1280, height=1080, fps=30,
-             calib="/opt/lingmou/calib/stereo_calib.yaml")
-
-cam.start()
-pair = cam.grab()                  # 返回 FramePair(left, right, timestamp)
-print(pair.timestamp)              # 硬件时间戳（ns）
-
-matcher = StereoMatcher(num_disparities=256, block_size=5)
-depth = matcher.compute(pair)      # uint16, 单位 mm
-cam.stop()
-```
-
-### `Camera` 类
-
-| 方法 | 参数 | 返回 | 说明 |
-| --- | --- | --- | --- |
-| `Camera(left, right, width, height, fps, calib)` | 见上 | — | 构造，不打开设备 |
-| `start()` | — | `None` | 启动采集流 |
-| `stop()` | — | `None` | 停止并释放设备 |
-| `grab(timeout_ms=1000)` | 超时 | `FramePair` | 阻塞取一对同步帧 |
-| `grab_async()` | — | `FramePair \| None` | 非阻塞取帧，无帧返回 `None` |
-| `set_exposure(us)` | 微秒 | `bool` | 同时设置左右目曝光 |
-| `set_gain(db)` | dB | `bool` | 同时设置左右目增益 |
-| `set_mode(mode)` | 0~3 | `bool` | 切换分辨率模式（见 [规格参数](specifications.md#分辨率与帧率模式)） |
-| `set_trigger(mode)` | `"free"` / `"slave"` | `bool` | 自由运行 / 从模式 |
-| `get_temperature()` | — | `float` | 传感器温度（℃） |
-| `calib` | — | `Calibration` | 标定参数对象 |
-| `is_open` | — | `bool` | 是否已打开 |
-
-### `FramePair` 对象
-
-| 属性 | 类型 | 说明 |
+| 接口层 | 入口 | 典型用途 |
 | --- | --- | --- |
-| `left` | `np.ndarray` | 左目图像，`H×W×3` BGR 或 `H×W` RAW |
-| `right` | `np.ndarray` | 右目图像 |
-| `timestamp` | `int` | 硬件时间戳，纳秒 |
-| `exposure_us` | `int` | 当前曝光时间 |
-| `frame_id` | `int` | 帧序号（左右目共用，可用于校验同步） |
-
-### `StereoMatcher` 类
-
-| 方法 / 属性 | 说明 |
-| --- | --- |
-| `StereoMatcher(num_disparities=256, block_size=5, uniqueness_ratio=10, ...)` | 构造匹配器 |
-| `compute(pair) -> np.ndarray` | 计算深度图，`uint16`，mm |
-| `compute_disparity(pair) -> np.ndarray` | 仅输出视差图，`float32`，px |
-| `compute_pointcloud(depth, color=None) -> np.ndarray` | 生成 `N×3` 点云（m） |
-| `rectify(pair) -> tuple` | 返回极线校正后的左右图 |
-
-## C API
-
-```c
-#include "lingmou/lm_camera.h"
-
-lm_camera_t *cam = lm_open("/dev/video0", "/dev/video2", 1280, 1080, 30);
-lm_load_calib(cam, "/opt/lingmou/calib/stereo_calib.yaml");
-lm_start(cam);
-
-lm_frame_pair_t pair;
-if (lm_grab(cam, &pair, 1000) == LM_OK) {
-    printf("ts=%llu frame=%u\n", pair.timestamp, pair.frame_id);
-    lm_release(&pair);
-}
-lm_close(cam);
-```
-
-| 函数 | 说明 | 返回码 |
-| --- | --- | --- |
-| `lm_open(left, right, w, h, fps)` | 打开相机 | `lm_camera_t*`，失败返回 `NULL` |
-| `lm_close(cam)` | 关闭相机 | — |
-| `lm_load_calib(cam, path)` | 加载标定文件 | `LM_OK` / `LM_E_CALIB` |
-| `lm_start(cam)` / `lm_stop(cam)` | 启停数据流 | `LM_OK` / `LM_E_IO` |
-| `lm_grab(cam, &pair, timeout_ms)` | 取一帧对 | `LM_OK` / `LM_E_TIMEOUT` |
-| `lm_release(&pair)` | 释放帧缓冲 | — |
-| `lm_set_exposure(cam, us)` | 设置曝光 | `LM_OK` / `LM_E_PARAM` |
-| `lm_set_mode(cam, mode)` | 切换模式 | `LM_OK` / `LM_E_PARAM` |
-| `lm_version()` | SDK 版本字符串 | `const char*` |
+| ROS 2 话题 | `mipi_cam` / `hobot_stereonet` 节点 | 订阅图像、深度图、点云，接入自己的算法 |
+| launch 参数 | `src/run_stereo_*.sh` | 调整分辨率、同步、标定、保存与网页预览 |
+| 控制台 HTTP API | `http://<板子IP>/api/...` | 脚本化启停相机、读取状态、修改配置 |
+| 网页标定接口 | `http://<板子IP>:5000/...` | 抓取标定图对并打包下载 |
 
 ## ROS 2 接口
 
-### 节点：`lingmou_camera`
+### 节点
 
-| 参数 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `left_device` | string | `/dev/video0` | 左目设备节点 |
-| `right_device` | string | `/dev/video2` | 右目设备节点 |
-| `width` | int | 1280 | 图像宽度 |
-| `height` | int | 1080 | 图像高度 |
-| `framerate` | int | 30 | 帧率 |
-| `calib_file` | string | `/opt/lingmou/calib/stereo_calib.yaml` | 标定文件 |
-| `enable_depth` | bool | `true` | 是否启动深度计算 |
-| `enable_pointcloud` | bool | `true` | 是否发布点云 |
-| `exposure_us` | int | 0 | 固定曝光，0 为自动 |
-| `trigger_mode` | string | `free` | `free` / `slave` |
-| `frame_id` | string | `camera_link` | 坐标系名称 |
+| 节点 | 所属包 | 说明 |
+| --- | --- | --- |
+| `/mipi_cam` | `mipi_cam` | 双目采集驱动：出左右目图像、拼接图、子码流、CameraInfo |
+| `/StereoNetNode{N}` | `hobot_stereonet` | 深度推理节点：出深度图、点云、可视化与校正图 |
+| `hobot_codec_*` | `hobot_codec` | 网页预览的 NV12 → JPEG 编码 |
+| `websocket` | `websocket` | 网页预览推流，每通道一个实例，端口 `8080 + 通道号 × 2` |
+| `pointcloud_web_viewer` | 本仓库 | 点云网页查看器，端口 `8081` |
+| `calib_web.py` | 本仓库 | 网页标定程序，端口 `5000` |
+
+`{N}` 是本机 IP 最后一段，由 `src/lings_env.sh` 派生；单板未设后缀时节点名就是 `StereoNetNode`。详见 [多板隔离与网络](multi-board.md)。
 
 ### 话题
 
-| 话题 | 类型 | 方向 | 频率 |
-| --- | --- | --- | --- |
-| `/lingmou/left/image_raw` | `sensor_msgs/Image` | 发布 | 30 Hz |
-| `/lingmou/right/image_raw` | `sensor_msgs/Image` | 发布 | 30 Hz |
-| `/lingmou/left/camera_info` | `sensor_msgs/CameraInfo` | 发布 | 30 Hz |
-| `/lingmou/right/camera_info` | `sensor_msgs/CameraInfo` | 发布 | 30 Hz |
-| `/lingmou/depth` | `sensor_msgs/Image`（16UC1） | 发布 | 30 Hz |
-| `/lingmou/pointcloud` | `sensor_msgs/PointCloud2` | 发布 | 30 Hz |
-| `/lingmou/imu` | `sensor_msgs/Imu` | 发布 | 200 Hz |
-| `/lingmou/set_exposure` | `std_srvs/SetBool` | 订阅 | 按需 |
-| `/lingmou/trigger` | `std_msgs/Empty` | 订阅 | 按需 |
+下表以本机后缀为 `12`（IP `192.168.0.12`）为例，实际名字以 `bash src/lings_env.sh --print` 为准。
 
-### 启动文件
+| 话题 | 类型 | 发布者 | 说明 |
+| --- | --- | --- | --- |
+| `/image_combine_raw12` | `sensor_msgs/Image` | `mipi_cam` | 双目拼接图（`vertical` 时上下拼接），StereoNet 输入 |
+| `/image_left_raw`、`/image_right_raw` | `sensor_msgs/Image` | `mipi_cam` | 左右目原始图（软件同步后时间戳一致） |
+| `/sub_image_left_raw12`、`/sub_image_right_raw12` | `sensor_msgs/Image` | `mipi_cam` | 子码流左右眼，供网页预览看原图 |
+| `/image_combine_raw12/left/camera_info`、`/right/camera_info` | `sensor_msgs/CameraInfo` | `mipi_cam` | 标定文件解析出的内参 |
+| `/StereoNetNode12/stereonet_depth` | `sensor_msgs/Image`（`16UC1`） | `hobot_stereonet` | 深度图，单位 mm |
+| `/StereoNetNode12/stereonet_pointcloud2` | `sensor_msgs/PointCloud2` | `hobot_stereonet` | 点云，单位 m |
+| `/StereoNetNode12/stereonet_visual` | `sensor_msgs/Image` | `hobot_stereonet` | 深度伪彩可视化图 |
+| `/StereoNetNode12/rectify_left_image`、`rectify_right_image` | `sensor_msgs/Image` | `hobot_stereonet` | 极线校正后的左右图 |
+| `/StereoNetNode12/origin_left_image`、`origin_right_image` | `sensor_msgs/Image` | `hobot_stereonet` | 主码流拆出的左右眼，供网页通道 2/3 |
+| `/image_raw_jpeg` 等 | `sensor_msgs/Image` | `hobot_codec` | 编码后的 JPEG 图，websocket 推流用 |
+
+!!! note "发布闸门"
+    `mipi_cam` 只有在检测到订阅者（`get_subscription_count() > 0`）时才发布图像。排查"有节点没图像"时先确认订阅者数量与 QoS，见 [时间同步与诊断](diagnostics.md)。
+
+### 常用命令
 
 ```bash
-ros2 launch lingmou_camera stereo.launch.py \
-  width:=1280 height:=1080 framerate:=30 enable_depth:=true
+# 终端必须先 source，才能进入与相机相同的 DDS 域
+source ~/lings_ws/src/lings_env.sh
+
+ros2 node list
+ros2 topic list
+ros2 topic hz /image_combine_raw${LINGS_IP_SUFFIX}
+ros2 topic echo /StereoNetNode${LINGS_IP_SUFFIX}/stereonet_depth --once
 ```
 
-## I²C 寄存器
+## launch 参数
 
-传感器 SCCB 地址（7 位）：IMX219 为 `0x10`，SC132GS 为 `0x30`。下表以 SC132GS 为例，写入需通过 SDK 或 `lm_i2c_write()` 完成，**不建议**直接操作。
+所有启动脚本最终调用 `ros2 launch hobot_stereonet stereonet_model_web_visual_<版本>.launch.py`，参数分为以下几组。脚本里用 `--参数名 值` 覆盖默认值。
 
-| 寄存器 | 名称 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `0x0100` | MODE_SELECT | 0x00 | 0x01 进入工作模式 |
-| `0x0103` | SOFT_RESET | 0x00 | 写 0x01 软复位 |
-| `0x300A` | HTS_H | — | 行周期高字节（只读） |
-| `0x3208` | GROUP_HOLD | 0x00 | 分组曝光控制 |
-| `0x3500` | EXPO_H | — | 曝光高字节 |
-| `0x3501` | EXPO_M | — | 曝光中字节 |
-| `0x3502` | EXPO_L | — | 曝光低字节（低 4 位） |
-| `0x3508` | GAIN_H | — | 模拟增益高字节 |
-| `0x3509` | GAIN_L | — | 模拟增益低字节 |
-| `0x3E00` | TRIG_MODE | 0x00 | 0x01 从模式（外触发） |
-| `0x3E01` | SYNC_DELAY | 0x00 | 触发到曝光的延时（行） |
+### 深度节点与话题
 
-!!! note "寄存器以传感器手册为准"
-    上表为 SC132GS 常用寄存器摘要；IMX219 的寄存器定义不同，请参阅对应《IMX219 Datasheet》。不同固件版本可能存在差异。
-
-## 触发模式
-
-| 模式 | 行为 | 适用场景 |
+| 参数 | 默认值 | 说明 |
 | --- | --- | --- |
-| `free`（自由运行） | 相机按设定帧率自主曝光 | 单机使用、调试 |
-| `slave`（从模式） | 收到 `TRIG_IN` 上升沿后曝光一次 | 多传感器硬同步 |
+| `stereonet_version` | `v2.4_int16_1280_704`（高分辨率项） | 模型版本，决定加载的 launch 文件 |
+| `stereo_node_name` | `StereoNetNode${LINGS_IP_SUFFIX}` | 节点名，同时决定私有话题命名空间 |
+| `stereo_image_topic` | `/image_combine_raw${LINGS_IP_SUFFIX}` | StereoNet 输入的拼接图话题 |
+| `uncertainty_th` | `-0.10` | 置信度阈值 |
+| `render_type` | `distance` | 可视化渲染方式 |
+| `render_max_disp` | `80` | 可视化最大视差 |
+| `pointcloud_height_min` / `pointcloud_height_max` | `-5.0` / `5.0` | 点云高度裁剪范围（m） |
+| `pointcloud_depth_max` | `5.0` | 点云最大深度（m） |
+| `publish_pcd_enabled` | `True` | 是否发布点云 |
+| `publish_visual_enabled` | `True` | 是否发布可视化图 |
+| `publish_origin_enable` | `True` | 是否发布主码流左右眼（网页通道 2/3 依赖它） |
+| `pcl_filter_enable` | `False` | 点云体素滤波开关 |
+| `grid_size` | `0.1` | 体素边长（m） |
+| `infer_thread_num` | `2` | 推理线程数 |
 
-从模式时序要求：
+### 采集与传感器
 
+| 参数 | 默认值（高分辨率项） | 说明 |
+| --- | --- | --- |
+| `mipi_image_width` / `mipi_image_height` | `1280` / `704` | 主码流分辨率 |
+| `mipi_image_framerate` | `30.0` | 主码流帧率 |
+| `mipi_channel` / `mipi_channel2` | `0` / `2` | 左右目 MIPI 通道 |
+| `mipi_rotation` / `mipi_cal_rotation` | `0.0` / `0.0` | 图像旋转 / 标定旋转（SC132GS 为 `90.0`） |
+| `mipi_combine_layout` | `vertical` | 拼接方向：`vertical` 上下 / `horizontal` 左右 |
+| `mipi_video_device` | `imx219-1632x1232-30fps` | sensor 配置名；留空按 chip-id 自动探测 |
+| `mipi_sub_stream_enable` | `True` | 子码流开关 |
+| `mipi_sub_image_width` / `mipi_sub_image_height` | `1632` / `1232` | 子码流分辨率 |
+| `mipi_image_subframerate` | `10.0` | 子码流帧率 |
+| `mipi_image_enhance` | `True` | 组合图图像增强（背景分离 + 分通道 CLAHE） |
+| `mipi_frame_ts_type` | `realtime` | 时间戳类型 |
+| `mipi_gdc_enable` | `False` | 畸变校正（GDC）开关 |
+| `mipi_camera_calibration_file_path` | 空 | 驱动侧标定文件；留空不发布 CameraInfo |
+
+### 同步与标定
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `mipi_lpwm_enable` | `False`（IMX219）/ `True`（SC132GS 硬件同步项） | 硬件外触发同步 |
+| `mipi_sw_ts_sync_enable` | `True`（IMX219） | 软件时间同步总开关 |
+| `mipi_dual_start_parallel` | 跟随软件同步开关 | 两路 vflow 并发启动 |
+| `mipi_dual_start_stagger_ms` | `0.0` | 两路启动错相补偿（ms） |
+| `mipi_sw_ts_sync_relock_period` | `100.0` | 周期性 relock 间隔（s），≤0 关闭 |
+| `mipi_sw_ts_sync_ts_offset` | `0.0` | 统一时间戳附加偏移（s） |
+| `mipi_sw_ts_sync_pair_ts_mode` | `0` | 0 取较晚 / 1 取较早 / 2 取平均 |
+| `mipi_sw_ts_sync_debug` | `False` | 每秒打印 `[sw_ts_sync]` 诊断 |
+| `calib_method` | `custom` | `custom` 使用自定义标定文件 |
+| `stereo_calib_file_path` | `config/x5/imx219_1280x704_stereonet.yaml` | StereoNet 双目标定文件 |
+
+同步参数的原理与验证方法见 [时间同步与诊断](diagnostics.md)。
+
+### 保存与回放
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `save_result_flag` | `False` | 是否保存结果（批量） |
+| `save_result_once` | — | 运行期设为 `true` 保存一次 |
+| `save_dir` | `./result` | 输出目录 |
+| `save_total` / `save_freq` | `-1` / `1` | 保存总帧数 / 间隔 |
+| `save_stereo_flag`、`save_origin_flag`、`save_disp_flag`、`save_uncert_flag`、`save_depth_flag`、`save_visual_flag`、`save_pcd_flag` | 见启动脚本 | 各类输出单独开关 |
+| `use_local_image_flag` / `local_image_dir` | `False` / `./offline` | 用本地图像离线回放 |
+
+### 网页预览
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `stereonet_pub_web` | `True` | 是否起网页预览（codec + websocket） |
+| `sub_stream_eyes` | `both` | 子码流路数：`both` / `left` |
+| `main_stream_eyes` | `both` | 主码流路数：`both` / `left` / `none` |
+| `websocket_channel` ~ `websocket_channel4` | `0` ~ `3` | 通道号，端口 = `8080 + 通道号 × 2` |
+
+## 控制台 HTTP API
+
+控制服务 `src/camera_control_service.py` 监听 `0.0.0.0:8090`，nginx 在 80 端口把 `/api/` 反向代理到它。除 `/api/login`、`/api/auth` 外，所有接口都需要请求头：
+
+```http
+Authorization: Bearer <token>
 ```
-TRIG_IN  ──┐         ┌─────────┐         ┌──
-           └─────────┘         └─────────┘
-           <-- 脉宽 ≥ 10 μs -->
-SYNC_OUT ─────┐                   ┌──────────
-              └───────────────────┘
-              <-- 曝光窗口（由曝光时间决定） -->
+
+（也接受 `X-Auth-Token: <token>`）。未登录或 token 过期返回 `401`。
+
+### 登录与探活
+
+| 方法 | 路径 | 请求体 | 说明 |
+| --- | --- | --- | --- |
+| `POST` | `/api/login` | `{"password":"..."}` | 登录，返回 `token`、`expires_at`、`ttl` |
+| `POST` | `/api/logout` | — | 退出登录 |
+| `GET` | `/api/auth` | — | 探测当前 token 是否有效（公开） |
+
+```bash
+TOKEN=$(curl -s -X POST http://<板子IP>/api/login \
+  -H 'Content-Type: application/json' \
+  -d '{"password":"root"}' | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])')
+
+curl -s -H "Authorization: Bearer $TOKEN" http://<板子IP>/api/status
 ```
 
-- 触发频率上限：30 Hz @ 1280×1080，120 Hz @ 640×480
-- 触发抖动：< 10 μs
-- 未收到触发时相机不输出图像（不会重复上一帧）
+### 状态与配置
 
-## 错误码
-
-| 错误码 | 名称 | 含义 | 处理建议 |
+| 方法 | 路径 | 请求体 / 查询 | 说明 |
 | --- | --- | --- | --- |
-| 0 | `LM_OK` | 成功 | — |
-| -1 | `LM_E_IO` | 设备打开 / 读写失败 | 检查 `/dev/video*` 与权限 |
-| -2 | `LM_E_PARAM` | 参数非法 | 检查分辨率、帧率组合 |
-| -3 | `LM_E_TIMEOUT` | 取帧超时 | 检查触发信号、曝光时间 |
-| -4 | `LM_E_CALIB` | 标定文件缺失或格式错误 | 重新生成 yaml |
-| -5 | `LM_E_NOMEM` | 内存不足 | 降低分辨率或减少缓冲 |
-| -6 | `LM_E_NOTSYNC` | 左右目帧号不一致 | 改用硬件触发 |
-| -7 | `LM_E_BUSY` | 设备被占用 | `fuser -k /dev/video0` |
+| `GET` | `/api/options` | — | 启动项列表、开机默认项、当前选中项 |
+| `GET` | `/api/status` | `?tail=N` | 相机状态：`state`、`option_id`、`pid`、`uptime_s`、`exit_code`、日志尾部 |
+| `GET` | `/api/log` | `?tail=200` | 纯文本返回相机日志尾部 |
+| `GET` | `/api/sysinfo` | — | CPU / 内存 / 温度 / 负载 / 磁盘与进程组占用 |
+| `GET` | `/api/logs` | — | 日志文件快照 |
+| `POST` | `/api/logs/clear` | `{"ros":false,"boot":true}` | 清理日志 |
+| `GET` | `/api/calib` | `?option=ID` | 标定文件路径、元信息与内容 |
+| `GET` | `/api/calib/download` | `?option=ID` | 下载标定文件原始字节 |
+| `POST` | `/api/calib` | `{"option":"ID","content":"..."}` | 保存标定文件（先备份 `.bak`） |
+| `POST` | `/api/calib/revert` | `{"option":"ID"}` | 用 `.bak` 恢复 |
+| `GET` | `/api/script` | `?option=ID` | 启动脚本路径、元信息与内容 |
+| `GET` | `/api/script/download` | `?option=ID` | 下载启动脚本原始字节 |
+| `POST` | `/api/script` | `{"option":"ID","content":"..."}` | 保存脚本（强制 LF、保留可执行位、备份 `.bak`） |
+| `POST` | `/api/script/revert` | `{"option":"ID"}` | 用 `.bak` 恢复 |
 
-## 版本兼容
+### 相机控制
 
-| SDK 版本 | 相机固件 | 系统要求 | 说明 |
+| 方法 | 路径 | 请求体 | 说明 |
 | --- | --- | --- | --- |
-| 1.0.x | ≥ 1.0.0 | RDK X5 Ubuntu 22.04 ≥ 3.0.0 | 首个正式版 |
+| `POST` | `/api/start` | `{"id":"可选"}` | 启动指定项（若已有在跑则先停） |
+| `POST` | `/api/stop` | — | 停止当前相机进程组 |
+| `POST` | `/api/restart` | `{"id":"可选"}` | 重启当前 / 指定项 |
+| `POST` | `/api/default` | — | 清除记住的选择，按 `camera_options.json` 的 `default` 启动 |
+| `POST` | `/api/boot_default` | `{"id":"..."}` | 设为开机默认项（改写 JSON 的 `default`） |
+| `POST` | `/api/enhance` | `{"on":true\|false}` | 运行时热切换图像增强（不传 `on` 则取反） |
+| `POST` | `/api/reboot` | — | 先停相机再重启板子 |
+| `POST` | `/api/deploy` | — | 执行 `deploy_www.sh` 同步前端并部署 nginx |
+
+### 附加服务（点云查看器 / 网页标定）
+
+| 方法 | 路径 | 请求体 | 说明 |
+| --- | --- | --- | --- |
+| `GET` | `/api/viewer` | — | 点云查看器状态（端口 8081） |
+| `GET` | `/api/apps` | — | 全部附加服务状态 |
+| `POST` | `/api/viewer/start` / `/api/viewer/stop` | — | 启停点云查看器 |
+| `POST` | `/api/app/start` / `/api/app/stop` | `{"id":"calib"}` | 启停网页标定（端口 5000） |
+
+### 网络与身份
+
+| 方法 | 路径 | 请求体 | 说明 |
+| --- | --- | --- | --- |
+| `GET` | `/api/net` | — | 网卡、地址、网关、DNS、身份后缀、待确认状态 |
+| `POST` | `/api/net/apply` | `{"iface","mode":"static\|dhcp","address","prefix","gateway","dns"}` | 异步下发网络配置，90 秒未确认自动回滚 |
+| `POST` | `/api/net/confirm` | — | 确认保留新配置 |
+| `POST` | `/api/net/rollback` | — | 立即回滚 |
+| `POST` | `/api/identity` | `{"suffix":"13"}` 或 `{"suffix":null}` | 固定身份后缀 / 恢复自动探测 |
+| `GET` | `/api/wifi` | — | WiFi 开关、当前连接、已扫描热点 |
+| `POST` | `/api/wifi/toggle` | `{"on":true\|false}` | 开关射频（不传则取反） |
+| `POST` | `/api/wifi/scan` | — | 重新扫描热点 |
+| `POST` | `/api/wifi/connect` | `{"ssid","password","hidden"}` | 连接热点 |
+| `POST` | `/api/wifi/disconnect` | — | 断开当前 WiFi |
+
+### 网页标定程序接口
+
+`calib_web.py`（端口 5000）自带一组简洁的 HTTP 接口：
+
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| `GET` | `/` | 标定页面 |
+| `GET` | `/video_feed` | MJPEG 实时画面 |
+| `GET` | `/status` | 分辨率、帧数、已捕获数量 |
+| `POST` | `/start` | 开始标定（激活捕获） |
+| `POST` | `/capture` | 保存当前帧为 PNG（页面回车键） |
+| `POST` | `/reset` | 清空已捕获列表 |
+| `GET` | `/download` | 打包 zip 下载，下载后自动结束标定 |
+
+## 标定文件格式
+
+StereoNet 使用 Kalibr 风格的双目 YAML（`stereo_calib_file_path` 指向的文件），示例：
+
+```yaml
+%YAML:1.0
+stereo0:
+  cam0:
+    camera_model: pinhole
+    distortion_model: equidistant
+    intrinsics: [fx, fy, cx, cy]
+    distortion_coeffs: [k1, k2, k3, k4]
+    resolution: [1280, 704]
+  cam1:
+    camera_model: pinhole
+    distortion_model: equidistant
+    intrinsics: [fx, fy, cx, cy]
+    distortion_coeffs: [k1, k2, k3, k4]
+    resolution: [1280, 704]
+    T_cn_cnm1: [[r00, r01, r02, tx],
+                [r10, r11, r12, ty],
+                [r20, r21, r22, tz],
+                [0, 0, 0, 1]]
+```
+
+标定文件与启动项一一对应，例如 `config/x5/imx219_1280x704_stereonet.yaml`、`imx219_640x352_stereonet.yaml`、`sc123gs_1280_704_G.yaml`。可在控制台「标定文件」里在线查看与编辑，修改后需重启相机生效。标定流程见 [相机标定](calibration.md)。
+
+## 相关页面
+
+- 控制台功能说明：[网页控制台](web-console.md)
+- 启动项与脚本参数：[启动项与运行模式](camera-options.md)
+- 多板 DDS 隔离：[多板隔离与网络](multi-board.md)
+- 同步诊断：[时间同步与诊断](diagnostics.md)

@@ -26,16 +26,20 @@
 
 ## 软件与代码
 
-| 资源 | 地址 | 说明 |
+| 资源 | 地址 / 路径 | 说明 |
 | --- | --- | --- |
-| 灵眸 SDK | `https://gitee.com/sandwiched-milk-candy/lingmou-sdk`（待建） | C / C++ / Python SDK 与示例 |
-| ROS 2 功能包 | `https://gitee.com/sandwiched-milk-candy/lingmou_ros2`（待建） | `lingmou_camera` 节点 |
-| 出厂镜像 | 联系技术支持获取 | 预装驱动与示例的 RDK X5 镜像 |
-| 标定工具 | `lingmou-sdk/tools/calibrate.py` | 双目标定脚本 |
-| 问题反馈 | `https://gitee.com/sandwiched-milk-candy/lingmoor3-d/issues` | Bug 与文档纠错 |
+| 灵眸工作空间 `lings_ws` | <https://gitee.com/sandwiched-milk-candy/lings_ws> | 驱动修改版、StereoNet 启动脚本、控制台、网页标定、诊断脚本 |
+| 控制台与 API | `~/lings_ws/src/camera_control_service.py`、`www/` | 网页控制台后端与前端，见 [网页控制台](web-console.md) |
+| 启动脚本 | `~/lings_ws/src/run_*.sh` | 各启动项对应的完整参数，见 [启动项与运行模式](camera-options.md) |
+| 标定文件 | `~/lings_ws/src/hobot_mipi_cam/config/x5/*.yaml` | 出厂标定，见 [相机标定](calibration.md) |
+| 网页标定工具 | `~/lings_ws/src/calib_web.py`、`run_calib_web.sh` | 采集标定图对并打包下载（端口 5000） |
+| 诊断脚本 | `~/lings_ws/src/diag_stereo.sh`、`check_stereo_ts_sync.py` | 只读排查话题 / QoS / 时间同步 |
+| 出厂镜像 | 联系技术支持获取 | 预装 `~/lings_ws`、nginx 与自启动配置的 RDK X5 镜像 |
+| 文档仓库 | <https://gitee.com/sandwiched-milk-candy/lingmoor3-d> | 本文档站源码，欢迎提 Issue 纠错 |
+| 问题反馈 | <https://gitee.com/sandwiched-milk-candy/lingmoor3-d/issues> | Bug 与文档纠错 |
 
-!!! note "仓库地址说明"
-    文档仓库为 <https://gitee.com/sandwiched-milk-candy/lingmoor3-d>。SDK 与 ROS 2 功能包仓库尚未创建，表中地址为预留路径，创建后请在本页同步修改。
+!!! note "代码仓库说明"
+    文档仓库为 <https://gitee.com/sandwiched-milk-candy/lingmoor3-d>，功能代码仓库为 <https://gitee.com/sandwiched-milk-candy/lings_ws>。板端默认部署路径 `~/lings_ws`。
 
 ## 第三方参考资料
 
@@ -49,11 +53,11 @@
 
 ## 开源许可
 
-灵眸 SDK 与示例代码采用 **Apache License 2.0** 发布，允许商业使用、修改与再分发，需保留版权声明。文档内容版权归广州灵鲛科技有限公司所有，转载请注明出处。
+灵眸工作空间中的脚本与前端代码采用 **Apache License 2.0** 发布，允许商业使用、修改与再分发，需保留版权声明；其中包含的第三方包（`hobot_mipi_cam`、`hobot_stereonet`、`lings_websocket` 等）遵循各自原始许可。文档内容版权归广州灵鲛科技有限公司所有，转载请注明出处。
 
 | 组件 | 许可 |
 | --- | --- |
-| 灵眸 SDK / 示例 | Apache-2.0 |
+| 灵眸脚本 / 控制台前端 | Apache-2.0 |
 | 文档内容 | CC BY-NC-SA 4.0 |
 | 硬件设计文件 | 仅授权合作客户使用 |
 

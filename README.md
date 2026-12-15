@@ -42,9 +42,13 @@ RDK_markdown/
 │   ├── specifications.md       # 规格参数
 │   ├── install.md              # 安装连接
 │   ├── quick-start.md          # 快速开始
+│   ├── web-console.md          # 网页控制台
+│   ├── camera-options.md       # 启动项与运行模式
 │   ├── environment.md          # 开发环境搭建
+│   ├── multi-board.md          # 多板隔离与网络
 │   ├── calibration.md          # 相机标定
 │   ├── depth.md                # 深度感知与点云
+│   ├── diagnostics.md          # 时间同步与诊断
 │   ├── examples.md             # 示例代码
 │   ├── api.md                  # API 参考
 │   ├── flashing.md             # 系统镜像烧录
@@ -172,7 +176,7 @@ grep -rn "class=\"tbd\"" docs/
 | `docs/resources.md` | 所有下载链接 | 上传文件到 `docs/assets/files/` 后改为真实链接 |
 | `docs/support.md` | 电话、企业微信、地址 | 联系方式 |
 | `docs/index.md` 底部 | 文档反馈问卷链接 | 腾讯问卷地址 |
-| `docs/*.md` | SDK 仓库地址（`sandwiched-milk-candy/lingmou-sdk`） | SDK 仓库建好后改为真实路径 |
+| `docs/support.md` | 电话、企业微信、地址 | 联系方式 |
 
 ---
 

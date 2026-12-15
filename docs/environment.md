@@ -82,39 +82,47 @@ ros2 topic list
 !!! note "TROS 与 ROS 2 的关系"
     TROS 是地瓜机器人在 ROS 2 Humble 基础上集成 BPU 推理节点的发行版，命令、消息类型与 ROS 2 完全兼容。纯 ROS 2 环境也能用灵眸相机，只是无法调用 BPU 加速的深度节点。
 
-## 四、获取灵眸 SDK 与示例
+## 四、部署灵眸工作空间 `lings_ws`
+
+灵眸 3D 的功能代码在 Gitee 仓库 [`lings_ws`](https://gitee.com/sandwiched-milk-candy/lings_ws)，板端默认放在 `~/lings_ws`：
 
 ```bash
-# 从 Gitee 克隆（示例仓库地址，正式地址见《相关资料》）
-git clone https://gitee.com/sandwiched-milk-candy/lingmou-sdk.git   # 仓库待建，暂可用随货 U 盘中的 sdk/ 目录
-cd lingmou-sdk
+# 1. 克隆（或从随货 U 盘拷贝）
+git clone git@gitee.com:sandwiched-milk-candy/lings_ws.git ~/lings_ws
 
-# Python 依赖
-pip3 install -r requirements.txt
+# 2. 编译修改过的 mipi_cam 驱动（软件时间同步 + 双目 VSE 修复）
+cd ~/lings_ws
+source /opt/tros/humble/setup.bash
+colcon build --packages-select mipi_cam --cmake-args -DPLATFORM_X5=ON
+source install/setup.bash
 
-# 编译 C++ 示例
-mkdir -p build && cd build
-cmake .. && make -j$(nproc)
-sudo make install
+# 3. 配置控制台依赖：免密 sudo（限定命令）+ 同步页面并部署 nginx
+cd ~/lings_ws/src
+bash setup_permissions.sh
+bash deploy_www.sh
 ```
 
-安装后可用 `lm_camera_info` 检查环境：
+部署完成后：
 
-```bash
-lm_camera_info
-# 期望输出：
-#   SDK version : 1.0.0
-#   Device      : LingMou 3D (IMX219 x2)
-#   Left  node  : /dev/video0
-#   Right node  : /dev/video2
-#   Calib file  : /opt/lingmou/calib/stereo_calib.yaml
-```
+| 项目 | 位置 / 命令 | 说明 |
+| --- | --- | --- |
+| 工作空间 | `~/lings_ws` | 启动脚本在 `src/run_*.sh` |
+| 前端页面 | `/var/www/html` | 由 `deploy_www.sh` 从 `src/www` 同步 |
+| 控制服务 | `src/camera_control_service.py` | 监听 8090，nginx 80 反代 `/api/` |
+| 开机自启 | `/etc/rc.local` → `src/auto_start.launch.py` | 只启动控制服务，由它按 `camera_options.json` 拉起相机 |
+
+开机自启的 `rc.local` 写法见 [启动项与运行模式 · 开机链路](camera-options.md#开机链路)。
+
+!!! tip "改了源码后"
+    - 只改前端页面（`src/www/`）：执行 `bash src/deploy_www.sh`，或在控制台点「同步代码」
+    - 改了 `mipi_cam` C++ 代码：重新 `colcon build --packages-select mipi_cam --cmake-args -DPLATFORM_X5=ON`
+    - 改了启动脚本 / `camera_options.json`：控制台刷新即可，无需重启服务
 
 ## 五、VS Code 远程开发（可选）
 
 1. PC 安装 VS Code，扩展市场搜索并安装 **Remote - SSH**
 2. `F1` → `Remote-SSH: Connect to Host` → 输入 `sunrise@<板卡IP>`
-3. 打开 `/home/sunrise/lingmou-sdk` 目录
+3. 打开 `/home/sunrise/lings_ws` 目录
 4. 推荐安装扩展：`Python`、`C/C++`、`ROS`（Microsoft）
 
 远程调试 Python 时在 `.vscode/launch.json` 中加入：
@@ -129,11 +137,14 @@ lm_camera_info
       "request": "launch",
       "program": "${file}",
       "console": "integratedTerminal",
-      "env": { "PYTHONPATH": "/opt/lingmou/lib" }
+      "env": { "ROS_DOMAIN_ID": "1" }
     }
   ]
 }
 ```
+
+!!! note "调试脚本时带上环境"
+    `run_*.sh` 会自动 `source lings_env.sh` 与 TROS 环境；直接调试 Python 脚本（如 `calib_web.py`）时，需要先在终端 `source /opt/tros/humble/setup.bash` 与 `source ~/lings_ws/src/lings_env.sh`。
 
 ## 六、常见环境问题
 
@@ -143,10 +154,14 @@ lm_camera_info
 | `pip3 install` 报 externally-managed | Ubuntu 22.04 的 PEP 668 限制 | 加 `--break-system-packages` 或用 venv |
 | 找不到 `cv2` | 未装 python3-opencv | `sudo apt install python3-opencv` |
 | 编译报 `hobot_dnn` 缺失 | 未装 TROS 推理包 | `sudo apt install tros-humble-dnn-node` |
+| 控制台提示 sudo 卡住 / 失败 | 未配置限定命令免密 | `bash ~/lings_ws/src/setup_permissions.sh` |
+| 控制台页面打不开 | nginx 未部署或 8090 未起 | `bash ~/lings_ws/src/deploy_www.sh`，再查 `systemctl status nginx` |
+| 改了页面没生效 | 服务优先读 `/var/www/html` | 执行 `deploy_www.sh` 同步 |
 | 磁盘不足 | 系统分区较小 | 清理 `/var/cache/apt`，或扩展 SD 卡分区 |
 
 ## 下一步
 
+- 打开网页控制台：[网页控制台](web-console.md)
 - 点亮相机：[快速开始](quick-start.md)
 - 精度调优：[相机标定](calibration.md)
 - 应用开发：[示例代码](examples.md)

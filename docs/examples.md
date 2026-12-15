@@ -1,274 +1,324 @@
 # 示例代码
 
-所有示例随 SDK 一起分发，源码位于 `lingmou-sdk/examples/`。运行前请先完成 [相机标定](calibration.md)，确保 `/opt/lingmou/calib/stereo_calib.yaml` 存在。
+本页示例全部基于随货工作空间 `~/lings_ws` 的实际话题与接口，可在 RDK X5 板端或同网段 PC 上运行。运行前先进入相机所在的 DDS 域：
 
-!!! note "分辨率说明"
-    示例按 SC132GS 的 `1280×1080` 编写。使用默认 **IMX219** 时，请把代码里的 `width=1280, height=1080` 改为 `1920×1080`（或 `3280×2464`），并同步重新标定。
+```bash
+source ~/lings_ws/src/lings_env.sh
+```
+
+!!! note "话题名带本机后缀"
+    示例统一从环境变量 `LINGS_IP_SUFFIX` 拼出话题名（如 `/StereoNetNode12/stereonet_depth`），单板未设后缀时也能正常工作。手动写死话题名前先执行 `bash ~/lings_ws/src/lings_env.sh --print` 确认。
 
 ## 示例清单
 
-| 目录 | 语言 | 说明 | 依赖 |
+| 示例 | 语言 | 说明 | 依赖 |
 | --- | --- | --- | --- |
-| `01_preview` | Python | 左右目实时预览 | OpenCV |
-| `02_capture_pair` | Python | 保存一对同步双目图像 | OpenCV |
-| `03_distance` | Python | 画面中心 / 指定点测距 | OpenCV, NumPy |
-| `04_obstacle` | Python | 最近障碍物检测与分级告警 | OpenCV, NumPy |
-| `05_pointcloud` | Python | 点云生成与 PLY 保存 | Open3D |
-| `06_volume` | Python | 基于点云的包围盒体积测量 | Open3D |
-| `07_dataset` | Python | 双目 + IMU 数据采集（具身智能数据集） | OpenCV, NumPy |
-| `08_ros2_node` | C++ | TROS 节点：发布深度图与点云 | TROS, OpenCV |
-| `09_trigger` | C | 外触发主从模式配置 | SDK |
+| 1. 订阅深度与点云 | Python | 读取 `stereonet_depth` 与 `stereonet_pointcloud2` | `rclpy`、`numpy` |
+| 2. 实时测距 | Python | 取深度图中心区域中位数并平滑 | `rclpy`、`numpy` |
+| 3. 简易避障 | Python | 左 / 中 / 右分区取最近距离并分级 | `rclpy`、`numpy` |
+| 4. 保存点云 | Python | 订阅点云保存为 PLY | `rclpy`、`open3d` |
+| 5. 控制台 HTTP API | Python | 登录、查状态、启停相机 | 标准库 |
+| 6. 批量保存结果 | Shell | 用 `ros2 param set` 批量落盘 | ROS 2 CLI |
+| 7. 录制数据集 | Shell | `ros2 bag record` 录制双目 + 深度 | ROS 2 CLI |
+| 8. C++ 订阅节点 | C++ | 自定义 TROS 节点订阅深度图 | TROS、OpenCV |
 
-## 示例 3：实时测距
-
-对画面中心 40 × 40 区域取深度中位数，叠加显示在画面上：
+## 示例 1：订阅深度图与点云
 
 ```python
-import cv2, time
-from collections import deque
-
-def open_cam(dev):
-    return cv2.VideoCapture(
-        f"v4l2src device={dev} io-mode=dmabuf ! "
-        "video/x-raw,width=1280,height=1080,framerate=30/1 ! "
-        "videoconvert ! appsink", cv2.CAP_GSTREAMER)
-
-left, right = open_cam("/dev/video0"), open_cam("/dev/video2")
-time.sleep(1.5)
-
+import os
 import numpy as np
-calib = np.load("stereo_calib.npz")
-K1, D1, K2, D2, R, T = (calib[k] for k in ("K1", "D1", "K2", "D2", "R", "T"))
-h, w = 1080, 1280
-R1, R2, P1, P2, Q, _, _ = cv2.stereoRectify(K1, D1, K2, D2, (w, h), R, T, alpha=0)
-m1 = cv2.initUndistortRectifyMap(K1, D1, R1, P1, (w, h), cv2.CV_16SC2)
-m2 = cv2.initUndistortRectifyMap(K2, D2, R2, P2, (w, h), cv2.CV_16SC2)
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image, PointCloud2
+import sensor_msgs_py.point_cloud2 as pc2
 
-sgbm = cv2.StereoSGBM_create(
-    minDisparity=0, numDisparities=256, blockSize=5,
-    P1=200, P2=800, disp12MaxDiff=1, uniquenessRatio=10,
-    speckleWindowSize=100, speckleRange=2, preFilterCap=63)
+SFX = os.environ.get("LINGS_IP_SUFFIX", "")
+NS = f"/StereoNetNode{SFX}"
 
-f_px, baseline = P1[0, 0], abs(T[0][0])
-hist = deque(maxlen=15)                       # 滑动中值，抑制抖动
+class DepthViewer(Node):
+    def __init__(self):
+        super().__init__("depth_viewer")
+        self.create_subscription(Image, f"{NS}/stereonet_depth", self.on_depth, 5)
+        self.create_subscription(PointCloud2, f"{NS}/stereonet_pointcloud2", self.on_pcd, 5)
 
-while True:
-    ok1, fl = left.read()
-    ok2, fr = right.read()
-    if not (ok1 and ok2):
-        break
+    def on_depth(self, msg):
+        depth = np.frombuffer(msg.data, dtype=np.uint16).reshape(msg.height, msg.width)
+        valid = depth[depth > 0]
+        if valid.size:
+            print(f"depth {msg.width}x{msg.height} 有效 {valid.size/depth.size*100:.1f}% "
+                  f"中位数 {np.median(valid):.0f} mm")
 
-    rl = cv2.remap(fl, *m1, cv2.INTER_LINEAR)
-    rr = cv2.remap(fr, *m2, cv2.INTER_LINEAR)
-    disp = sgbm.compute(rl, rr).astype(np.float32) / 16.0
+    def on_pcd(self, msg):
+        pts = np.array([[p[0], p[1], p[2]] for p in pc2.read_points(
+            msg, field_names=("x", "y", "z"), skip_nans=True)])
+        print("点云点数:", len(pts))
 
-    # 中心区域
-    cx, cy, half = w // 2, h // 2, 20
-    patch = disp[cy - half:cy + half, cx - half:cx + half]
-    good = patch[patch > 0]
-    if good.size > 50:
-        d = float(np.median(good))
-        z_mm = f_px * baseline / d
-        hist.append(z_mm)
+rclpy.init()
+node = DepthViewer()
+rclpy.spin(node)
+```
 
-    if hist:
-        z = float(np.median(hist))
-        txt = f"{z/1000:.3f} m"
-        color = (0, 0, 255) if z < 500 else (0, 200, 0)
-        cv2.rectangle(rl, (cx - half, cy - half), (cx + half, cy + half), color, 2)
-        cv2.putText(rl, txt, (cx - 60, cy - 30),
-                    cv2.FONT_HERSHEY_SIMPLEX, 1.0, color, 2)
+## 示例 2：实时测距
 
-    cv2.imshow("distance", rl)
-    if cv2.waitKey(1) == 27:
-        break
+对深度图中心 40 × 40 区域取中位数，再对连续 15 帧取中位数抑制抖动：
 
-left.release(); right.release(); cv2.destroyAllWindows()
+```python
+import os
+from collections import deque
+import numpy as np
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+
+SFX = os.environ.get("LINGS_IP_SUFFIX", "")
+TOPIC = f"/StereoNetNode{SFX}/stereonet_depth"
+
+class Ruler(Node):
+    def __init__(self):
+        super().__init__("ruler")
+        self.hist = deque(maxlen=15)
+        self.create_subscription(Image, TOPIC, self.on_depth, 5)
+
+    def on_depth(self, msg):
+        depth = np.frombuffer(msg.data, dtype=np.uint16).reshape(msg.height, msg.width)
+        h, w = depth.shape
+        cx, cy, half = w // 2, h // 2, 20
+        patch = depth[cy - half:cy + half, cx - half:cx + half]
+        good = patch[(patch > 100) & (patch < 15000)]
+        if good.size > 50:
+            self.hist.append(float(np.median(good)))
+        if self.hist:
+            z = float(np.median(self.hist))
+            print(f"中心距离: {z/1000:.3f} m")
+
+rclpy.init()
+rclpy.spin(Ruler())
 ```
 
 !!! tip "为什么用中位数而不是均值"
-    视差图存在离群点，均值会被少量错误匹配拉偏。取 40 × 40 区域的中位数，再对连续 15 帧取中位数，可以得到亚毫米级稳定的读数。
+    深度图存在离群点，均值会被少量错误匹配拉偏。取区域中位数，再对连续多帧取中位数，可以得到稳定的读数。
 
-## 示例 4：简易避障
+## 示例 3：简易避障
 
-将画面分成左 / 中 / 右三块，输出每块最近距离并分级：
+将深度图分成左 / 中 / 右三块，输出每块最近距离并分级：
 
 ```python
-import cv2, numpy as np, time
+import os
+import numpy as np
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
 
-# 复用示例 3 的相机与校正代码，此处省略初始化 ...
+SFX = os.environ.get("LINGS_IP_SUFFIX", "")
+TOPIC = f"/StereoNetNode{SFX}/stereonet_depth"
+WARN, STOP = 800, 400          # mm
 
-WARN, STOP = 800, 400        # mm
+class Avoid(Node):
+    def __init__(self):
+        super().__init__("avoid")
+        self.create_subscription(Image, TOPIC, self.on_depth, 5)
 
-def zone_min(depth_map, x0, x1):
-    roi = depth_map[:, x0:x1]
-    valid = roi[(roi > 100) & (roi < 8000)]
-    return float(np.percentile(valid, 5)) if valid.size > 100 else float("inf")
+    @staticmethod
+    def zone_min(depth, x0, x1):
+        roi = depth[:, x0:x1]
+        valid = roi[(roi > 100) & (roi < 8000)]
+        return float(np.percentile(valid, 5)) if valid.size > 100 else float("inf")
 
-while True:
-    # ... 取帧、校正、算视差 ...
-    depth = np.zeros_like(disp)
-    v = disp > 0
-    depth[v] = f_px * baseline / disp[v]
+    def on_depth(self, msg):
+        depth = np.frombuffer(msg.data, dtype=np.uint16).reshape(msg.height, msg.width)
+        h, w = depth.shape
+        zones = {
+            "left":  self.zone_min(depth, 0, w // 3),
+            "mid":   self.zone_min(depth, w // 3, 2 * w // 3),
+            "right": self.zone_min(depth, 2 * w // 3, w),
+        }
+        nearest = min(zones.values())
+        cmd = "STOP" if nearest < STOP else ("SLOW" if nearest < WARN else "GO")
+        print({k: (f"{v/1000:.2f}m" if v != float("inf") else "inf")
+               for k, v in zones.items()}, "->", cmd)
 
-    zones = {
-        "left":  zone_min(depth, 0, w // 3),
-        "mid":   zone_min(depth, w // 3, 2 * w // 3),
-        "right": zone_min(depth, 2 * w // 3, w),
-    }
-    nearest = min(zones.values())
-
-    if nearest < STOP:
-        cmd = "STOP"
-    elif nearest < WARN:
-        cmd = "SLOW"
-    else:
-        cmd = "GO"
-    print({k: f"{v/1000:.2f}m" for k, v in zones.items()}, "->", cmd)
+rclpy.init()
+rclpy.spin(Avoid())
 ```
 
 | 距离 | 动作 | 说明 |
 | --- | --- | --- |
 | < 0.4 m | STOP | 立即停车 |
-| 0.4 ~ 0.8 m | SLOW | 降速 30 % |
+| 0.4 ~ 0.8 m | WARN → SLOW | 降速 30 % |
 | > 0.8 m | GO | 正常行驶 |
 
 !!! warning "避障阈值需按机体验证"
     上表为参考值。实际阈值应结合机身尺寸、制动距离与地面摩擦实测确定，**不可直接用于载人设备**。
 
-## 示例 6：体积测量
+## 示例 4：保存点云为 PLY
 
 ```python
-import open3d as o3d, numpy as np
+import os
+import numpy as np
+import open3d as o3d
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import PointCloud2
+import sensor_msgs_py.point_cloud2 as pc2
 
-pcd = o3d.io.read_point_cloud("cloud.ply")
+SFX = os.environ.get("LINGS_IP_SUFFIX", "")
+TOPIC = f"/StereoNetNode{SFX}/stereonet_pointcloud2"
 
-# 1. 裁剪到托盘范围（按现场调整）
-pcd = pcd.crop(o3d.geometry.AxisAlignedBoundingBox(
-    (-0.4, -0.4, 0.3), (0.4, 0.4, 1.2)))
+class Saver(Node):
+    def __init__(self):
+        super().__init__("ply_saver")
+        self.done = False
+        self.create_subscription(PointCloud2, TOPIC, self.cb, 10)
 
-# 2. 去除托盘平面（RANSAC）
-plane, inliers = pcd.segment_plane(
-    distance_threshold=0.005, ransac_n=3, num_iterations=1000)
-obj = pcd.select_by_index(inliers, invert=True)
+    def cb(self, msg):
+        if self.done:
+            return
+        pts = np.array([[p[0], p[1], p[2]] for p in pc2.read_points(
+            msg, field_names=("x", "y", "z"), skip_nans=True)])
+        pcd = o3d.geometry.PointCloud()
+        pcd.points = o3d.utility.Vector3dVector(pts)
+        o3d.io.write_point_cloud("cloud.ply", pcd)
+        print("已保存 cloud.ply，点数:", len(pts))
+        self.done = True
 
-# 3. 聚类去噪
-obj, _ = obj.remove_statistical_outlier(nb_neighbors=20, std_ratio=2.0)
-
-# 4. 计算包围盒
-aabb = obj.get_axis_aligned_bounding_box()
-extent = aabb.get_extent() * 100          # cm
-volume = extent[0] * extent[1] * extent[2]
-
-print(f"尺寸: {extent[0]:.1f} × {extent[1]:.1f} × {extent[2]:.1f} cm")
-print(f"包围盒体积: {volume:.0f} cm³")
-o3d.visualization.draw_geometries([obj, aabb])
+rclpy.init()
+node = Saver()
+while rclpy.ok() and not node.done:
+    rclpy.spin_once(node, timeout_sec=0.1)
+rclpy.shutdown()
 ```
 
-!!! note "精度预期"
-    体积测量误差主要来自点云稀疏与遮挡面缺失。对规则纸箱类物体，1 m 距离下尺寸误差约 ±5 mm，体积误差约 ±3 %。精密计量场景建议增加侧面相机或使用结构光。
+点云裁剪、降采样与体积测量代码见 [深度感知与点云](depth.md#三点云)。
 
-## 示例 7：数据集采集
+## 示例 5：调用控制台 HTTP API
 
-用于具身智能 / VLA 训练数据的双目 + IMU 同步采集：
+不经过网页也能脚本化启停相机、读取状态：
 
 ```python
-import cv2, os, time, json, numpy as np
+import json, urllib.request
 
-ROOT = "datasets/session_001"
-os.makedirs(f"{ROOT}/left", exist_ok=True)
-os.makedirs(f"{ROOT}/right", exist_ok=True)
+BASE = "http://192.168.0.12"          # 改成板子 IP
+PASSWORD = "root"                      # 改成实际密码
 
-# ... 相机初始化（略）...
+def api(path, data=None, token=None):
+    headers = {"Content-Type": "application/json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    body = json.dumps(data).encode() if data is not None else None
+    req = urllib.request.Request(BASE + path, data=body, headers=headers,
+                                 method="POST" if data is not None else "GET")
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return json.loads(resp.read())
 
-meta = {"fps": 15, "width": 1280, "height": 1080,
-        "baseline_mm": 80.0, "calib": "stereo_calib.yaml", "frames": []}
+token = api("/api/login", {"password": PASSWORD})["token"]
+print("状态:", api("/api/status", token=token)["state"])
+print("启动项:", [o["id"] for o in api("/api/options", token=token)["options"]])
 
-idx, t0 = 0, time.time()
-while idx < 1500:                              # 100 秒 @ 15 fps
-    ok1, fl = left.read()
-    ok2, fr = right.read()
-    if not (ok1 and ok2):
-        continue
-    ts = time.time() - t0
-    cv2.imwrite(f"{ROOT}/left/{idx:06d}.png", fl)
-    cv2.imwrite(f"{ROOT}/right/{idx:06d}.png", fr)
-    meta["frames"].append({"idx": idx, "t": round(ts, 4)})
-    idx += 1
-    time.sleep(max(0, idx / 15.0 - (time.time() - t0)))
+# 切到 640x352 启动项
+print(api("/api/start", {"id": "imx219_640x352"}, token=token)["msg"])
 
-with open(f"{ROOT}/meta.json", "w") as f:
-    json.dump(meta, f, indent=2)
-print("采集完成:", idx, "帧")
+# 热切换图像增强
+print(api("/api/enhance", {"on": False}, token=token)["msg"])
+
+# 停止相机
+print(api("/api/stop", {}, token=token)["msg"])
+```
+
+完整接口清单见 [API 参考 · 控制台 HTTP API](api.md#控制台-http-api)。
+
+## 示例 6：批量保存结果
+
+StereoNet 节点支持运行期修改保存参数（输出目录默认 `./result`，相对启动目录）：
+
+```bash
+source ~/lings_ws/src/lings_env.sh
+NODE=/StereoNetNode${LINGS_IP_SUFFIX}
+
+ros2 param set $NODE save_dir ./online_batch
+ros2 param set $NODE save_total 10
+ros2 param set $NODE save_freq 1
+ros2 param set $NODE save_stereo_flag true
+ros2 param set $NODE save_depth_flag true
+ros2 param set $NODE save_disp_flag true
+ros2 param set $NODE save_visual_flag true
+ros2 param set $NODE save_result_flag true
+```
+
+保存完成后记得关掉：`ros2 param set $NODE save_result_flag false`。各输出开关说明见 [时间同步与诊断 · 保存与回放](diagnostics.md#保存与回放)。
+
+## 示例 7：录制数据集
+
+用于具身智能 / 多传感器融合数据采集，用 `ros2 bag record` 统一时间戳录制：
+
+```bash
+source ~/lings_ws/src/lings_env.sh
+SFX=${LINGS_IP_SUFFIX}
+NS=/StereoNetNode${SFX}
+
+ros2 bag record -o dataset_001 \
+  /image_combine_raw${SFX} \
+  $NS/stereonet_depth \
+  $NS/stereonet_pointcloud2 \
+  $NS/stereonet_visual \
+  --max-cache-size 100000000
+```
+
+回放：
+
+```bash
+ros2 bag play dataset_001
 ```
 
 !!! tip "采集建议"
-    - 优先用 **PNG** 保存（无损），避免 JPEG 压缩破坏视差匹配
-    - 每段数据配一段动作标注（`actions.json`），便于后续训练
-    - 长时间采集注意 SD 卡写入速度，建议用 U3 / V30 以上卡或外接 SSD
+    - 长时间录制注意 SD 卡写入速度，建议用 U3 / V30 以上卡或外接 SSD
+    - 需要原图对时，可从 `/image_combine_raw` 按上下半幅拆出左右目（`vertical` 拼接），或另录 `/sub_image_left_raw<后缀>`、`/sub_image_right_raw<后缀>`
+    - 多传感器融合时建议同时录制 IMU / 激光雷达话题，并保证板端时钟同步
 
-## 示例 8：TROS 节点（C++）
+## 示例 8：C++ 订阅节点
 
 ```cpp
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/image.hpp>
 #include <opencv2/opencv.hpp>
-#include "lingmou/camera.hpp"
 
-class DepthNode : public rclcpp::Node {
+class DepthSub : public rclcpp::Node {
  public:
-  DepthNode() : Node("lingmou_depth") {
-    pub_ = create_publisher<sensor_msgs::msg::Image>(
-        "/lingmou/depth", 10);
-    cam_.open(lingmou::CameraConfig{1280, 1080, 30});
-    timer_ = create_wall_timer(std::chrono::milliseconds(33),
-                               std::bind(&DepthNode::tick, this));
+  DepthSub() : Node("depth_sub") {
+    std::string sfx = std::getenv("LINGS_IP_SUFFIX") ? std::getenv("LINGS_IP_SUFFIX") : "";
+    std::string topic = "/StereoNetNode" + sfx + "/stereonet_depth";
+    sub_ = create_subscription<sensor_msgs::msg::Image>(
+        topic, 5, std::bind(&DepthSub::onDepth, this, std::placeholders::_1));
   }
 
  private:
-  void tick() {
-    lingmou::FramePair pair;
-    if (!cam_.grab(pair)) return;
-
-    cv::Mat depth = lingmou::compute_depth(pair, cam_.calib());
-    auto msg = cv_bridge_like(depth);          // 按项目实际转换
-    pub_->publish(msg);
+  void onDepth(const sensor_msgs::msg::Image::SharedPtr msg) {
+    cv::Mat depth(msg->height, msg->width, CV_16UC1,
+                  const_cast<uint8_t*>(msg->data.data()));
+    double min_v, max_v;
+    cv::minMaxLoc(depth, &min_v, &max_v);
+    RCLCPP_INFO(get_logger(), "depth %ux%u max=%0.f mm",
+                msg->width, msg->height, max_v);
   }
-
-  lingmou::Camera cam_;
-  rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr pub_;
-  rclcpp::TimerBase::SharedPtr timer_;
+  rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr sub_;
 };
 
 int main(int argc, char** argv) {
   rclcpp::init(argc, argv);
-  rclcpp::spin(std::make_shared<DepthNode>());
+  rclcpp::spin(std::make_shared<DepthSub>());
   rclcpp::shutdown();
   return 0;
 }
 ```
 
-完整工程（含 `CMakeLists.txt` 与 `package.xml`）见 `examples/08_ros2_node/`。
-
-## 编译与运行
-
-```bash
-cd lingmou-sdk/examples
-python3 03_distance.py
-
-# C++ 示例
-cd 08_ros2_node
-colcon build --packages-select lingmou_depth
-source install/setup.bash
-ros2 run lingmou_depth depth_node
-```
+编译时在 `CMakeLists.txt` 中链接 `rclcpp`、`sensor_msgs` 与 OpenCV，`colcon build` 后 `source install/setup.bash` 再运行。
 
 ## 常见报错
 
 | 报错 | 原因 | 处理 |
 | --- | --- | --- |
-| `cv2.error: CAP_GSTREAMER` | 未装 gstreamer 插件 | `sudo apt install gstreamer1.0-plugins-good` |
-| `无法打开 /dev/video2` | 节点号变化 | `v4l2-ctl --list-devices` 重新确认 |
-| `AssertionError: 取帧失败` | 相机被其他进程占用 | `fuser -k /dev/video0` |
-| 深度全 0 | 标定文件未加载 | 检查 `LM_CALIB_FILE` 与文件路径 |
-| 点云数量为 0 | `skip_nans` 过滤掉全部点 | 检查视差范围是否覆盖实际距离 |
+| 订阅不到任何消息 | 未 source `lings_env.sh`，DDS 域或话题后缀不一致 | `source ~/lings_ws/src/lings_env.sh` 后重跑 |
+| 话题存在但 `hz` 为 0 | `mipi_cam` 认为订阅者为 0，或相机未启动 | 先确认控制台启动项运行中，再跑 `diag_stereo.sh` |
+| 深度全 0 | 标定文件未加载 / 启动项选错 | 检查启动脚本 `stereo_calib_file_path` 与日志 |
+| 点云数量为 0 | 深度裁剪范围过滤掉全部点 | 调整 `pointcloud_depth_max`、`pointcloud_height_min/max` |
+| HTTP 401 | token 过期或未带 `Authorization` 头 | 重新登录拿 token |
+| HTTP 请求超时 | 切换启动项要等旧进程退出 | 把客户端超时设大（nginx 为 180 s） |

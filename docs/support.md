@@ -14,11 +14,11 @@
 !!! note "提交问题时请附上"
     为加快定位，请一并提供：
 
-    1. 产品型号与序列号（外壳标签或 `lm_camera_info --sn`）
-    2. SDK 版本（`lm_camera_info --version`）
+    1. 产品型号与序列号（外壳标签）
+    2. 软件版本：`cd ~/lings_ws && git rev-parse --short HEAD`，以及当前启动项 id
     3. 系统镜像版本（`cat /etc/version`）
     4. 问题现象描述 + 复现步骤
-    5. 相关日志：`dmesg | tail -100`、运行报错截图
+    5. 相关日志：`dmesg | tail -100`、控制台运行日志、`bash ~/lings_ws/src/diag_stereo.sh > /tmp/diag.txt 2>&1` 的输出
 
 ## 技术支持流程
 

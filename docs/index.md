@@ -9,11 +9,14 @@
 **如果你在寻找：**
 
 - **使用 AI 工具编程**：点击页面右上角 **发给 AI** 并选择工具（自动复制全文），或点击 **复制为 Markdown** 复制本页原文，粘贴到 AI 工具中辅助开发；也可直接参阅 [示例代码](examples.md) 与 [API 参考](api.md)
+- **网页控制台 / 启动项切换**：参见 [网页控制台](web-console.md) 与 [启动项与运行模式](camera-options.md)
 - **原理图、规格书和示例代码**：参见 [相关资料](resources.md)
 - **第一次点亮相机**：参见 [安装连接](install.md) 与 [快速开始](quick-start.md)
 - **RDK X5 系统与开发环境**：参见 [开发环境搭建](environment.md) 与 [系统镜像烧录](flashing.md)
+- **多块板子同时使用**：参见 [多板隔离与网络](multi-board.md)
 - **双目标定**：参见 [相机标定](calibration.md)
 - **深度图 / 点云 / 测距**：参见 [深度感知与点云](depth.md)
+- **时间同步与故障诊断**：参见 [时间同步与诊断](diagnostics.md)
 - **问题排查**：参见 [产品 FAQ](faq.md) 或联系 [技术支持](support.md)
 
 </div>
