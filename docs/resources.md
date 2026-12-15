@@ -1,16 +1,16 @@
 # 相关资料
 
-本页汇总灵眸 S80 的规格书、图纸、SDK 与示例代码。文档版本与产品版本对应关系见 [更新日志](changelog.md)。
+本页汇总灵眸 3D 的规格书、图纸、SDK 与示例代码。文档版本与产品版本对应关系见 [更新日志](changelog.md)。
 
 ## 文档下载
 
 | 资料 | 文件名 | 版本 | 大小 | 更新日期 | 下载 |
 | --- | --- | --- | --- | --- | --- |
-| 产品规格书 | `LM-S80_Datasheet_V1.0.pdf` | V1.0 | <span class="tbd">待上传</span> | 2026-01 | [下载](#) |
+| 产品规格书 | `LM-3D_Datasheet_V1.0.pdf` | V1.0 | <span class="tbd">待上传</span> | 2026-01 | [下载](#) |
 | 用户手册（本站在线版） | — | V1.0 | — | 2026-01 | 当前页面 |
-| 快速入门卡 | `LM-S80_QuickStart.pdf` | V1.0 | <span class="tbd">待上传</span> | 2026-01 | [下载](#) |
-| 结构尺寸图（2D） | `LM-S80_Drawing.pdf` | V1.0 | <span class="tbd">待上传</span> | 2026-01 | [下载](#) |
-| 3D 模型 | `LM-S80_3D.step` | V1.0 | <span class="tbd">待上传</span> | 2026-01 | [下载](#) |
+| 快速入门卡 | `LM-3D_QuickStart.pdf` | V1.0 | <span class="tbd">待上传</span> | 2026-01 | [下载](#) |
+| 结构尺寸图（2D） | `LM-3D_Drawing.pdf` | V1.0 | <span class="tbd">待上传</span> | 2026-01 | [下载](#) |
+| 3D 模型 | `LM-3D_Model.step` | V1.0 | <span class="tbd">待上传</span> | 2026-01 | [下载](#) |
 | 标定板（A3 棋盘格 9×6） | `chessboard_9x6_20mm.pdf` | — | <span class="tbd">待上传</span> | 2026-01 | [下载](#) |
 
 ## 硬件资料
@@ -60,4 +60,4 @@
 
 | 文档版本 | 适用产品 | 适用 SDK | 说明 |
 | --- | --- | --- | --- |
-| V1.0 | LM-S80 / LM-S80-IR / LM-S80-KIT / LM-S80-DK | 1.0.x | 首个公开发布版本 |
+| V1.0 | LM-3D / LM-3D-IR / LM-3D-KIT / LM-3D-DK | 1.0.x | 首个公开发布版本 |

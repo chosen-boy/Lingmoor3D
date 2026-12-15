@@ -1,6 +1,6 @@
 # API 参考
 
-本页列出灵眸 S80 的 SDK 接口、ROS 2 接口与 I²C 寄存器定义。完整头文件见 `lingmou-sdk/include/lingmou/`。
+本页列出灵眸 3D 的 SDK 接口、ROS 2 接口与 I²C 寄存器定义。完整头文件见 `lingmou-sdk/include/lingmou/`。
 
 ## Python SDK
 

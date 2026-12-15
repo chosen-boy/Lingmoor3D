@@ -9,7 +9,7 @@
   </defs>
 
   <rect width="780" height="480" fill="#fbfdff"/>
-  <text x="40" y="36" font-size="15" font-weight="700" fill="#0b3c5d">灵眸 S80 系统框图</text>
+  <text x="40" y="36" font-size="15" font-weight="700" fill="#0b3c5d">灵眸 3D 系统框图</text>
   <text x="40" y="56" font-size="11" fill="#8a97a3">相机负责提供严格同步的双目图像，深度计算在 RDK X5 的 BPU 上完成</text>
 
   <!-- RDK X5 大框 -->

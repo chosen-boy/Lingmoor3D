@@ -119,7 +119,7 @@ grep -rn "class=\"tbd\"" docs/
 | 位置 | 内容 | 说明 |
 | --- | --- | --- |
 | `mkdocs.yml` | `site_url`、`repo_url` | Gitee 仓库地址 |
-| `docs/index.md` | 型号命名（LM-S80 等） | 按实际产品线调整 |
+| `docs/index.md` | 型号命名（LM-3D 等） | 按实际产品线调整 |
 | `docs/index.md` | 外形尺寸、安装孔距、重量 | 机械参数 |
 | `docs/specifications.md` | 功耗、重量、认证 | 电气与环境参数 |
 | `docs/specifications.md` | 分辨率模式表 | 以实际固件支持的模式为准 |

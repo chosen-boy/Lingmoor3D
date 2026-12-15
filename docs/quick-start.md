@@ -5,7 +5,7 @@
 ## 前提条件
 
 - RDK X5 已烧录 **Ubuntu 22.04 + TROS** 系统镜像，能正常 SSH 登录（见 [开发环境搭建](environment.md)）
-- 灵眸 S80 已连接到 RDK X5 的 `CAM0`，`i2cdetect` 能读到传感器地址
+- 灵眸 3D 已连接到 RDK X5 的 `CAM0`，`i2cdetect` 能读到传感器地址
 - 已安装 `v4l-utils`、`gstreamer1.0-tools`（系统镜像默认包含）
 
 ## 第 1 步：确认设备节点
@@ -19,7 +19,7 @@ v4l2-ctl --list-devices
 v4l2-ctl -d /dev/video0 --list-formats-ext
 ```
 
-灵眸 S80 上电后通常生成 4 个节点：
+灵眸 3D 上电后通常生成 4 个节点：
 
 | 节点 | 对应 | 用途 |
 | --- | --- | --- |

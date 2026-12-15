@@ -1,6 +1,6 @@
 # 开发环境搭建
 
-灵眸 S80 直接运行在 RDK X5 上，**不需要**在 PC 上安装交叉编译工具链即可完成大部分开发。推荐流程：先准备好 RDK X5 系统，再通过 SSH / VS Code 远程开发。
+灵眸 3D 直接运行在 RDK X5 上，**不需要**在 PC 上安装交叉编译工具链即可完成大部分开发。推荐流程：先准备好 RDK X5 系统，再通过 SSH / VS Code 远程开发。
 
 ## 开发方式选择
 
@@ -34,7 +34,7 @@ ssh sunrise@<板卡IP>
 ```
 
 !!! tip "默认账号"
-    RDK X5 官方镜像默认用户名为 `sunrise`，密码在首次开机时设置。若使用我们提供的预装镜像（LM-S80-KIT 随附），默认账号为 `lingjiao` / `lingjiao`，**首次登录请立即修改**。
+    RDK X5 官方镜像默认用户名为 `sunrise`，密码在首次开机时设置。若使用我们提供的预装镜像（LM-3D-KIT 随附），默认账号为 `lingjiao` / `lingjiao`，**首次登录请立即修改**。
 
 ## 二、更新系统与基础依赖
 
@@ -104,7 +104,7 @@ sudo make install
 lm_camera_info
 # 期望输出：
 #   SDK version : 1.0.0
-#   Device      : LingMou S80 (SC132GS x2)
+#   Device      : LingMou 3D (SC132GS x2)
 #   Left  node  : /dev/video0
 #   Right node  : /dev/video2
 #   Calib file  : /opt/lingmou/calib/stereo_calib.yaml

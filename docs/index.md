@@ -23,26 +23,26 @@
 <div class="lm-sku-grid" markdown>
 
 <div class="lm-sku-card" markdown>
-<div class="sku">SKU: LM-S80</div>
-<div class="name">灵眸 S80 双目相机</div>
+<div class="sku">SKU: LM-3D</div>
+<div class="name">灵眸 3D 双目相机</div>
 <div class="desc">标准版，80 mm 基线，可见光成像，适配 RDK X5</div>
 </div>
 
 <div class="lm-sku-card" markdown>
-<div class="sku">SKU: LM-S80-IR</div>
-<div class="name">灵眸 S80-IR 双目相机</div>
+<div class="sku">SKU: LM-3D-IR</div>
+<div class="name">灵眸 3D-IR 双目相机</div>
 <div class="desc">850 nm 近红外增强版，暗光 / 弱纹理环境适用</div>
 </div>
 
 <div class="lm-sku-card" markdown>
-<div class="sku">SKU: LM-S80-KIT</div>
-<div class="name">灵眸 S80 相机套件</div>
+<div class="sku">SKU: LM-3D-KIT</div>
+<div class="name">灵眸 3D 相机套件</div>
 <div class="desc">相机 + RDK X5（8 GB）+ 双路 FPC 线 + 安装支架</div>
 </div>
 
 <div class="lm-sku-card" markdown>
-<div class="sku">SKU: LM-S80-DK</div>
-<div class="name">灵眸 S80 开发套件</div>
+<div class="sku">SKU: LM-3D-DK</div>
+<div class="name">灵眸 3D 开发套件</div>
 <div class="desc">套件 + 标定板 + 电源适配器 + 铝合金外壳</div>
 </div>
 
@@ -50,10 +50,10 @@
 
 | SKU | 产品 |
 | --- | --- |
-| LM-S80 | 灵眸 S80 双目相机 |
-| LM-S80-IR | 灵眸 S80-IR 双目相机 |
-| LM-S80-KIT | 灵眸 S80 双目相机套件 |
-| LM-S80-DK | 灵眸 S80 双目相机开发套件 |
+| LM-3D | 灵眸 3D 双目相机 |
+| LM-3D-IR | 灵眸 3D-IR 双目相机 |
+| LM-3D-KIT | 灵眸 3D 双目相机套件 |
+| LM-3D-DK | 灵眸 3D 双目相机开发套件 |
 
 ## 产品特性
 
@@ -68,7 +68,7 @@
 - 金属外壳 + 标准 1/4″-20 三脚架螺纹孔与 4× M2.5 安装孔，支持快速集成到机器人本体
 
 !!! note "关于本页参数"
-    本页所列参数为灵眸 S80 系列 V1.0 标称值，实际以随货《产品规格书》与出厂标定报告为准。标注 <span class="tbd">待实测</span> 的项将在量产版本中补齐。
+    本页所列参数为灵眸 3D 系列 V1.0 标称值，实际以随货《产品规格书》与出厂标定报告为准。标注 <span class="tbd">待实测</span> 的项将在量产版本中补齐。
 
 ## 资源接口
 
@@ -88,7 +88,7 @@
 12. **散热面** 与传感器背板贴合，建议贴合导热垫
 
 !!! tip "双路输出"
-    灵眸 S80 为**单连接器双路输出**设计：一根 FPC 同时承载左右目的 MIPI 差分对，占用 RDK X5 的 1 路 4-lane CSI（左右目各 2-lane），由设备树拆分为两个视频节点（左目 `/dev/video0`、右目 `/dev/video2`）。因此 RDK X5 的另一路 CSI 接口仍可用于接入第二台相机或其他传感器。
+    灵眸 3D 为**单连接器双路输出**设计：一根 FPC 同时承载左右目的 MIPI 差分对，占用 RDK X5 的 1 路 4-lane CSI（左右目各 2-lane），由设备树拆分为两个视频节点（左目 `/dev/video0`、右目 `/dev/video2`）。因此 RDK X5 的另一路 CSI 接口仍可用于接入第二台相机或其他传感器。
 
 ## 引脚分布
 

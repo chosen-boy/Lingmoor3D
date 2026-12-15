@@ -128,5 +128,5 @@
 
   <!-- 说明 -->
   <text x="176" y="500" font-size="11" fill="#8a97a3">注：编号与正文「资源接口」列表一一对应；示意图非等比例，具体尺寸见产品尺寸页。</text>
-  <text x="176" y="108" font-size="15" font-weight="700" fill="#0b3c5d">灵眸 S80 板载资源（顶视图）</text>
+  <text x="176" y="108" font-size="15" font-weight="700" fill="#0b3c5d">灵眸 3D 板载资源（顶视图）</text>
 </svg>
