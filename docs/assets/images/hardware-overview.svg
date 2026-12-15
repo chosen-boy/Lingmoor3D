@@ -53,7 +53,7 @@
   <!-- 指示灯 -->
   <circle cx="576" cy="164" r="6" fill="#3ddc84" stroke="#2aa968" stroke-width="1.5"/>
 
-  <!-- 三脚架螺纹孔 -->
+  <!-- 顶部安装孔 -->
   <circle cx="400" cy="300" r="13" fill="#dfe7ee" stroke="#6f8090" stroke-width="2"/>
   <circle cx="400" cy="300" r="7" fill="none" stroke="#6f8090" stroke-width="1.5"/>
 
@@ -81,7 +81,7 @@
   <line x1="300" y1="452" x2="500" y2="452" stroke="#e8833a" stroke-width="1.6" marker-start="url(#arw)" marker-end="url(#arw)"/>
   <line x1="300" y1="424" x2="300" y2="460" stroke="#e8833a" stroke-width="1" stroke-dasharray="3 3"/>
   <line x1="500" y1="424" x2="500" y2="460" stroke="#e8833a" stroke-width="1" stroke-dasharray="3 3"/>
-  <text x="400" y="445" text-anchor="middle" font-size="13" font-weight="600" fill="#e8833a">80 mm</text>
+  <text x="400" y="445" text-anchor="middle" font-size="13" font-weight="600" fill="#e8833a">67 mm</text>
 
   <!-- 编号徽标 -->
   <g font-size="12" font-weight="700" text-anchor="middle">

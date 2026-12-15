@@ -57,7 +57,7 @@
   <line x1="200" y1="348" x2="500" y2="348" stroke="#e8833a" stroke-width="1.4" marker-start="url(#a2)" marker-end="url(#a3)"/>
   <line x1="200" y1="316" x2="200" y2="356" stroke="#e8833a" stroke-width="0.8" stroke-dasharray="3 3"/>
   <line x1="500" y1="316" x2="500" y2="356" stroke="#e8833a" stroke-width="0.8" stroke-dasharray="3 3"/>
-  <text x="350" y="342" text-anchor="middle" font-size="13" font-weight="600" fill="#e8833a">B = 80 mm</text>
+  <text x="350" y="342" text-anchor="middle" font-size="13" font-weight="600" fill="#e8833a">B = 67 mm</text>
   <text x="350" y="366" text-anchor="middle" font-size="10" fill="#8a97a3">基线 baseline</text>
 
   <!-- 深度 Z -->

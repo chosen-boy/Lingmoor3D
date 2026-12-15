@@ -129,7 +129,7 @@ nav:
 2. 在 Markdown 中引用（**相对 `docs/` 的路径**）：
 
 ```markdown
-![灵眸双目相机板载资源](assets/images/hardware-overview.png){ .doc-figure }
+![灵眸 3D 相机实体图](assets/images/product-photo.png){ .product-hero }
 ```
 
 `{ .doc-figure }` 会应用统一边框与居中样式；产品主图用 `{ .product-hero }`。
