@@ -20,6 +20,13 @@
     4. 问题现象描述 + 复现步骤
     5. 相关日志：`dmesg | tail -100`、控制台运行日志、`bash ~/lings_ws/src/diag_stereo.sh > /tmp/diag.txt 2>&1` 的输出
 
+## 常用资料下载
+
+| 资料 | 说明 | 下载 |
+| --- | --- | --- |
+| 灵眸 RDK 双目相机操作手册（PDF，V1.0） | 上电联网、控制台使用、启动项管理、双目标定、系统维护、ROS 2 二次开发接入 | [下载](assets/files/lingmou-rdk-operation-manual.pdf){ download } |
+| 规格书、图纸、3D 模型与标定板 | 见相关资料页 | [相关资料](resources.md#文档下载) |
+
 ## 技术支持流程
 
 ```

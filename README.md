@@ -173,7 +173,7 @@ grep -rn "class=\"tbd\"" docs/
 | `docs/specifications.md` | 测距性能表 | 按实测数据修正 |
 | `docs/index.md` | 30 Pin 引脚表 | **必须**按实际原理图核对 |
 | `docs/depth.md` | BPU 占用率、内存占用 | 实测数据 |
-| `docs/resources.md` | 所有下载链接 | 上传文件到 `docs/assets/files/` 后改为真实链接 |
+| `docs/resources.md` | 所有下载链接 | 已放入《灵眸 RDK 双目相机操作手册》PDF（`docs/assets/files/lingmou-rdk-operation-manual.pdf`）；其余文件上传到 `docs/assets/files/` 后改为真实链接 |
 | `docs/support.md` | 电话、企业微信、地址 | 联系方式 |
 | `docs/index.md` 底部 | 文档反馈问卷链接 | 腾讯问卷地址 |
 | `docs/support.md` | 电话、企业微信、地址 | 联系方式 |

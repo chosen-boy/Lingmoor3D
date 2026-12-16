@@ -31,7 +31,7 @@ exit 0
 
 ## 启动项清单
 
-`camera_options.json` 中默认项为 `imx219_1280_704_plus`，共 9 项：
+`camera_options.json` 中默认项为 `imx219_1280_704_plus`，共 9 项（出厂默认开机启动项以控制台「启动项」页实际显示为准）：
 
 | id | 名称 | 传感器 / 分辨率 | 深度模型 | 说明 |
 | --- | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ bash src/run_stereo_imx219_1280_704_plus_raw.sh --mipi_image_enhance False
 
 | 参数 | 默认（IMX219 高分辨率项） | 说明 |
 | --- | --- | --- |
-| `stereonet_version` | `v2.4_int16_1280_704` | 深度模型版本，对应 `stereonet_model_web_visual_<版本>.launch.py` |
+| `stereonet_version` | `v2.4_int16_1280_704` | 深度模型版本，对应 `stereonet_model_web_visual_<版本>.launch.py`，可选版本见 [深度感知与点云 · 模型版本](depth.md#模型版本) |
 | `mipi_image_width` / `height` | 1280 / 704 | 送给 StereoNet 的主码流分辨率 |
 | `mipi_image_framerate` | 30.0 | 主码流帧率 |
 | `mipi_sub_stream_enable` | True | 子码流开关（网页预览看原图） |

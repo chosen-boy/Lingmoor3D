@@ -188,7 +188,7 @@ while rclpy.ok() and not node.done:
 rclpy.shutdown()
 ```
 
-点云裁剪、降采样与体积测量代码见 [深度感知与点云](depth.md#三点云)。
+点云裁剪、降采样与体积测量代码见 [深度感知与点云](depth.md#五点云)。
 
 ## 示例 5：调用控制台 HTTP API
 

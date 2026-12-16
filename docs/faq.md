@@ -25,9 +25,11 @@
 
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
-| 浏览器打不开 `http://<板子IP>/` | nginx 未部署或 8090 服务未起 | 执行 `bash ~/lings_ws/src/deploy_www.sh`；`systemctl status nginx`；`curl http://127.0.0.1:8090/api/auth` |
+| 浏览器打不开 `http://<板子IP>/` | 地址不是相机 IP；网络不通；nginx 未部署或 8090 服务未起 | 确认地址为 `http://<相机IP>`（出厂默认 `192.168.0.13`），先 `ping` 验证；执行 `bash ~/lings_ws/src/deploy_www.sh`；`systemctl status nginx`；`curl http://127.0.0.1:8090/api/auth` |
 | 能打开页面但提示未登录 / 密码错误 | 密码被改过 | 在板端执行 `cd ~/lings_ws/src && python3 passwd_tool.py show` 查看，或 `python3 passwd_tool.py reset` 重置为 `root` 后重启控制服务 |
 | 改了密码不生效 | 控制服务未重启 | 重启 `camera_control_service.py` 或重启板子；密码优先级为 `--password` > `LINGS_PASSWORD` > `password.enc` > 默认 |
+| 概览页显示相机未运行 | 启动项未启动或相机进程已停止 | 在「启动项」页点击「启动」，或在「相机状态」卡片点击「重启当前」 |
+| 修改 IP 后页面断开 | 新 IP 已生效，旧地址不可访问 | 用**新 IP** 打开控制台，并在 **90 秒内**点击「保留设置」；超时未保留会自动回滚原 IP |
 | 页面点「重新上电 / 同步代码」没反应 | 未配置免密 sudo | 执行 `bash ~/lings_ws/src/setup_permissions.sh` |
 
 ## 终端里 `ros2 topic list` 看不到任何话题
@@ -47,6 +49,18 @@ bash ~/lings_ws/src/diag_stereo.sh > /tmp/diag.txt 2>&1
 ```
 
 更多排查见 [时间同步与诊断](diagnostics.md)。
+
+## rqt / rviz2 看不到画面
+
+rqt 与 rviz2 不能直接查看该相机的画面：模型默认使用 **NV12** 格式编码，rqt 与 rviz2 没有适配该格式。**这不是相机故障**。
+
+- 临时可视化调试：参考 `run_stereo_bgr8.sh`，在启动脚本中设置 `codec_in_format=bgr8`（多路预览为 `codec_in_format2=bgr8`）后启动
+- 代价：实测切换 bgr8 后相机帧率会下降；NV12 是优化后的编码格式，对帧率敏感的场景保持默认 NV12
+- 只想看深度伪彩与点云：直接用 8000 端口预览页与 8081 点云查看器，无需切换编码
+
+## 多台相机互相干扰 / 通信冲突
+
+多台相机的身份后缀相同时，DDS domain、节点名与话题名会冲突。在控制台「维护 → 身份后缀」为各相机设置不同后缀（或确认 IP 最后一段不同）并重启相机。详见 [多板隔离与网络](multi-board.md)。
 
 ## 切换启动项失败 / 提示相机被占用
 
@@ -113,7 +127,25 @@ python3 src/check_stereo_ts_sync.py
 | 强逆光 | 加遮光罩，降低曝光，启用 HDR |
 | 远处（> 8 m） | 视差过小，超出可靠范围，属正常现象 |
 
-也可以适当调整参数：降低 `uncertainty_th`（如 `-0.05`），开启斑点滤波 `speckle_filter_enable=True`。
+也可以适当调整参数：
+
+- 更换带不确定性输出的模型（如 `v2.4_int16_uncertainty`）并设置 `uncertainty_th > 0`（常用 0.05 ~ 0.30；值越大过滤越强，噪声越少但黑孔越多）
+- 开启斑点滤波 `speckle_filter_enable=True`
+- 开启 `mipi_image_enhance=True`（默认已开）提升弱纹理区域的对比度
+- 适当降低 `pointcloud_downsample_step`（如 `1`）可得到更密的点云，但会增加算力与带宽消耗
+
+## 深度帧率偏低 / 如何评估性能
+
+- 节点默认 `render_perf=True`，会在运行目录写入 `performance_*.txt`，记录 `fps`、`latency`、`cpu_usage`、`bpu_usage`
+- 用 `hrut_somstatus -n 10 -d 1` 或控制台「概览 → 系统资源」查看实时占用
+- 典型深度帧率 15 ~ 25 fps，随模型版本、输入分辨率、网页预览路数（每路预览多一套编码与推流）以及同时运行的其它 BPU 模型变化
+- 提速手段：换小分辨率启动项（如 `imx219_640x352`）、换 int8 模型、关闭多余预览通道（`sub_stream_eyes=left`、`main_stream_eyes=none`）、`infer_thread_num` 降到 1 释放 CPU
+
+## 标定误差大于 0.5 怎么办
+
+- 采集帧数量不足、角度单一或存在不合格帧时，重投影误差会超过 0.5
+- 在标定工具中点击「打开筛选界面」，拖动阈值线剔除不合格照片后重新标定
+- 不要直接应用超差结果；完整流程见 [相机标定](calibration.md)
 
 ## 深度数值不准
 
@@ -225,4 +257,4 @@ cp -a src/hobot_mipi_cam/config/x5 ~/x5_calib_backup_$(date +%Y%m%d)
 
 ---
 
-没有找到你的问题？请前往 [技术支持](support.md) 提交工单，或在 Gitee 仓库提 Issue。
+没有找到你的问题？请前往 [技术支持](support.md) 提交工单，或在 [文档仓库](https://github.com/chosen-boy/Lingmoor3D/issues) 提 Issue。也可下载 [操作手册 PDF](assets/files/lingmou-rdk-operation-manual.pdf){ download } 查阅完整操作步骤。

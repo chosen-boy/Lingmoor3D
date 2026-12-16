@@ -9,6 +9,7 @@
 **如果你在寻找：**
 
 - **使用 AI 工具编程**：点击页面右上角 **发给 AI** 并选择工具（自动复制全文），或点击 **复制为 Markdown** 复制本页原文，粘贴到 AI 工具中辅助开发；也可直接参阅 [示例代码](examples.md) 与 [API 参考](api.md)
+- **下载操作手册**：点击 [下载《灵眸 RDK 双目相机操作手册》（PDF）](assets/files/lingmou-rdk-operation-manual.pdf){ download }，或查看 [相关资料](resources.md#文档下载)
 - **网页控制台 / 启动项切换**：参见 [网页控制台](web-console.md) 与 [启动项与运行模式](camera-options.md)
 - **原理图、规格书和示例代码**：参见 [相关资料](resources.md)
 - **第一次点亮相机**：参见 [安装连接](install.md) 与 [快速开始](quick-start.md)

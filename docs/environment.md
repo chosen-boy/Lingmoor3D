@@ -146,7 +146,40 @@ bash deploy_www.sh
 !!! note "调试脚本时带上环境"
     `run_*.sh` 会自动 `source lings_env.sh` 与 TROS 环境；直接调试 Python 脚本（如 `calib_web.py`）时，需要先在终端 `source /opt/tros/humble/setup.bash` 与 `source ~/lings_ws/src/lings_env.sh`。
 
-## 六、常见环境问题
+## 六、ROS 2 二次开发接入（开发主机）
+
+相机使用 ROS 2 驱动对外发布数据。进行二次开发前，需要保证开发主机与相机网络互通，并在同一 DDS 域内通信。
+
+### 同网段与同一 DDS 域
+
+1. 确保开发主机与相机处于同一 IP 网段（见 [快速开始 · 上电与网络配置](quick-start.md#第-1-步上电与网络配置)）
+2. 在控制台「概览 → 相机状态」或「维护 → 身份后缀」查看相机的 DDS domain（出厂默认 IP `192.168.0.13` 对应 `113`）
+3. 在开发主机终端设置相同的 domain：
+
+```bash
+export ROS_DOMAIN_ID=113   # 以控制台显示的 DDS domain 为准
+```
+
+4. 使用 ROS 2 命令确认相机节点与话题可见：
+
+```bash
+ros2 node list
+ros2 topic list
+```
+
+!!! note "113 只是示例"
+    示例中的 `113` 为默认 IP `192.168.0.13` 对应的取值，实际请以控制台显示的 DDS domain 为准。多台相机时每台的 domain 不同，见 [多板隔离与网络](multi-board.md)。
+
+### 在 rqt / rviz2 中查看画面
+
+**rqt 与 rviz2 不能直接查看该相机的画面**，原因是模型使用 NV12 格式编码，rqt 与 rviz2 没有适配该格式。
+
+如需在 rqt / rviz2 中查看，可参考 `run_stereo_bgr8.sh` 的配置，在启动脚本中设置 `codec_in_format=bgr8`（多路预览为 `codec_in_format2=bgr8`）后启动。需要注意：实测切换为 bgr8 后相机帧率会下降；NV12 是优化后的编码格式，对帧率敏感的场景建议保持默认 NV12。
+
+!!! tip "看不到画面并非相机故障"
+    仅为显示端未适配 NV12 编码。仅在确需可视化调试时切换为 bgr8，并接受帧率下降的代价。
+
+## 七、常见环境问题
 
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
@@ -157,6 +190,8 @@ bash deploy_www.sh
 | 控制台提示 sudo 卡住 / 失败 | 未配置限定命令免密 | `bash ~/lings_ws/src/setup_permissions.sh` |
 | 控制台页面打不开 | nginx 未部署或 8090 未起 | `bash ~/lings_ws/src/deploy_www.sh`，再查 `systemctl status nginx` |
 | 改了页面没生效 | 服务优先读 `/var/www/html` | 执行 `deploy_www.sh` 同步 |
+| PC 上看不到相机节点 / 话题 | 与相机不在同一 DDS 域 | `export ROS_DOMAIN_ID=<控制台显示的 domain>` |
+| rqt / rviz2 看不到画面 | 默认输出 NV12，显示端未适配 | 参考 `run_stereo_bgr8.sh` 切换 bgr8（帧率会下降） |
 | 磁盘不足 | 系统分区较小 | 清理 `/var/cache/apt`，或扩展 SD 卡分区 |
 
 ## 下一步

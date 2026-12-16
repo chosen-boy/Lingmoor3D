@@ -34,15 +34,27 @@
 | `/image_left_raw`、`/image_right_raw` | `sensor_msgs/Image` | `mipi_cam` | 左右目原始图（软件同步后时间戳一致） |
 | `/sub_image_left_raw12`、`/sub_image_right_raw12` | `sensor_msgs/Image` | `mipi_cam` | 子码流左右眼，供网页预览看原图 |
 | `/image_combine_raw12/left/camera_info`、`/right/camera_info` | `sensor_msgs/CameraInfo` | `mipi_cam` | 标定文件解析出的内参 |
-| `/StereoNetNode12/stereonet_depth` | `sensor_msgs/Image`（`16UC1`） | `hobot_stereonet` | 深度图，单位 mm |
-| `/StereoNetNode12/stereonet_pointcloud2` | `sensor_msgs/PointCloud2` | `hobot_stereonet` | 点云，单位 m |
-| `/StereoNetNode12/stereonet_visual` | `sensor_msgs/Image` | `hobot_stereonet` | 深度伪彩可视化图 |
-| `/StereoNetNode12/rectify_left_image`、`rectify_right_image` | `sensor_msgs/Image` | `hobot_stereonet` | 极线校正后的左右图 |
-| `/StereoNetNode12/origin_left_image`、`origin_right_image` | `sensor_msgs/Image` | `hobot_stereonet` | 主码流拆出的左右眼，供网页通道 2/3 |
+| `/StereoNetNode12/stereonet_depth` | `sensor_msgs/Image`（`mono16`） | `hobot_stereonet` | 深度图，单位 mm |
+| `/StereoNetNode12/stereonet_depth/camera_info` | `sensor_msgs/CameraInfo` | `hobot_stereonet` | 深度图对应的内参 |
+| `/StereoNetNode12/stereonet_pointcloud2` | `sensor_msgs/PointCloud2` | `hobot_stereonet` | 点云，单位 m（`publish_pcd_enabled` 控制） |
+| `/StereoNetNode12/stereonet_visual` | `sensor_msgs/Image`（`bgr8`） | `hobot_stereonet` | 深度伪彩可视化图（`publish_visual_enabled` 控制） |
+| `/StereoNetNode12/rectify_left_image`、`rectify_right_image` | `sensor_msgs/Image` | `hobot_stereonet` | 极线校正后的左右图（默认 `nv12`，`publish_rectify_bgr` 可改 `bgr8`） |
+| `/StereoNetNode12/rectify_left_image/camera_info`、`rectify_right_image/camera_info` | `sensor_msgs/CameraInfo` | `hobot_stereonet` | 校正后的左右目内参 |
+| `/StereoNetNode12/origin_left_image`、`origin_right_image` | `sensor_msgs/Image`（`nv12`） | `hobot_stereonet` | 主码流拆出的左右眼，供网页通道 2/3（`publish_origin_enable` 控制） |
 | `/image_raw_jpeg` 等 | `sensor_msgs/Image` | `hobot_codec` | 编码后的 JPEG 图，websocket 推流用 |
 
 !!! note "发布闸门"
-    `mipi_cam` 只有在检测到订阅者（`get_subscription_count() > 0`）时才发布图像。排查"有节点没图像"时先确认订阅者数量与 QoS，见 [时间同步与诊断](diagnostics.md)。
+    `mipi_cam` 只有在检测到订阅者（`get_subscription_count() > 0`）时才发布图像；StereoNet 的 `rectify_*_image` 同样只在有订阅者时发布，点云、可视化与 `origin_*` 则分别由 `publish_pcd_enabled`、`publish_visual_enabled`、`publish_origin_enable` 控制。排查"有节点没图像"时先确认订阅者数量与 QoS，见 [时间同步与诊断](diagnostics.md)。
+
+### 坐标系与 TF
+
+| 项目 | 值 |
+| --- | --- |
+| 静态 TF | `camera_link` → `camera_optical_frame`（光轴 Z 向前、X 向右、Y 向下） |
+| 点云 `frame_id` | `camera_link`（`stereonet_frame_id`） |
+| 深度图、左校正图 `frame_id` | `camera_optical_frame` |
+| 右校正图 / 右原图 `frame_id` | `camera_link_right`（`stereonet_frame_id_right`） |
+| 可视化图 `frame_id` | `camera_link` |
 
 ### 常用命令
 
@@ -64,20 +76,53 @@ ros2 topic echo /StereoNetNode${LINGS_IP_SUFFIX}/stereonet_depth --once
 
 | 参数 | 默认值 | 说明 |
 | --- | --- | --- |
-| `stereonet_version` | `v2.4_int16_1280_704`（高分辨率项） | 模型版本，决定加载的 launch 文件 |
+| `stereonet_version` | `v2.4_int16_1280_704`（高分辨率项） | 模型版本，决定加载的 launch 文件；可选版本见 [深度感知与点云 · 模型版本](depth.md#模型版本) |
+| `stereonet_model_file_path` | 由版本 launch 指定 | 模型文件路径（`config/DStereo*.bin`），一般无需手改 |
 | `stereo_node_name` | `StereoNetNode${LINGS_IP_SUFFIX}` | 节点名，同时决定私有话题命名空间 |
 | `stereo_image_topic` | `/image_combine_raw${LINGS_IP_SUFFIX}` | StereoNet 输入的拼接图话题 |
-| `uncertainty_th` | `-0.10` | 置信度阈值 |
-| `render_type` | `distance` | 可视化渲染方式 |
+| `camera_info_topic` / `left_camera_info_topic` | 拼接图下的 `/right/camera_info`、`/left/camera_info` | `calib_method=none` 时内参来源 |
+| `stereonet_frame_id` / `stereonet_frame_id_right` | `camera_link` / `camera_link_right` | 左右目坐标系名称 |
+| `uncertainty_th` | `-0.10` | 不确定性过滤阈值；仅模型带不确定性输出且 > 0 时生效 |
+| `render_type` | `distance` | 伪彩渲染：`indoor` / `outdoor` / `indoor-reverse` / `outdoor-reverse` / `distance` / `distance-reverse` |
+| `render_perf` | `True` | 是否写 `performance_*.txt` 性能统计 |
 | `render_max_disp` | `80` | 可视化最大视差 |
+| `render_z_near` / `render_z_range` | `-1.0` / `3.0` | 伪彩最近距离（m，`-1` 自动）/ 跨度（m） |
+| `depth_decimal_num` | `2` | 可视化深度标注小数位（2 = cm，3 = mm） |
+| `pointcloud_downsample_step` | `2` | 点云降采样步长（像素） |
 | `pointcloud_height_min` / `pointcloud_height_max` | `-5.0` / `5.0` | 点云高度裁剪范围（m） |
 | `pointcloud_depth_max` | `5.0` | 点云最大深度（m） |
 | `publish_pcd_enabled` | `True` | 是否发布点云 |
 | `publish_visual_enabled` | `True` | 是否发布可视化图 |
 | `publish_origin_enable` | `True` | 是否发布主码流左右眼（网页通道 2/3 依赖它） |
-| `pcl_filter_enable` | `False` | 点云体素滤波开关 |
+| `publish_rectify_bgr` | `False` | 校正图输出 `bgr8`（否则 `nv12`） |
+| `pcl_filter_enable` | `False` | 点云体素离群滤波开关 |
 | `grid_size` | `0.1` | 体素边长（m） |
+| `grid_min_point_count` | `5` | 体素内最少点数 |
+| `speckle_filter_enable` | `False` | 斑点滤波开关 |
+| `max_speckle_size` / `max_disp_diff` | `100` / `1.0` | 斑点滤波兼容参数（当前版本内部固定 100 / 1.0） |
+| `post_version` | `auto` | 后处理版本，自动按模型输出推断 |
 | `infer_thread_num` | `2` | 推理线程数 |
+| `save_thread_num` / `max_save_task` | `4` / `50` | 保存线程数 / 保存队列上限 |
+| `left_img_mask_enable` | `False` | 屏蔽左图纯黑区域的深度 |
+| `camera_fx` / `camera_fy` / `camera_cx` / `camera_cy` | `0.0` | 手动指定内参（`calib_method=none` 且无 CameraInfo 时） |
+| `baseline` / `doffs` | `0.0` / `0.0` | 手动指定基线（m）/ 视差偏移 |
+
+### 极线校正、测距与地面角度
+
+| 参数 | 默认值 | 说明 |
+| --- | --- | --- |
+| `epipolar_mode` | `False` | 开启后改为发布极线对齐检查图（暂停发布 `stereonet_visual`） |
+| `epipolar_img` | `rect` | 检查基于校正后的图像 |
+| `feature_epipolar_mode` | `False` | 用特征匹配方式生成对齐检查图 |
+| `chessboard_per_rows` / `chessboard_per_cols` | `20` / `11` | 棋盘格内角点行列数 |
+| `chessboard_square_size` | `0.06` | 棋盘格边长（m） |
+| `measure_mode` | `False` | 在可视化图中心点叠加 ROI 测距统计 |
+| `roi_size` | `10` | 测距 ROI 尺寸（像素） |
+| `gt_depth` | `0.0` | 真值深度（m），提供后计算相对误差 |
+| `ground_angle_enable` | `False` | 估算地面与相机 XZ 平面的夹角并叠加到可视化图 |
+| `ground_roi_center_x` / `ground_roi_center_y` | `-1` / `-1` | 地面 ROI 中心；`-1` 表示默认（水平居中、画面下部） |
+| `ground_roi_width` / `ground_roi_height` | `160` / `80` | 地面 ROI 宽高（像素） |
+| `ground_roi_min_valid_points` | `100` | 地面 ROI 内最少有效点数 |
 
 ### 采集与传感器
 
@@ -124,6 +169,9 @@ ros2 topic echo /StereoNetNode${LINGS_IP_SUFFIX}/stereonet_depth --once
 | `save_total` / `save_freq` | `-1` / `1` | 保存总帧数 / 间隔 |
 | `save_stereo_flag`、`save_origin_flag`、`save_disp_flag`、`save_uncert_flag`、`save_depth_flag`、`save_visual_flag`、`save_pcd_flag` | 见启动脚本 | 各类输出单独开关 |
 | `use_local_image_flag` / `local_image_dir` | `False` / `./offline` | 用本地图像离线回放 |
+| `image_sleep` | `0` | 离线回放每帧间隔（ms） |
+
+保存的文件命名与格式（`NNNNNN_depth.png`、`NNNNNN_disp.pfm`、`NNNNNN_visual.jpg`、`NNNNNN_pointcloud.pcd` 等）见 [深度感知与点云 · 输出文件与命名](depth.md#输出文件与命名)。
 
 ### 网页预览
 
@@ -260,6 +308,7 @@ stereo0:
 ## 相关页面
 
 - 控制台功能说明：[网页控制台](web-console.md)
+- 深度算法、模型版本与输出文件：[深度感知与点云](depth.md)
 - 启动项与脚本参数：[启动项与运行模式](camera-options.md)
 - 多板 DDS 隔离：[多板隔离与网络](multi-board.md)
 - 同步诊断：[时间同步与诊断](diagnostics.md)
