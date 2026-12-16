@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#b9c6d3" stroke-width="2"/>
+    </pattern>
+    <radialGradient id="lensg" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#cfe3ea"/>
+      <stop offset="60%" stop-color="#8fb4c2"/>
+      <stop offset="100%" stop-color="#5c7c8c"/>
+    </radialGradient>
+    <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 z" fill="#e8833a"/>
+    </marker>
+  </defs>
+
+  <rect width="780" height="520" fill="#fbfdff"/>
+
+  <!-- 外壳 -->
+  <rect x="176" y="136" width="448" height="268" rx="18" fill="#eef3f8" stroke="#6f8090" stroke-width="2.5"/>
+
+  <!-- 散热面（丝印区域） -->
+  <rect x="250" y="152" width="96" height="52" rx="6" fill="url(#hatch)" stroke="#b9c6d3" stroke-width="1"/>
+
+  <!-- 主 FPC 连接器 -->
+  <rect x="380" y="150" width="96" height="26" rx="4" fill="#c8873f" stroke="#8a5a24" stroke-width="1.8"/>
+  <g stroke="#8a5a24" stroke-width="1.6">
+    <line x1="388" y1="152" x2="388" y2="174"/>
+    <line x1="396" y1="152" x2="396" y2="174"/>
+    <line x1="404" y1="152" x2="404" y2="174"/>
+    <line x1="412" y1="152" x2="412" y2="174"/>
+    <line x1="420" y1="152" x2="420" y2="174"/>
+    <line x1="428" y1="152" x2="428" y2="174"/>
+    <line x1="436" y1="152" x2="436" y2="174"/>
+    <line x1="444" y1="152" x2="444" y2="174"/>
+    <line x1="452" y1="152" x2="452" y2="174"/>
+    <line x1="460" y1="152" x2="460" y2="174"/>
+    <line x1="468" y1="152" x2="468" y2="174"/>
+  </g>
+
+  <!-- 同步接口 -->
+  <rect x="196" y="228" width="56" height="34" rx="4" fill="#dbe4ec" stroke="#6f8090" stroke-width="1.8"/>
+  <g fill="#8fa3b5">
+    <circle cx="210" cy="245" r="4"/>
+    <circle cx="224" cy="245" r="4"/>
+    <circle cx="238" cy="245" r="4"/>
+  </g>
+  <text x="224" y="274" text-anchor="middle" font-size="9.5" fill="#7a8a99">GH1.25-4P</text>
+
+  <!-- IMU -->
+  <rect x="500" y="196" width="38" height="38" rx="3" fill="#3d4c5c" stroke="#1d2731" stroke-width="1.5"/>
+  <text x="519" y="219" text-anchor="middle" font-size="9" fill="#c9d6e2">IMU</text>
+
+  <!-- 指示灯 -->
+  <circle cx="576" cy="164" r="6" fill="#3ddc84" stroke="#2aa968" stroke-width="1.5"/>
+
+  <!-- 顶部安装孔 -->
+  <circle cx="400" cy="300" r="13" fill="#dfe7ee" stroke="#6f8090" stroke-width="2"/>
+  <circle cx="400" cy="300" r="7" fill="none" stroke="#6f8090" stroke-width="1.5"/>
+
+  <!-- 安装孔 -->
+  <g fill="#ffffff" stroke="#6f8090" stroke-width="2">
+    <circle cx="200" cy="160" r="8"/>
+    <circle cx="600" cy="160" r="8"/>
+    <circle cx="200" cy="380" r="8"/>
+    <circle cx="600" cy="380" r="8"/>
+  </g>
+
+  <!-- 左目镜头 -->
+  <circle cx="300" cy="356" r="56" fill="#dfe7ee" stroke="#5c6b7a" stroke-width="2.5"/>
+  <circle cx="300" cy="356" r="40" fill="url(#lensg)" stroke="#4a5b6b" stroke-width="1.5"/>
+  <circle cx="300" cy="356" r="18" fill="#12303b" opacity="0.85"/>
+  <circle cx="288" cy="344" r="6" fill="#ffffff" opacity="0.5"/>
+
+  <!-- 右目镜头 -->
+  <circle cx="500" cy="356" r="56" fill="#dfe7ee" stroke="#5c6b7a" stroke-width="2.5"/>
+  <circle cx="500" cy="356" r="40" fill="url(#lensg)" stroke="#4a5b6b" stroke-width="1.5"/>
+  <circle cx="500" cy="356" r="18" fill="#12303b" opacity="0.85"/>
+  <circle cx="488" cy="344" r="6" fill="#ffffff" opacity="0.5"/>
+
+  <!-- 基线标注 -->
+  <line x1="300" y1="452" x2="500" y2="452" stroke="#e8833a" stroke-width="1.6" marker-start="url(#arw)" marker-end="url(#arw)"/>
+  <line x1="300" y1="424" x2="300" y2="460" stroke="#e8833a" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="500" y1="424" x2="500" y2="460" stroke="#e8833a" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="400" y="445" text-anchor="middle" font-size="13" font-weight="600" fill="#e8833a">67 mm</text>
+
+  <!-- 编号徽标 -->
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <g fill="#e8833a">
+      <circle cx="300" cy="396" r="11"/>
+      <circle cx="500" cy="396" r="11"/>
+      <circle cx="252" cy="300" r="11"/>
+      <circle cx="548" cy="300" r="11"/>
+      <circle cx="576" cy="140" r="11"/>
+      <circle cx="428" cy="140" r="11"/>
+      <circle cx="224" cy="288" r="11"/>
+      <circle cx="519" cy="252" r="11"/>
+      <circle cx="200" cy="188" r="11"/>
+      <circle cx="400" cy="330" r="11"/>
+      <circle cx="600" cy="352" r="11"/>
+      <circle cx="298" cy="178" r="11"/>
+    </g>
+    <g fill="#ffffff">
+      <text x="300" y="400">3</text>
+      <text x="500" y="400">4</text>
+      <text x="252" y="304">1</text>
+      <text x="548" y="304">2</text>
+      <text x="576" y="144">5</text>
+      <text x="428" y="144">6</text>
+      <text x="224" y="292">7</text>
+      <text x="519" y="256">8</text>
+      <text x="200" y="192">9</text>
+      <text x="400" y="334">10</text>
+      <text x="600" y="356">11</text>
+      <text x="298" y="182">12</text>
+    </g>
+  </g>
+
+  <!-- 引线 -->
+  <g stroke="#e8833a" stroke-width="1.2" stroke-dasharray="4 3" fill="none">
+    <line x1="252" y1="300" x2="270" y2="330"/>
+    <line x1="548" y1="300" x2="530" y2="330"/>
+    <line x1="224" y1="288" x2="224" y2="262"/>
+    <line x1="428" y1="140" x2="428" y2="150"/>
+    <line x1="576" y1="140" x2="576" y2="156"/>
+    <line x1="298" y1="178" x2="298" y2="200"/>
+    <line x1="400" y1="330" x2="400" y2="313"/>
+  </g>
+
+  <!-- 说明 -->
+  <text x="176" y="500" font-size="11" fill="#8a97a3">注：编号与正文「资源接口」列表一一对应；示意图非等比例，具体尺寸见产品尺寸页。</text>
+  <text x="176" y="108" font-size="15" font-weight="700" fill="#0b3c5d">灵眸 3D 板载资源（顶视图）</text>
+</svg>

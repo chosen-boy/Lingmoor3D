@@ -1,0 +1,1334 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="灵眸（LingMou）双目立体视觉相机 —— 基于 RDK X5 平台的双目相机产品文档">
+      
+      
+        <meta name="author" content="广州灵鲛科技有限公司">
+      
+      
+        <link rel="canonical" href="https://chosen-boy.github.io/Lingmoor3D/camera-options/">
+      
+      
+        <link rel="prev" href="../web-console/">
+      
+      
+        <link rel="next" href="../environment/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>启动项与运行模式 - 灵眸双目相机文档</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#启动项与运行模式" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="灵眸双目相机文档" class="md-header__button md-logo" aria-label="灵眸双目相机文档" data-md-component="logo">
+      
+  <img src="../assets/images/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            灵眸双目相机文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              启动项与运行模式
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/chosen-boy/Lingmoor3D" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chosen-boy/Lingmoor3D
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="灵眸双目相机文档" class="md-nav__button md-logo" aria-label="灵眸双目相机文档" data-md-component="logo">
+      
+  <img src="../assets/images/logo.png" alt="logo">
+
+    </a>
+    灵眸双目相机文档
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/chosen-boy/Lingmoor3D" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chosen-boy/Lingmoor3D
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    产品简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../specifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    规格参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装连接
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    网页控制台
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    启动项与运行模式
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    启动项与运行模式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#开机链路" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开机链路
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#启动项清单" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        启动项清单
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#camera_optionsjson-结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        camera_options.json 结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="camera_options.json 结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#新增一个启动项" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增一个启动项
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#手动运行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        手动运行
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#关键参数速查" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        关键参数速查
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发环境搭建
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-board/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多板隔离与网络
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    相机标定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    深度感知与点云
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    时间同步与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    示例代码
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统镜像烧录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    相关资料
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    产品 FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    更新日志
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#开机链路" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开机链路
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#启动项清单" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        启动项清单
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#camera_optionsjson-结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        camera_options.json 结构
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="camera_options.json 结构">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#新增一个启动项" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        新增一个启动项
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#手动运行" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        手动运行
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#关键参数速查" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        关键参数速查
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="启动项与运行模式">启动项与运行模式<a class="headerlink" href="#启动项与运行模式" title="Permanent link">#</a></h1>
+<p>灵眸 3D 提供多种<strong>启动项</strong>，对应不同的传感器、分辨率与深度模型组合。开机默认项与全部启动项都在 <code>src/camera_options.json</code> 里定义，在网页控制台里点一下即可切换。</p>
+<h2 id="开机链路">开机链路<a class="headerlink" href="#开机链路" title="Permanent link">#</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>rc.local（sleep 15，等驱动就绪）
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  └─ ros2 launch ~/lings_ws/src/auto_start.launch.py
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>       └─ camera_control_service.py --autostart-delay 5     ← 相机控制服务（唯一 owner）
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>            └─ 读取 camera_options.json 的 default
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                 └─ 启动对应的 run_*.sh（ros2 launch stereonet_model_web_visual_v2.4_int16_1280_704.launch.py）
+</code></pre></div>
+<p><code>auto_start.launch.py</code> 里<strong>只启动控制服务</strong>，相机由控制服务按 <code>camera_options.json</code> 的 <code>default</code> 启动。切换启动项时，控制服务会把旧的那一整套（ros2 launch 及其拉起的各个节点）按进程组整组回收。</p>
+<p><code>/etc/rc.local</code> 参考写法（必须绝对路径，<code>rc.local</code> 以 root 运行，<code>~</code> 会展开成 <code>/root</code>）：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="ch">#!/bin/bash</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sleep<span class="w"> </span><span class="m">15</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nb">source</span><span class="w"> </span>/opt/tros/humble/setup.bash
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">source</span><span class="w"> </span>/home/sunrise/lings_ws/install/setup.bash
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>ros2<span class="w"> </span>launch<span class="w"> </span>/home/sunrise/lings_ws/src/auto_start.launch.py<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span>&gt;/var/log/lings_boot.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">不用手写 ROS_DOMAIN_ID</p>
+<p>控制服务会按本机 IP 最后一段自动派生 DDS 域（<code>192.168.0.12</code> → <code>ROS_DOMAIN_ID=112</code>），详见 <a href="../multi-board/">多板隔离与网络</a>。</p>
+</div>
+<h2 id="启动项清单">启动项清单<a class="headerlink" href="#启动项清单" title="Permanent link">#</a></h2>
+<p><code>camera_options.json</code> 中默认项为 <code>imx219_1280_704_plus</code>，共 9 项（出厂默认开机启动项以控制台「启动项」页实际显示为准）：</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>名称</th>
+<th>传感器 / 分辨率</th>
+<th>深度模型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>imx219_1280_704_plus</code></td>
+<td>imx219 高分辨率模型（<strong>默认</strong>）</td>
+<td>IMX219，主码流 1280 × 704 @30 + 子码流 1632 × 1232 @10</td>
+<td>v2.4_int16_1280_704</td>
+<td>满载，网页预览用子码流看原图</td>
+</tr>
+<tr>
+<td><code>imx219_640x352</code></td>
+<td>imx219 小分辨率模型</td>
+<td>IMX219，640 × 352 @30</td>
+<td>v2.4_int16</td>
+<td>通道 2/0，上下拼接，省算力</td>
+</tr>
+<tr>
+<td><code>imx219_1632x1232_combine</code></td>
+<td>imx219 双目 1632×1232 左右拼接（纯显示）</td>
+<td>IMX219，单目 1632 × 1232 @30，左右拼接成 3264 × 1232</td>
+<td>不走 StereoNet</td>
+<td>只看原图，不出深度</td>
+</tr>
+<tr>
+<td><code>sc123_1280x704</code></td>
+<td>sc123gs 双目 1280x704 + StereoNet</td>
+<td>SC132GS，1280 × 704 @30</td>
+<td>v2.4_int16_1280_704</td>
+<td>通道 2/0，rotation 90，上下拼接</td>
+</tr>
+<tr>
+<td><code>sc123_640x352_160</code></td>
+<td>sc123gs 双目 640x352_160 + StereoNet</td>
+<td>SC132GS，640 × 352 @30</td>
+<td>v2.4_int16</td>
+<td>通道 2/0，rotation 90</td>
+</tr>
+<tr>
+<td><code>sc123_640x352_200</code></td>
+<td>sc123gs 双目 640x352_200 + StereoNet</td>
+<td>SC132GS，640 × 352 @30</td>
+<td>v2.4_int16</td>
+<td>同上，不同模型参数</td>
+</tr>
+<tr>
+<td><code>run_stereo</code></td>
+<td>长相机默认</td>
+<td>640 × 352</td>
+<td>v2.4_int16</td>
+<td><code>lpwm_enable=True</code>，硬件同步</td>
+</tr>
+<tr>
+<td><code>run_stereo_bgr8</code></td>
+<td>bgr8 格式输出</td>
+<td>640 × 352</td>
+<td>v2.4_int16</td>
+<td>通道 0/2，上下拼接</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>不启动相机</td>
+<td>—</td>
+<td>—</td>
+<td>只保留控制服务与网页</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">怎么选</p>
+<ul>
+<li>默认用 <code>imx219_1280_704_plus</code>：分辨率与帧率平衡，网页预览走子码流看 1632×1232 原图</li>
+<li>算力紧张 / 只做避障：<code>imx219_640x352</code></li>
+<li>高速运动场景（SC132GS 全局快门）：<code>sc123_1280x704</code></li>
+<li>只想看左右目原图、不跑深度：<code>imx219_1632x1232_combine</code></li>
+</ul>
+</div>
+<h2 id="camera_optionsjson-结构">camera_options.json 结构<a class="headerlink" href="#camera_optionsjson-结构" title="Permanent link">#</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"imx219_1280_704_plus"</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"imx219_640x352"</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"imx219小分辨率模型"</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">"desc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"通道 0/2，上下拼接"</span><span class="p">,</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="nt">"script"</span><span class="p">:</span><span class="w"> </span><span class="s2">"run_stereo_imx219_640_352.sh"</span><span class="p">,</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td>开机默认项 id，可在控制台「设为开机默认」修改</td>
+</tr>
+<tr>
+<td><code>options[].id</code></td>
+<td>唯一标识，接口与页面都用它</td>
+</tr>
+<tr>
+<td><code>options[].name</code></td>
+<td>页面上显示的名称</td>
+</tr>
+<tr>
+<td><code>options[].desc</code></td>
+<td>一句话说明</td>
+</tr>
+<tr>
+<td><code>options[].script</code></td>
+<td>对应 <code>src/</code> 下的启动脚本</td>
+</tr>
+<tr>
+<td><code>options[].args</code></td>
+<td>追加给脚本的参数数组，可为空</td>
+</tr>
+</tbody>
+</table>
+<h3 id="新增一个启动项">新增一个启动项<a class="headerlink" href="#新增一个启动项" title="Permanent link">#</a></h3>
+<ol>
+<li>复制一份相近的 <code>run_*.sh</code>，改名（例如 <code>run_stereo_imx219_1280_704_lowlight.sh</code>），按需修改脚本顶部的参数</li>
+<li>在 <code>camera_options.json</code> 的 <code>options</code> 里追加一项，<code>script</code> 指向新脚本</li>
+<li>在控制台刷新即可看到新项（无需重启服务）</li>
+</ol>
+<h2 id="手动运行">手动运行<a class="headerlink" href="#手动运行" title="Permanent link">#</a></h2>
+<p>不走控制台时，直接执行对应脚本（脚本会自动 source <code>lings_env.sh</code> 与 TROS 环境）：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">cd</span><span class="w"> </span>~/lings_ws
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">source</span><span class="w"> </span>/opt/tros/humble/setup.bash
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>bash<span class="w"> </span>src/run_stereo_imx219_1280_704_plus_raw.sh
+</code></pre></div>
+<p>脚本参数可用 <code>--参数名 值</code> 覆盖默认值，例如临时关掉图像增强：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>bash<span class="w"> </span>src/run_stereo_imx219_1280_704_plus_raw.sh<span class="w"> </span>--mipi_image_enhance<span class="w"> </span>False
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">手动运行前先停掉控制服务里的相机</p>
+<p>控制服务与手动脚本不能同时占用相机。手动调试前请先在控制台「停止」，或选择启动项 <code>none</code>。</p>
+</div>
+<h2 id="关键参数速查">关键参数速查<a class="headerlink" href="#关键参数速查" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认（IMX219 高分辨率项）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stereonet_version</code></td>
+<td><code>v2.4_int16_1280_704</code></td>
+<td>深度模型版本，对应 <code>stereonet_model_web_visual_&lt;版本&gt;.launch.py</code>，可选版本见 <a href="../depth/#模型版本">深度感知与点云 · 模型版本</a></td>
+</tr>
+<tr>
+<td><code>mipi_image_width</code> / <code>height</code></td>
+<td>1280 / 704</td>
+<td>送给 StereoNet 的主码流分辨率</td>
+</tr>
+<tr>
+<td><code>mipi_image_framerate</code></td>
+<td>30.0</td>
+<td>主码流帧率</td>
+</tr>
+<tr>
+<td><code>mipi_sub_stream_enable</code></td>
+<td>True</td>
+<td>子码流开关（网页预览看原图）</td>
+</tr>
+<tr>
+<td><code>mipi_sub_image_width</code> / <code>height</code></td>
+<td>1632 / 1232</td>
+<td>子码流分辨率</td>
+</tr>
+<tr>
+<td><code>mipi_image_subframerate</code></td>
+<td>10.0</td>
+<td>子码流帧率</td>
+</tr>
+<tr>
+<td><code>mipi_video_device</code></td>
+<td><code>imx219-1632x1232-30fps</code></td>
+<td>传感器配置名，留空则按 chip-id 自动探测</td>
+</tr>
+<tr>
+<td><code>mipi_channel</code> / <code>mipi_channel2</code></td>
+<td>0 / 2</td>
+<td>左右目 MIPI 通道（SC132GS 为 2 / 0）</td>
+</tr>
+<tr>
+<td><code>mipi_rotation</code></td>
+<td>0.0</td>
+<td>图像旋转（SC132GS 竖屏为 90.0）</td>
+</tr>
+<tr>
+<td><code>mipi_combine_layout</code></td>
+<td>vertical</td>
+<td>组合图拼接方向：上下（stereonet 按上下半幅解析）</td>
+</tr>
+<tr>
+<td><code>mipi_lpwm_enable</code></td>
+<td>False</td>
+<td>硬件同步外触发；IMX219 双目未引同步引脚，必须 False</td>
+</tr>
+<tr>
+<td><code>mipi_sw_ts_sync_enable</code></td>
+<td>True</td>
+<td>软件时间同步总开关</td>
+</tr>
+<tr>
+<td><code>mipi_image_enhance</code></td>
+<td>True</td>
+<td>组合图图像增强（背景分离 + 分通道 CLAHE）</td>
+</tr>
+<tr>
+<td><code>stereo_calib_file_path</code></td>
+<td><code>config/x5/imx219_1280x704_stereonet.yaml</code></td>
+<td>双目标定文件</td>
+</tr>
+<tr>
+<td><code>calib_method</code></td>
+<td><code>custom</code></td>
+<td>使用自定义标定文件</td>
+</tr>
+</tbody>
+</table>
+<p>完整参数见 <a href="../api/#launch-参数">API 参考 · launch 参数</a>。</p><div id="lm-md-source" data-md="IyDlkK/liqjpobnkuI7ov5DooYzmqKHlvI8KCueBteecuCAzRCDmj5DkvpvlpJrnp40qKuWQr+WKqOmhuSoq77yM5a+55bqU5LiN5ZCM55qE5Lyg5oSf5Zmo44CB5YiG6L6o546H5LiO5rex5bqm5qih5Z6L57uE5ZCI44CC5byA5py66buY6K6k6aG55LiO5YWo6YOo5ZCv5Yqo6aG56YO95ZyoIGBzcmMvY2FtZXJhX29wdGlvbnMuanNvbmAg6YeM5a6a5LmJ77yM5Zyo572R6aG15o6n5Yi25Y+w6YeM54K55LiA5LiL5Y2z5Y+v5YiH5o2i44CCCgojIyDlvIDmnLrpk77ot68KCmBgYApyYy5sb2NhbO+8iHNsZWVwIDE177yM562J6amx5Yqo5bCx57uq77yJCiAg4pSU4pSAIHJvczIgbGF1bmNoIH4vbGluZ3Nfd3Mvc3JjL2F1dG9fc3RhcnQubGF1bmNoLnB5CiAgICAgICDilJTilIAgY2FtZXJhX2NvbnRyb2xfc2VydmljZS5weSAtLWF1dG9zdGFydC1kZWxheSA1ICAgICDihpAg55u45py65o6n5Yi25pyN5Yqh77yI5ZSv5LiAIG93bmVy77yJCiAgICAgICAgICAgIOKUlOKUgCDor7vlj5YgY2FtZXJhX29wdGlvbnMuanNvbiDnmoQgZGVmYXVsdAogICAgICAgICAgICAgICAgIOKUlOKUgCDlkK/liqjlr7nlupTnmoQgcnVuXyouc2jvvIhyb3MyIGxhdW5jaCBzdGVyZW9uZXRfbW9kZWxfd2ViX3Zpc3VhbF92Mi40X2ludDE2XzEyODBfNzA0LmxhdW5jaC5wee+8iQpgYGAKCmBhdXRvX3N0YXJ0LmxhdW5jaC5weWAg6YeMKirlj6rlkK/liqjmjqfliLbmnI3liqEqKu+8jOebuOacuueUseaOp+WItuacjeWKoeaMiSBgY2FtZXJhX29wdGlvbnMuanNvbmAg55qEIGBkZWZhdWx0YCDlkK/liqjjgILliIfmjaLlkK/liqjpobnml7bvvIzmjqfliLbmnI3liqHkvJrmiorml6fnmoTpgqPkuIDmlbTlpZfvvIhyb3MyIGxhdW5jaCDlj4rlhbbmi4notbfnmoTlkITkuKroioLngrnvvInmjInov5vnqIvnu4TmlbTnu4Tlm57mlLbjgIIKCmAvZXRjL3JjLmxvY2FsYCDlj4LogIPlhpnms5XvvIjlv4Xpobvnu53lr7not6/lvoTvvIxgcmMubG9jYWxgIOS7pSByb290IOi/kOihjO+8jGB+YCDkvJrlsZXlvIDmiJAgYC9yb290YO+8ie+8mgoKYGBgYmFzaAojIS9iaW4vYmFzaApzbGVlcCAxNQpzb3VyY2UgL29wdC90cm9zL2h1bWJsZS9zZXR1cC5iYXNoCnNvdXJjZSAvaG9tZS9zdW5yaXNlL2xpbmdzX3dzL2luc3RhbGwvc2V0dXAuYmFzaApyb3MyIGxhdW5jaCAvaG9tZS9zdW5yaXNlL2xpbmdzX3dzL3NyYy9hdXRvX3N0YXJ0LmxhdW5jaC5weSBcCiAgICA+L3Zhci9sb2cvbGluZ3NfYm9vdC5sb2cgMj4mMSAmCmV4aXQgMApgYGAKCiEhISBub3RlICLkuI3nlKjmiYvlhpkgUk9TX0RPTUFJTl9JRCIKICAgIOaOp+WItuacjeWKoeS8muaMieacrOacuiBJUCDmnIDlkI7kuIDmrrXoh6rliqjmtL7nlJ8gRERTIOWfn++8iGAxOTIuMTY4LjAuMTJgIOKGkiBgUk9TX0RPTUFJTl9JRD0xMTJg77yJ77yM6K+m6KeBIFvlpJrmnb/pmpTnprvkuI7nvZHnu5xdKG11bHRpLWJvYXJkLm1kKeOAggoKIyMg5ZCv5Yqo6aG55riF5Y2VCgpgY2FtZXJhX29wdGlvbnMuanNvbmAg5Lit6buY6K6k6aG55Li6IGBpbXgyMTlfMTI4MF83MDRfcGx1c2DvvIzlhbEgOSDpobnvvIjlh7rljoLpu5jorqTlvIDmnLrlkK/liqjpobnku6XmjqfliLblj7DjgIzlkK/liqjpobnjgI3pobXlrp7pmYXmmL7npLrkuLrlh4bvvInvvJoKCnwgaWQgfCDlkI3np7AgfCDkvKDmhJ/lmaggLyDliIbovqjnjocgfCDmt7HluqbmqKHlnosgfCDor7TmmI4gfAp8IC0tLSB8IC0tLSB8IC0tLSB8IC0tLSB8IC0tLSB8CnwgYGlteDIxOV8xMjgwXzcwNF9wbHVzYCB8IGlteDIxOSDpq5jliIbovqjnjofmqKHlnovvvIgqKum7mOiupCoq77yJIHwgSU1YMjE577yM5Li756CB5rWBIDEyODAgw5cgNzA0IEAzMCArIOWtkOeggea1gSAxNjMyIMOXIDEyMzIgQDEwIHwgdjIuNF9pbnQxNl8xMjgwXzcwNCB8IOa7oei9ve+8jOe9kemhtemihOiniOeUqOWtkOeggea1geeci+WOn+WbviB8CnwgYGlteDIxOV82NDB4MzUyYCB8IGlteDIxOSDlsI/liIbovqjnjofmqKHlnosgfCBJTVgyMTnvvIw2NDAgw5cgMzUyIEAzMCB8IHYyLjRfaW50MTYgfCDpgJrpgZMgMi8w77yM5LiK5LiL5ou85o6l77yM55yB566X5YqbIHwKfCBgaW14MjE5XzE2MzJ4MTIzMl9jb21iaW5lYCB8IGlteDIxOSDlj4znm64gMTYzMsOXMTIzMiDlt6blj7Pmi7zmjqXvvIjnuq/mmL7npLrvvIkgfCBJTVgyMTnvvIzljZXnm64gMTYzMiDDlyAxMjMyIEAzMO+8jOW3puWPs+aLvOaOpeaIkCAzMjY0IMOXIDEyMzIgfCDkuI3otbAgU3RlcmVvTmV0IHwg5Y+q55yL5Y6f5Zu+77yM5LiN5Ye65rex5bqmIHwKfCBgc2MxMjNfMTI4MHg3MDRgIHwgc2MxMjNncyDlj4znm64gMTI4MHg3MDQgKyBTdGVyZW9OZXQgfCBTQzEzMkdT77yMMTI4MCDDlyA3MDQgQDMwIHwgdjIuNF9pbnQxNl8xMjgwXzcwNCB8IOmAmumBkyAyLzDvvIxyb3RhdGlvbiA5MO+8jOS4iuS4i+aLvOaOpSB8CnwgYHNjMTIzXzY0MHgzNTJfMTYwYCB8IHNjMTIzZ3Mg5Y+M55uuIDY0MHgzNTJfMTYwICsgU3RlcmVvTmV0IHwgU0MxMzJHU++8jDY0MCDDlyAzNTIgQDMwIHwgdjIuNF9pbnQxNiB8IOmAmumBkyAyLzDvvIxyb3RhdGlvbiA5MCB8CnwgYHNjMTIzXzY0MHgzNTJfMjAwYCB8IHNjMTIzZ3Mg5Y+M55uuIDY0MHgzNTJfMjAwICsgU3RlcmVvTmV0IHwgU0MxMzJHU++8jDY0MCDDlyAzNTIgQDMwIHwgdjIuNF9pbnQxNiB8IOWQjOS4iu+8jOS4jeWQjOaooeWei+WPguaVsCB8CnwgYHJ1bl9zdGVyZW9gIHwg6ZW/55u45py66buY6K6kIHwgNjQwIMOXIDM1MiB8IHYyLjRfaW50MTYgfCBgbHB3bV9lbmFibGU9VHJ1ZWDvvIznoazku7blkIzmraUgfAp8IGBydW5fc3RlcmVvX2JncjhgIHwgYmdyOCDmoLzlvI/ovpPlh7ogfCA2NDAgw5cgMzUyIHwgdjIuNF9pbnQxNiB8IOmAmumBkyAwLzLvvIzkuIrkuIvmi7zmjqUgfAp8IGBub25lYCB8IOS4jeWQr+WKqOebuOacuiB8IOKAlCB8IOKAlCB8IOWPquS/neeVmeaOp+WItuacjeWKoeS4jue9kemhtSB8CgohISEgdGlwICLmgI7kuYjpgIkiCiAgICAtIOm7mOiupOeUqCBgaW14MjE5XzEyODBfNzA0X3BsdXNg77ya5YiG6L6o546H5LiO5bin546H5bmz6KGh77yM572R6aG16aKE6KeI6LWw5a2Q56CB5rWB55yLIDE2MzLDlzEyMzIg5Y6f5Zu+CiAgICAtIOeul+WKm+e0p+W8oCAvIOWPquWBmumBv+manO+8mmBpbXgyMTlfNjQweDM1MmAKICAgIC0g6auY6YCf6L+Q5Yqo5Zy65pmv77yIU0MxMzJHUyDlhajlsYDlv6vpl6jvvInvvJpgc2MxMjNfMTI4MHg3MDRgCiAgICAtIOWPquaDs+eci+W3puWPs+ebruWOn+WbvuOAgeS4jei3kea3seW6pu+8mmBpbXgyMTlfMTYzMngxMjMyX2NvbWJpbmVgCgojIyBjYW1lcmFfb3B0aW9ucy5qc29uIOe7k+aehAoKYGBganNvbgp7CiAgImRlZmF1bHQiOiAiaW14MjE5XzEyODBfNzA0X3BsdXMiLAogICJvcHRpb25zIjogWwogICAgewogICAgICAiaWQiOiAiaW14MjE5XzY0MHgzNTIiLAogICAgICAibmFtZSI6ICJpbXgyMTnlsI/liIbovqjnjofmqKHlnosiLAogICAgICAiZGVzYyI6ICLpgJrpgZMgMC8y77yM5LiK5LiL5ou85o6lIiwKICAgICAgInNjcmlwdCI6ICJydW5fc3RlcmVvX2lteDIxOV82NDBfMzUyLnNoIiwKICAgICAgImFyZ3MiOiBbXQogICAgfQogIF0KfQpgYGAKCnwg5a2X5q61IHwg6K+05piOIHwKfCAtLS0gfCAtLS0gfAp8IGBkZWZhdWx0YCB8IOW8gOacuum7mOiupOmhuSBpZO+8jOWPr+WcqOaOp+WItuWPsOOAjOiuvuS4uuW8gOacuum7mOiupOOAjeS/ruaUuSB8CnwgYG9wdGlvbnNbXS5pZGAgfCDllK/kuIDmoIfor4bvvIzmjqXlj6PkuI7pobXpnaLpg73nlKjlroMgfAp8IGBvcHRpb25zW10ubmFtZWAgfCDpobXpnaLkuIrmmL7npLrnmoTlkI3np7AgfAp8IGBvcHRpb25zW10uZGVzY2AgfCDkuIDlj6Xor53or7TmmI4gfAp8IGBvcHRpb25zW10uc2NyaXB0YCB8IOWvueW6lCBgc3JjL2Ag5LiL55qE5ZCv5Yqo6ISa5pysIHwKfCBgb3B0aW9uc1tdLmFyZ3NgIHwg6L+95Yqg57uZ6ISa5pys55qE5Y+C5pWw5pWw57uE77yM5Y+v5Li656m6IHwKCiMjIyDmlrDlop7kuIDkuKrlkK/liqjpobkKCjEuIOWkjeWItuS4gOS7veebuOi/keeahCBgcnVuXyouc2hg77yM5pS55ZCN77yI5L6L5aaCIGBydW5fc3RlcmVvX2lteDIxOV8xMjgwXzcwNF9sb3dsaWdodC5zaGDvvInvvIzmjInpnIDkv67mlLnohJrmnKzpobbpg6jnmoTlj4LmlbAKMi4g5ZyoIGBjYW1lcmFfb3B0aW9ucy5qc29uYCDnmoQgYG9wdGlvbnNgIOmHjOi/veWKoOS4gOmhue+8jGBzY3JpcHRgIOaMh+WQkeaWsOiEmuacrAozLiDlnKjmjqfliLblj7DliLfmlrDljbPlj6/nnIvliLDmlrDpobnvvIjml6DpnIDph43lkK/mnI3liqHvvIkKCiMjIOaJi+WKqOi/kOihjAoK5LiN6LWw5o6n5Yi25Y+w5pe277yM55u05o6l5omn6KGM5a+55bqU6ISa5pys77yI6ISa5pys5Lya6Ieq5YqoIHNvdXJjZSBgbGluZ3NfZW52LnNoYCDkuI4gVFJPUyDnjq/looPvvInvvJoKCmBgYGJhc2gKY2Qgfi9saW5nc193cwpzb3VyY2UgL29wdC90cm9zL2h1bWJsZS9zZXR1cC5iYXNoCmJhc2ggc3JjL3J1bl9zdGVyZW9faW14MjE5XzEyODBfNzA0X3BsdXNfcmF3LnNoCmBgYAoK6ISa5pys5Y+C5pWw5Y+v55SoIGAtLeWPguaVsOWQjSDlgLxgIOimhueblum7mOiupOWAvO+8jOS+i+WmguS4tOaXtuWFs+aOieWbvuWDj+WinuW8uu+8mgoKYGBgYmFzaApiYXNoIHNyYy9ydW5fc3RlcmVvX2lteDIxOV8xMjgwXzcwNF9wbHVzX3Jhdy5zaCAtLW1pcGlfaW1hZ2VfZW5oYW5jZSBGYWxzZQpgYGAKCiEhISB3YXJuaW5nICLmiYvliqjov5DooYzliY3lhYjlgZzmjonmjqfliLbmnI3liqHph4znmoTnm7jmnLoiCiAgICDmjqfliLbmnI3liqHkuI7miYvliqjohJrmnKzkuI3og73lkIzml7bljaDnlKjnm7jmnLrjgILmiYvliqjosIPor5XliY3or7flhYjlnKjmjqfliLblj7DjgIzlgZzmraLjgI3vvIzmiJbpgInmi6nlkK/liqjpobkgYG5vbmVg44CCCgojIyDlhbPplK7lj4LmlbDpgJ/mn6UKCnwg5Y+C5pWwIHwg6buY6K6k77yISU1YMjE5IOmrmOWIhui+qOeOh+mhue+8iSB8IOivtOaYjiB8CnwgLS0tIHwgLS0tIHwgLS0tIHwKfCBgc3RlcmVvbmV0X3ZlcnNpb25gIHwgYHYyLjRfaW50MTZfMTI4MF83MDRgIHwg5rex5bqm5qih5Z6L54mI5pys77yM5a+55bqUIGBzdGVyZW9uZXRfbW9kZWxfd2ViX3Zpc3VhbF8854mI5pysPi5sYXVuY2gucHlg77yM5Y+v6YCJ54mI5pys6KeBIFvmt7HluqbmhJ/nn6XkuI7ngrnkupEgwrcg5qih5Z6L54mI5pysXShkZXB0aC5tZCPmqKHlnovniYjmnKwpIHwKfCBgbWlwaV9pbWFnZV93aWR0aGAgLyBgaGVpZ2h0YCB8IDEyODAgLyA3MDQgfCDpgIHnu5kgU3RlcmVvTmV0IOeahOS4u+eggea1geWIhui+qOeOhyB8CnwgYG1pcGlfaW1hZ2VfZnJhbWVyYXRlYCB8IDMwLjAgfCDkuLvnoIHmtYHluKfnjocgfAp8IGBtaXBpX3N1Yl9zdHJlYW1fZW5hYmxlYCB8IFRydWUgfCDlrZDnoIHmtYHlvIDlhbPvvIjnvZHpobXpooTop4jnnIvljp/lm77vvIkgfAp8IGBtaXBpX3N1Yl9pbWFnZV93aWR0aGAgLyBgaGVpZ2h0YCB8IDE2MzIgLyAxMjMyIHwg5a2Q56CB5rWB5YiG6L6o546HIHwKfCBgbWlwaV9pbWFnZV9zdWJmcmFtZXJhdGVgIHwgMTAuMCB8IOWtkOeggea1geW4p+eOhyB8CnwgYG1pcGlfdmlkZW9fZGV2aWNlYCB8IGBpbXgyMTktMTYzMngxMjMyLTMwZnBzYCB8IOS8oOaEn+WZqOmFjee9ruWQje+8jOeVmeepuuWImeaMiSBjaGlwLWlkIOiHquWKqOaOoua1iyB8CnwgYG1pcGlfY2hhbm5lbGAgLyBgbWlwaV9jaGFubmVsMmAgfCAwIC8gMiB8IOW3puWPs+ebriBNSVBJIOmAmumBk++8iFNDMTMyR1Mg5Li6IDIgLyAw77yJIHwKfCBgbWlwaV9yb3RhdGlvbmAgfCAwLjAgfCDlm77lg4/ml4vovazvvIhTQzEzMkdTIOerluWxj+S4uiA5MC4w77yJIHwKfCBgbWlwaV9jb21iaW5lX2xheW91dGAgfCB2ZXJ0aWNhbCB8IOe7hOWQiOWbvuaLvOaOpeaWueWQke+8muS4iuS4i++8iHN0ZXJlb25ldCDmjInkuIrkuIvljYrluYXop6PmnpDvvIkgfAp8IGBtaXBpX2xwd21fZW5hYmxlYCB8IEZhbHNlIHwg56Gs5Lu25ZCM5q2l5aSW6Kem5Y+R77ybSU1YMjE5IOWPjOebruacquW8leWQjOatpeW8leiEmu+8jOW/hemhuyBGYWxzZSB8CnwgYG1pcGlfc3dfdHNfc3luY19lbmFibGVgIHwgVHJ1ZSB8IOi9r+S7tuaXtumXtOWQjOatpeaAu+W8gOWFsyB8CnwgYG1pcGlfaW1hZ2VfZW5oYW5jZWAgfCBUcnVlIHwg57uE5ZCI5Zu+5Zu+5YOP5aKe5by677yI6IOM5pmv5YiG56a7ICsg5YiG6YCa6YGTIENMQUhF77yJIHwKfCBgc3RlcmVvX2NhbGliX2ZpbGVfcGF0aGAgfCBgY29uZmlnL3g1L2lteDIxOV8xMjgweDcwNF9zdGVyZW9uZXQueWFtbGAgfCDlj4znm67moIflrprmlofku7YgfAp8IGBjYWxpYl9tZXRob2RgIHwgYGN1c3RvbWAgfCDkvb/nlKjoh6rlrprkuYnmoIflrprmlofku7YgfAoK5a6M5pW05Y+C5pWw6KeBIFtBUEkg5Y+C6ICDIMK3IGxhdW5jaCDlj4LmlbBdKGFwaS5tZCNsYXVuY2gt5Y+C5pWwKeOAggo=" hidden></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 广州灵鲛科技有限公司 · 灵眸 LingMou
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://www.lingjiao.com" target="_blank" rel="noopener" title="广州灵鲛科技有限公司官网" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:support@lingjiao.com" target="_blank" rel="noopener" title="技术支持邮箱" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/lm-tools.js"></script>
+      
+    
+  </body>
+</html>

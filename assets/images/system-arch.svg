@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 480" width="780" height="480" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">
+  <defs>
+    <marker id="fa" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 z" fill="#5c6b7a"/>
+    </marker>
+    <marker id="fd" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 z" fill="#e8833a"/>
+    </marker>
+  </defs>
+
+  <rect width="780" height="480" fill="#fbfdff"/>
+  <text x="40" y="36" font-size="15" font-weight="700" fill="#0b3c5d">灵眸 3D 系统框图</text>
+  <text x="40" y="56" font-size="11" fill="#8a97a3">相机负责提供严格同步的双目图像，深度计算在 RDK X5 的 BPU 上完成</text>
+
+  <!-- RDK X5 大框 -->
+  <rect x="225" y="76" width="345" height="352" rx="12" fill="#f4f8fb" stroke="#0b3c5d" stroke-width="2"/>
+  <text x="240" y="98" font-size="11.5" font-weight="600" fill="#0b3c5d">RDK X5（Sunrise 5）</text>
+
+  <!-- 内部模块 -->
+  <g font-size="11.5" text-anchor="middle">
+    <rect x="245" y="110" width="305" height="36" rx="5" fill="#dbe9f0" stroke="#7ba7bd" stroke-width="1.3"/>
+    <text x="397" y="133" fill="#0b3c5d">MIPI CSI-2 接收（4-lane · 左右目各 2-lane）</text>
+
+    <rect x="245" y="164" width="305" height="36" rx="5" fill="#dbe9f0" stroke="#7ba7bd" stroke-width="1.3"/>
+    <text x="397" y="187" fill="#0b3c5d">ISP / VPAC · 去马赛克 · 极线校正</text>
+
+    <rect x="245" y="218" width="305" height="36" rx="5" fill="#cdebe6" stroke="#0e7c86" stroke-width="1.5"/>
+    <text x="397" y="241" fill="#0a5a62" font-weight="600">BPU · 双目匹配 → 视差图</text>
+
+    <rect x="245" y="272" width="305" height="36" rx="5" fill="#dbe9f0" stroke="#7ba7bd" stroke-width="1.3"/>
+    <text x="397" y="295" fill="#0b3c5d">CPU · 深度换算 Z=fB/d · 点云生成</text>
+
+    <rect x="245" y="326" width="305" height="36" rx="5" fill="#dbe9f0" stroke="#7ba7bd" stroke-width="1.3"/>
+    <text x="397" y="349" fill="#0b3c5d">输出接口 · HDMI / 千兆网 / USB 3.0</text>
+
+    <rect x="245" y="380" width="305" height="34" rx="5" fill="#fff7ed" stroke="#e8833a" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <text x="397" y="402" fill="#a35a1c">标定文件 stereo_calib.yaml</text>
+  </g>
+
+  <!-- 内部箭头 -->
+  <g stroke="#5c6b7a" stroke-width="1.6" marker-end="url(#fa)">
+    <line x1="397" y1="146" x2="397" y2="162"/>
+    <line x1="397" y1="200" x2="397" y2="216"/>
+    <line x1="397" y1="254" x2="397" y2="270"/>
+    <line x1="397" y1="308" x2="397" y2="324"/>
+  </g>
+  <!-- 标定文件 -> BPU -->
+  <path d="M550 397 h18 v-162 h-14" fill="none" stroke="#e8833a" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#fd)"/>
+
+  <!-- 左侧模块：触发源 / 左目 / 右目 / IMU -->
+  <g font-size="11.5" text-anchor="middle">
+    <rect x="40" y="97" width="132" height="42" rx="6" fill="#fff7ed" stroke="#e8833a" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="106" y="115" fill="#a35a1c" font-weight="600">外部触发源</text>
+    <text x="106" y="131" font-size="9.5" fill="#b98a5f">3.3 V 方波 / 主控</text>
+
+    <rect x="40" y="170" width="132" height="42" rx="6" fill="#e8eef4" stroke="#6f8090" stroke-width="1.5"/>
+    <text x="106" y="188" fill="#2c3e50" font-weight="600">左目传感器</text>
+    <text x="106" y="204" font-size="9.5" fill="#7a8a99">IMX219 / SC132GS</text>
+
+    <rect x="40" y="226" width="132" height="42" rx="6" fill="#e8eef4" stroke="#6f8090" stroke-width="1.5"/>
+    <text x="106" y="244" fill="#2c3e50" font-weight="600">右目传感器</text>
+    <text x="106" y="260" font-size="9.5" fill="#7a8a99">IMX219 / SC132GS</text>
+
+    <rect x="40" y="300" width="132" height="42" rx="6" fill="#e8eef4" stroke="#6f8090" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="106" y="318" fill="#2c3e50" font-weight="600">IMU（选配）</text>
+    <text x="106" y="334" font-size="9.5" fill="#7a8a99">ICM42688-P</text>
+  </g>
+
+  <!-- 触发 -> CSI -->
+  <line x1="172" y1="118" x2="241" y2="118" stroke="#e8833a" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#fd)"/>
+
+  <!-- 左/右目 -> CSI（汇流总线） -->
+  <g stroke="#5c6b7a" stroke-width="1.6" fill="none">
+    <line x1="172" y1="191" x2="205" y2="191"/>
+    <line x1="172" y1="247" x2="205" y2="247"/>
+    <line x1="205" y1="247" x2="205" y2="136"/>
+    <line x1="205" y1="136" x2="241" y2="136" marker-end="url(#fa)"/>
+  </g>
+  <circle cx="205" cy="191" r="3" fill="#5c6b7a"/>
+  <circle cx="205" cy="247" r="3" fill="#5c6b7a"/>
+
+  <!-- IMU -> CPU -->
+  <path d="M172 321 h40 v-31 h27" fill="none" stroke="#5c6b7a" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#fa)"/>
+
+  <!-- 右侧输出 -->
+  <g font-size="11" text-anchor="middle">
+    <rect x="612" y="182" width="132" height="150" rx="8" fill="#ffffff" stroke="#0e7c86" stroke-width="1.6"/>
+    <text x="678" y="204" font-size="11.5" font-weight="600" fill="#0e7c86">输出</text>
+    <line x1="628" y1="214" x2="728" y2="214" stroke="#cfe0e8" stroke-width="1"/>
+    <text x="678" y="236" fill="#4a5b6b">深度图 Image</text>
+    <text x="678" y="258" fill="#4a5b6b">点云 PointCloud2</text>
+    <text x="678" y="280" fill="#4a5b6b">双目原图</text>
+    <text x="678" y="302" fill="#4a5b6b">ROS 2 话题</text>
+    <text x="678" y="322" font-size="9.5" fill="#8a97a3">rviz2 / 上位机 / 执行机构</text>
+  </g>
+  <line x1="570" y1="344" x2="608" y2="290" stroke="#5c6b7a" stroke-width="1.6" marker-end="url(#fa)"/>
+
+  <!-- 图例 -->
+  <g font-size="10" fill="#7a8a99">
+    <line x1="40" y1="456" x2="70" y2="456" stroke="#5c6b7a" stroke-width="1.6"/>
+    <text x="78" y="460">数据流</text>
+    <line x1="150" y1="456" x2="180" y2="456" stroke="#e8833a" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <text x="188" y="460">配置 / 同步信号</text>
+    <rect x="320" y="449" width="14" height="14" rx="3" fill="#cdebe6" stroke="#0e7c86" stroke-width="1.3"/>
+    <text x="342" y="460">BPU 加速</text>
+  </g>
+</svg>

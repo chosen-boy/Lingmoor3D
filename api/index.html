@@ -1,0 +1,2474 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="灵眸（LingMou）双目立体视觉相机 —— 基于 RDK X5 平台的双目相机产品文档">
+      
+      
+        <meta name="author" content="广州灵鲛科技有限公司">
+      
+      
+        <link rel="canonical" href="https://chosen-boy.github.io/Lingmoor3D/api/">
+      
+      
+        <link rel="prev" href="../examples/">
+      
+      
+        <link rel="next" href="../flashing/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>API 参考 - 灵眸双目相机文档</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api-参考" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="灵眸双目相机文档" class="md-header__button md-logo" aria-label="灵眸双目相机文档" data-md-component="logo">
+      
+  <img src="../assets/images/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            灵眸双目相机文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API 参考
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/chosen-boy/Lingmoor3D" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chosen-boy/Lingmoor3D
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="灵眸双目相机文档" class="md-nav__button md-logo" aria-label="灵眸双目相机文档" data-md-component="logo">
+      
+  <img src="../assets/images/logo.png" alt="logo">
+
+    </a>
+    灵眸双目相机文档
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/chosen-boy/Lingmoor3D" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    chosen-boy/Lingmoor3D
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    产品简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../specifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    规格参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装连接
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    网页控制台
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    启动项与运行模式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发环境搭建
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-board/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多板隔离与网络
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    相机标定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    深度感知与点云
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    时间同步与诊断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    示例代码
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 参考
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ros-2-接口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROS 2 接口
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ROS 2 接口">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#节点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        节点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#话题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        话题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#坐标系与-tf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        坐标系与 TF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#常用命令" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常用命令
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#launch-参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        launch 参数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="launch 参数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#深度节点与话题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        深度节点与话题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#极线校正测距与地面角度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        极线校正、测距与地面角度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#采集与传感器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        采集与传感器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#同步与标定" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        同步与标定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#保存与回放" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        保存与回放
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#网页预览" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网页预览
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#控制台-http-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        控制台 HTTP API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="控制台 HTTP API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#登录与探活" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登录与探活
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#状态与配置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        状态与配置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#相机控制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相机控制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#附加服务点云查看器--网页标定" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附加服务（点云查看器 / 网页标定）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#网络与身份" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网络与身份
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#网页标定程序接口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网页标定程序接口
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#标定文件格式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        标定文件格式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#相关页面" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相关页面
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统镜像烧录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    相关资料
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    产品 FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    技术支持
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    更新日志
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ros-2-接口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROS 2 接口
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ROS 2 接口">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#节点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        节点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#话题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        话题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#坐标系与-tf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        坐标系与 TF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#常用命令" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常用命令
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#launch-参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        launch 参数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="launch 参数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#深度节点与话题" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        深度节点与话题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#极线校正测距与地面角度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        极线校正、测距与地面角度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#采集与传感器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        采集与传感器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#同步与标定" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        同步与标定
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#保存与回放" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        保存与回放
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#网页预览" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网页预览
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#控制台-http-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        控制台 HTTP API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="控制台 HTTP API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#登录与探活" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        登录与探活
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#状态与配置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        状态与配置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#相机控制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相机控制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#附加服务点云查看器--网页标定" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附加服务（点云查看器 / 网页标定）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#网络与身份" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网络与身份
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#网页标定程序接口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        网页标定程序接口
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#标定文件格式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        标定文件格式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#相关页面" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相关页面
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="api-参考">API 参考<a class="headerlink" href="#api-参考" title="Permanent link">#</a></h1>
+<p>本页汇总灵眸 3D 实际对外提供的编程接口，内容与随货 <code>~/lings_ws</code> 工作空间源码一致：</p>
+<table>
+<thead>
+<tr>
+<th>接口层</th>
+<th>入口</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROS 2 话题</td>
+<td><code>mipi_cam</code> / <code>hobot_stereonet</code> 节点</td>
+<td>订阅图像、深度图、点云，接入自己的算法</td>
+</tr>
+<tr>
+<td>launch 参数</td>
+<td><code>src/run_stereo_*.sh</code></td>
+<td>调整分辨率、同步、标定、保存与网页预览</td>
+</tr>
+<tr>
+<td>控制台 HTTP API</td>
+<td><code>http://&lt;板子IP&gt;/api/...</code></td>
+<td>脚本化启停相机、读取状态、修改配置</td>
+</tr>
+<tr>
+<td>网页标定接口</td>
+<td><code>http://&lt;板子IP&gt;:5000/...</code></td>
+<td>抓取标定图对并打包下载</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ros-2-接口">ROS 2 接口<a class="headerlink" href="#ros-2-接口" title="Permanent link">#</a></h2>
+<h3 id="节点">节点<a class="headerlink" href="#节点" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>节点</th>
+<th>所属包</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/mipi_cam</code></td>
+<td><code>mipi_cam</code></td>
+<td>双目采集驱动：出左右目图像、拼接图、子码流、CameraInfo</td>
+</tr>
+<tr>
+<td><code>/StereoNetNode{N}</code></td>
+<td><code>hobot_stereonet</code></td>
+<td>深度推理节点：出深度图、点云、可视化与校正图</td>
+</tr>
+<tr>
+<td><code>hobot_codec_*</code></td>
+<td><code>hobot_codec</code></td>
+<td>网页预览的 NV12 → JPEG 编码</td>
+</tr>
+<tr>
+<td><code>websocket</code></td>
+<td><code>websocket</code></td>
+<td>网页预览推流，每通道一个实例，端口 <code>8080 + 通道号 × 2</code></td>
+</tr>
+<tr>
+<td><code>pointcloud_web_viewer</code></td>
+<td>本仓库</td>
+<td>点云网页查看器，端口 <code>8081</code></td>
+</tr>
+<tr>
+<td><code>calib_web.py</code></td>
+<td>本仓库</td>
+<td>网页标定程序，端口 <code>5000</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>{N}</code> 是本机 IP 最后一段，由 <code>src/lings_env.sh</code> 派生；单板未设后缀时节点名就是 <code>StereoNetNode</code>。详见 <a href="../multi-board/">多板隔离与网络</a>。</p>
+<h3 id="话题">话题<a class="headerlink" href="#话题" title="Permanent link">#</a></h3>
+<p>下表以本机后缀为 <code>12</code>（IP <code>192.168.0.12</code>）为例，实际名字以 <code>bash src/lings_env.sh --print</code> 为准。</p>
+<table>
+<thead>
+<tr>
+<th>话题</th>
+<th>类型</th>
+<th>发布者</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/image_combine_raw12</code></td>
+<td><code>sensor_msgs/Image</code></td>
+<td><code>mipi_cam</code></td>
+<td>双目拼接图（<code>vertical</code> 时上下拼接），StereoNet 输入</td>
+</tr>
+<tr>
+<td><code>/image_left_raw</code>、<code>/image_right_raw</code></td>
+<td><code>sensor_msgs/Image</code></td>
+<td><code>mipi_cam</code></td>
+<td>左右目原始图（软件同步后时间戳一致）</td>
+</tr>
+<tr>
+<td><code>/sub_image_left_raw12</code>、<code>/sub_image_right_raw12</code></td>
+<td><code>sensor_msgs/Image</code></td>
+<td><code>mipi_cam</code></td>
+<td>子码流左右眼，供网页预览看原图</td>
+</tr>
+<tr>
+<td><code>/image_combine_raw12/left/camera_info</code>、<code>/right/camera_info</code></td>
+<td><code>sensor_msgs/CameraInfo</code></td>
+<td><code>mipi_cam</code></td>
+<td>标定文件解析出的内参</td>
+</tr>
+<tr>
+<td><code>/StereoNetNode12/stereonet_depth</code></td>
+<td><code>sensor_msgs/Image</code>（<code>mono16</code>）</td>
+<td><code>hobot_stereonet</code></td>
+<td>深度图，单位 mm</td>
+</tr>
+<tr>
+<td><code>/StereoNetNode12/stereonet_depth/camera_info</code></td>
+<td><code>sensor_msgs/CameraInfo</code></td>
+<td><code>hobot_stereonet</code></td>
+<td>深度图对应的内参</td>
+</tr>
+<tr>
+<td><code>/StereoNetNode12/stereonet_pointcloud2</code></td>
+<td><code>sensor_msgs/PointCloud2</code></td>
+<td><code>hobot_stereonet</code></td>
+<td>点云，单位 m（<code>publish_pcd_enabled</code> 控制）</td>
+</tr>
+<tr>
+<td><code>/StereoNetNode12/stereonet_visual</code></td>
+<td><code>sensor_msgs/Image</code>（<code>bgr8</code>）</td>
+<td><code>hobot_stereonet</code></td>
+<td>深度伪彩可视化图（<code>publish_visual_enabled</code> 控制）</td>
+</tr>
+<tr>
+<td><code>/StereoNetNode12/rectify_left_image</code>、<code>rectify_right_image</code></td>
+<td><code>sensor_msgs/Image</code></td>
+<td><code>hobot_stereonet</code></td>
+<td>极线校正后的左右图（默认 <code>nv12</code>，<code>publish_rectify_bgr</code> 可改 <code>bgr8</code>）</td>
+</tr>
+<tr>
+<td><code>/StereoNetNode12/rectify_left_image/camera_info</code>、<code>rectify_right_image/camera_info</code></td>
+<td><code>sensor_msgs/CameraInfo</code></td>
+<td><code>hobot_stereonet</code></td>
+<td>校正后的左右目内参</td>
+</tr>
+<tr>
+<td><code>/StereoNetNode12/origin_left_image</code>、<code>origin_right_image</code></td>
+<td><code>sensor_msgs/Image</code>（<code>nv12</code>）</td>
+<td><code>hobot_stereonet</code></td>
+<td>主码流拆出的左右眼，供网页通道 2/3（<code>publish_origin_enable</code> 控制）</td>
+</tr>
+<tr>
+<td><code>/image_raw_jpeg</code> 等</td>
+<td><code>sensor_msgs/Image</code></td>
+<td><code>hobot_codec</code></td>
+<td>编码后的 JPEG 图，websocket 推流用</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">发布闸门</p>
+<p><code>mipi_cam</code> 只有在检测到订阅者（<code>get_subscription_count() &gt; 0</code>）时才发布图像；StereoNet 的 <code>rectify_*_image</code> 同样只在有订阅者时发布，点云、可视化与 <code>origin_*</code> 则分别由 <code>publish_pcd_enabled</code>、<code>publish_visual_enabled</code>、<code>publish_origin_enable</code> 控制。排查"有节点没图像"时先确认订阅者数量与 QoS，见 <a href="../diagnostics/">时间同步与诊断</a>。</p>
+</div>
+<h3 id="坐标系与-tf">坐标系与 TF<a class="headerlink" href="#坐标系与-tf" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态 TF</td>
+<td><code>camera_link</code> → <code>camera_optical_frame</code>（光轴 Z 向前、X 向右、Y 向下）</td>
+</tr>
+<tr>
+<td>点云 <code>frame_id</code></td>
+<td><code>camera_link</code>（<code>stereonet_frame_id</code>）</td>
+</tr>
+<tr>
+<td>深度图、左校正图 <code>frame_id</code></td>
+<td><code>camera_optical_frame</code></td>
+</tr>
+<tr>
+<td>右校正图 / 右原图 <code>frame_id</code></td>
+<td><code>camera_link_right</code>（<code>stereonet_frame_id_right</code>）</td>
+</tr>
+<tr>
+<td>可视化图 <code>frame_id</code></td>
+<td><code>camera_link</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="常用命令">常用命令<a class="headerlink" href="#常用命令" title="Permanent link">#</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 终端必须先 source，才能进入与相机相同的 DDS 域</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">source</span><span class="w"> </span>~/lings_ws/src/lings_env.sh
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>ros2<span class="w"> </span>node<span class="w"> </span>list
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>ros2<span class="w"> </span>topic<span class="w"> </span>list
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>ros2<span class="w"> </span>topic<span class="w"> </span>hz<span class="w"> </span>/image_combine_raw<span class="si">${</span><span class="nv">LINGS_IP_SUFFIX</span><span class="si">}</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>/StereoNetNode<span class="si">${</span><span class="nv">LINGS_IP_SUFFIX</span><span class="si">}</span>/stereonet_depth<span class="w"> </span>--once
+</code></pre></div>
+<h2 id="launch-参数">launch 参数<a class="headerlink" href="#launch-参数" title="Permanent link">#</a></h2>
+<p>所有启动脚本最终调用 <code>ros2 launch hobot_stereonet stereonet_model_web_visual_&lt;版本&gt;.launch.py</code>，参数分为以下几组。脚本里用 <code>--参数名 值</code> 覆盖默认值。</p>
+<h3 id="深度节点与话题">深度节点与话题<a class="headerlink" href="#深度节点与话题" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stereonet_version</code></td>
+<td><code>v2.4_int16_1280_704</code>（高分辨率项）</td>
+<td>模型版本，决定加载的 launch 文件；可选版本见 <a href="../depth/#模型版本">深度感知与点云 · 模型版本</a></td>
+</tr>
+<tr>
+<td><code>stereonet_model_file_path</code></td>
+<td>由版本 launch 指定</td>
+<td>模型文件路径（<code>config/DStereo*.bin</code>），一般无需手改</td>
+</tr>
+<tr>
+<td><code>stereo_node_name</code></td>
+<td><code>StereoNetNode${LINGS_IP_SUFFIX}</code></td>
+<td>节点名，同时决定私有话题命名空间</td>
+</tr>
+<tr>
+<td><code>stereo_image_topic</code></td>
+<td><code>/image_combine_raw${LINGS_IP_SUFFIX}</code></td>
+<td>StereoNet 输入的拼接图话题</td>
+</tr>
+<tr>
+<td><code>camera_info_topic</code> / <code>left_camera_info_topic</code></td>
+<td>拼接图下的 <code>/right/camera_info</code>、<code>/left/camera_info</code></td>
+<td><code>calib_method=none</code> 时内参来源</td>
+</tr>
+<tr>
+<td><code>stereonet_frame_id</code> / <code>stereonet_frame_id_right</code></td>
+<td><code>camera_link</code> / <code>camera_link_right</code></td>
+<td>左右目坐标系名称</td>
+</tr>
+<tr>
+<td><code>uncertainty_th</code></td>
+<td><code>-0.10</code></td>
+<td>不确定性过滤阈值；仅模型带不确定性输出且 &gt; 0 时生效</td>
+</tr>
+<tr>
+<td><code>render_type</code></td>
+<td><code>distance</code></td>
+<td>伪彩渲染：<code>indoor</code> / <code>outdoor</code> / <code>indoor-reverse</code> / <code>outdoor-reverse</code> / <code>distance</code> / <code>distance-reverse</code></td>
+</tr>
+<tr>
+<td><code>render_perf</code></td>
+<td><code>True</code></td>
+<td>是否写 <code>performance_*.txt</code> 性能统计</td>
+</tr>
+<tr>
+<td><code>render_max_disp</code></td>
+<td><code>80</code></td>
+<td>可视化最大视差</td>
+</tr>
+<tr>
+<td><code>render_z_near</code> / <code>render_z_range</code></td>
+<td><code>-1.0</code> / <code>3.0</code></td>
+<td>伪彩最近距离（m，<code>-1</code> 自动）/ 跨度（m）</td>
+</tr>
+<tr>
+<td><code>depth_decimal_num</code></td>
+<td><code>2</code></td>
+<td>可视化深度标注小数位（2 = cm，3 = mm）</td>
+</tr>
+<tr>
+<td><code>pointcloud_downsample_step</code></td>
+<td><code>2</code></td>
+<td>点云降采样步长（像素）</td>
+</tr>
+<tr>
+<td><code>pointcloud_height_min</code> / <code>pointcloud_height_max</code></td>
+<td><code>-5.0</code> / <code>5.0</code></td>
+<td>点云高度裁剪范围（m）</td>
+</tr>
+<tr>
+<td><code>pointcloud_depth_max</code></td>
+<td><code>5.0</code></td>
+<td>点云最大深度（m）</td>
+</tr>
+<tr>
+<td><code>publish_pcd_enabled</code></td>
+<td><code>True</code></td>
+<td>是否发布点云</td>
+</tr>
+<tr>
+<td><code>publish_visual_enabled</code></td>
+<td><code>True</code></td>
+<td>是否发布可视化图</td>
+</tr>
+<tr>
+<td><code>publish_origin_enable</code></td>
+<td><code>True</code></td>
+<td>是否发布主码流左右眼（网页通道 2/3 依赖它）</td>
+</tr>
+<tr>
+<td><code>publish_rectify_bgr</code></td>
+<td><code>False</code></td>
+<td>校正图输出 <code>bgr8</code>（否则 <code>nv12</code>）</td>
+</tr>
+<tr>
+<td><code>pcl_filter_enable</code></td>
+<td><code>False</code></td>
+<td>点云体素离群滤波开关</td>
+</tr>
+<tr>
+<td><code>grid_size</code></td>
+<td><code>0.1</code></td>
+<td>体素边长（m）</td>
+</tr>
+<tr>
+<td><code>grid_min_point_count</code></td>
+<td><code>5</code></td>
+<td>体素内最少点数</td>
+</tr>
+<tr>
+<td><code>speckle_filter_enable</code></td>
+<td><code>False</code></td>
+<td>斑点滤波开关</td>
+</tr>
+<tr>
+<td><code>max_speckle_size</code> / <code>max_disp_diff</code></td>
+<td><code>100</code> / <code>1.0</code></td>
+<td>斑点滤波兼容参数（当前版本内部固定 100 / 1.0）</td>
+</tr>
+<tr>
+<td><code>post_version</code></td>
+<td><code>auto</code></td>
+<td>后处理版本，自动按模型输出推断</td>
+</tr>
+<tr>
+<td><code>infer_thread_num</code></td>
+<td><code>2</code></td>
+<td>推理线程数</td>
+</tr>
+<tr>
+<td><code>save_thread_num</code> / <code>max_save_task</code></td>
+<td><code>4</code> / <code>50</code></td>
+<td>保存线程数 / 保存队列上限</td>
+</tr>
+<tr>
+<td><code>left_img_mask_enable</code></td>
+<td><code>False</code></td>
+<td>屏蔽左图纯黑区域的深度</td>
+</tr>
+<tr>
+<td><code>camera_fx</code> / <code>camera_fy</code> / <code>camera_cx</code> / <code>camera_cy</code></td>
+<td><code>0.0</code></td>
+<td>手动指定内参（<code>calib_method=none</code> 且无 CameraInfo 时）</td>
+</tr>
+<tr>
+<td><code>baseline</code> / <code>doffs</code></td>
+<td><code>0.0</code> / <code>0.0</code></td>
+<td>手动指定基线（m）/ 视差偏移</td>
+</tr>
+</tbody>
+</table>
+<h3 id="极线校正测距与地面角度">极线校正、测距与地面角度<a class="headerlink" href="#极线校正测距与地面角度" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>epipolar_mode</code></td>
+<td><code>False</code></td>
+<td>开启后改为发布极线对齐检查图（暂停发布 <code>stereonet_visual</code>）</td>
+</tr>
+<tr>
+<td><code>epipolar_img</code></td>
+<td><code>rect</code></td>
+<td>检查基于校正后的图像</td>
+</tr>
+<tr>
+<td><code>feature_epipolar_mode</code></td>
+<td><code>False</code></td>
+<td>用特征匹配方式生成对齐检查图</td>
+</tr>
+<tr>
+<td><code>chessboard_per_rows</code> / <code>chessboard_per_cols</code></td>
+<td><code>20</code> / <code>11</code></td>
+<td>棋盘格内角点行列数</td>
+</tr>
+<tr>
+<td><code>chessboard_square_size</code></td>
+<td><code>0.06</code></td>
+<td>棋盘格边长（m）</td>
+</tr>
+<tr>
+<td><code>measure_mode</code></td>
+<td><code>False</code></td>
+<td>在可视化图中心点叠加 ROI 测距统计</td>
+</tr>
+<tr>
+<td><code>roi_size</code></td>
+<td><code>10</code></td>
+<td>测距 ROI 尺寸（像素）</td>
+</tr>
+<tr>
+<td><code>gt_depth</code></td>
+<td><code>0.0</code></td>
+<td>真值深度（m），提供后计算相对误差</td>
+</tr>
+<tr>
+<td><code>ground_angle_enable</code></td>
+<td><code>False</code></td>
+<td>估算地面与相机 XZ 平面的夹角并叠加到可视化图</td>
+</tr>
+<tr>
+<td><code>ground_roi_center_x</code> / <code>ground_roi_center_y</code></td>
+<td><code>-1</code> / <code>-1</code></td>
+<td>地面 ROI 中心；<code>-1</code> 表示默认（水平居中、画面下部）</td>
+</tr>
+<tr>
+<td><code>ground_roi_width</code> / <code>ground_roi_height</code></td>
+<td><code>160</code> / <code>80</code></td>
+<td>地面 ROI 宽高（像素）</td>
+</tr>
+<tr>
+<td><code>ground_roi_min_valid_points</code></td>
+<td><code>100</code></td>
+<td>地面 ROI 内最少有效点数</td>
+</tr>
+</tbody>
+</table>
+<h3 id="采集与传感器">采集与传感器<a class="headerlink" href="#采集与传感器" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值（高分辨率项）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mipi_image_width</code> / <code>mipi_image_height</code></td>
+<td><code>1280</code> / <code>704</code></td>
+<td>主码流分辨率</td>
+</tr>
+<tr>
+<td><code>mipi_image_framerate</code></td>
+<td><code>30.0</code></td>
+<td>主码流帧率</td>
+</tr>
+<tr>
+<td><code>mipi_channel</code> / <code>mipi_channel2</code></td>
+<td><code>0</code> / <code>2</code></td>
+<td>左右目 MIPI 通道</td>
+</tr>
+<tr>
+<td><code>mipi_rotation</code> / <code>mipi_cal_rotation</code></td>
+<td><code>0.0</code> / <code>0.0</code></td>
+<td>图像旋转 / 标定旋转（SC132GS 为 <code>90.0</code>）</td>
+</tr>
+<tr>
+<td><code>mipi_combine_layout</code></td>
+<td><code>vertical</code></td>
+<td>拼接方向：<code>vertical</code> 上下 / <code>horizontal</code> 左右</td>
+</tr>
+<tr>
+<td><code>mipi_video_device</code></td>
+<td><code>imx219-1632x1232-30fps</code></td>
+<td>sensor 配置名；留空按 chip-id 自动探测</td>
+</tr>
+<tr>
+<td><code>mipi_sub_stream_enable</code></td>
+<td><code>True</code></td>
+<td>子码流开关</td>
+</tr>
+<tr>
+<td><code>mipi_sub_image_width</code> / <code>mipi_sub_image_height</code></td>
+<td><code>1632</code> / <code>1232</code></td>
+<td>子码流分辨率</td>
+</tr>
+<tr>
+<td><code>mipi_image_subframerate</code></td>
+<td><code>10.0</code></td>
+<td>子码流帧率</td>
+</tr>
+<tr>
+<td><code>mipi_image_enhance</code></td>
+<td><code>True</code></td>
+<td>组合图图像增强（背景分离 + 分通道 CLAHE）</td>
+</tr>
+<tr>
+<td><code>mipi_frame_ts_type</code></td>
+<td><code>realtime</code></td>
+<td>时间戳类型</td>
+</tr>
+<tr>
+<td><code>mipi_gdc_enable</code></td>
+<td><code>False</code></td>
+<td>畸变校正（GDC）开关</td>
+</tr>
+<tr>
+<td><code>mipi_camera_calibration_file_path</code></td>
+<td>空</td>
+<td>驱动侧标定文件；留空不发布 CameraInfo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="同步与标定">同步与标定<a class="headerlink" href="#同步与标定" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mipi_lpwm_enable</code></td>
+<td><code>False</code>（IMX219）/ <code>True</code>（SC132GS 硬件同步项）</td>
+<td>硬件外触发同步</td>
+</tr>
+<tr>
+<td><code>mipi_sw_ts_sync_enable</code></td>
+<td><code>True</code>（IMX219）</td>
+<td>软件时间同步总开关</td>
+</tr>
+<tr>
+<td><code>mipi_dual_start_parallel</code></td>
+<td>跟随软件同步开关</td>
+<td>两路 vflow 并发启动</td>
+</tr>
+<tr>
+<td><code>mipi_dual_start_stagger_ms</code></td>
+<td><code>0.0</code></td>
+<td>两路启动错相补偿（ms）</td>
+</tr>
+<tr>
+<td><code>mipi_sw_ts_sync_relock_period</code></td>
+<td><code>100.0</code></td>
+<td>周期性 relock 间隔（s），≤0 关闭</td>
+</tr>
+<tr>
+<td><code>mipi_sw_ts_sync_ts_offset</code></td>
+<td><code>0.0</code></td>
+<td>统一时间戳附加偏移（s）</td>
+</tr>
+<tr>
+<td><code>mipi_sw_ts_sync_pair_ts_mode</code></td>
+<td><code>0</code></td>
+<td>0 取较晚 / 1 取较早 / 2 取平均</td>
+</tr>
+<tr>
+<td><code>mipi_sw_ts_sync_debug</code></td>
+<td><code>False</code></td>
+<td>每秒打印 <code>[sw_ts_sync]</code> 诊断</td>
+</tr>
+<tr>
+<td><code>calib_method</code></td>
+<td><code>custom</code></td>
+<td><code>custom</code> 使用自定义标定文件</td>
+</tr>
+<tr>
+<td><code>stereo_calib_file_path</code></td>
+<td><code>config/x5/imx219_1280x704_stereonet.yaml</code></td>
+<td>StereoNet 双目标定文件</td>
+</tr>
+</tbody>
+</table>
+<p>同步参数的原理与验证方法见 <a href="../diagnostics/">时间同步与诊断</a>。</p>
+<h3 id="保存与回放">保存与回放<a class="headerlink" href="#保存与回放" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>save_result_flag</code></td>
+<td><code>False</code></td>
+<td>是否保存结果（批量）</td>
+</tr>
+<tr>
+<td><code>save_result_once</code></td>
+<td>—</td>
+<td>运行期设为 <code>true</code> 保存一次</td>
+</tr>
+<tr>
+<td><code>save_dir</code></td>
+<td><code>./result</code></td>
+<td>输出目录</td>
+</tr>
+<tr>
+<td><code>save_total</code> / <code>save_freq</code></td>
+<td><code>-1</code> / <code>1</code></td>
+<td>保存总帧数 / 间隔</td>
+</tr>
+<tr>
+<td><code>save_stereo_flag</code>、<code>save_origin_flag</code>、<code>save_disp_flag</code>、<code>save_uncert_flag</code>、<code>save_depth_flag</code>、<code>save_visual_flag</code>、<code>save_pcd_flag</code></td>
+<td>见启动脚本</td>
+<td>各类输出单独开关</td>
+</tr>
+<tr>
+<td><code>use_local_image_flag</code> / <code>local_image_dir</code></td>
+<td><code>False</code> / <code>./offline</code></td>
+<td>用本地图像离线回放</td>
+</tr>
+<tr>
+<td><code>image_sleep</code></td>
+<td><code>0</code></td>
+<td>离线回放每帧间隔（ms）</td>
+</tr>
+</tbody>
+</table>
+<p>保存的文件命名与格式（<code>NNNNNN_depth.png</code>、<code>NNNNNN_disp.pfm</code>、<code>NNNNNN_visual.jpg</code>、<code>NNNNNN_pointcloud.pcd</code> 等）见 <a href="../depth/#输出文件与命名">深度感知与点云 · 输出文件与命名</a>。</p>
+<h3 id="网页预览">网页预览<a class="headerlink" href="#网页预览" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stereonet_pub_web</code></td>
+<td><code>True</code></td>
+<td>是否起网页预览（codec + websocket）</td>
+</tr>
+<tr>
+<td><code>sub_stream_eyes</code></td>
+<td><code>both</code></td>
+<td>子码流路数：<code>both</code> / <code>left</code></td>
+</tr>
+<tr>
+<td><code>main_stream_eyes</code></td>
+<td><code>both</code></td>
+<td>主码流路数：<code>both</code> / <code>left</code> / <code>none</code></td>
+</tr>
+<tr>
+<td><code>websocket_channel</code> ~ <code>websocket_channel4</code></td>
+<td><code>0</code> ~ <code>3</code></td>
+<td>通道号，端口 = <code>8080 + 通道号 × 2</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="控制台-http-api">控制台 HTTP API<a class="headerlink" href="#控制台-http-api" title="Permanent link">#</a></h2>
+<p>控制服务 <code>src/camera_control_service.py</code> 监听 <code>0.0.0.0:8090</code>，nginx 在 80 端口把 <code>/api/</code> 反向代理到它。除 <code>/api/login</code>、<code>/api/auth</code> 外，所有接口都需要请求头：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="err">Authorization: Bearer &lt;token&gt;</span>
+</code></pre></div>
+<p>（也接受 <code>X-Auth-Token: &lt;token&gt;</code>）。未登录或 token 过期返回 <code>401</code>。</p>
+<h3 id="登录与探活">登录与探活<a class="headerlink" href="#登录与探活" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>请求体</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/login</code></td>
+<td><code>{"password":"..."}</code></td>
+<td>登录，返回 <code>token</code>、<code>expires_at</code>、<code>ttl</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/logout</code></td>
+<td>—</td>
+<td>退出登录</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/auth</code></td>
+<td>—</td>
+<td>探测当前 token 是否有效（公开）</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">TOKEN</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://&lt;板子IP&gt;/api/login<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"password":"root"}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import sys,json;print(json.load(sys.stdin)["token"])'</span><span class="k">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>curl<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">"</span><span class="w"> </span>http://&lt;板子IP&gt;/api/status
+</code></pre></div>
+<h3 id="状态与配置">状态与配置<a class="headerlink" href="#状态与配置" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>请求体 / 查询</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/options</code></td>
+<td>—</td>
+<td>启动项列表、开机默认项、当前选中项</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/status</code></td>
+<td><code>?tail=N</code></td>
+<td>相机状态：<code>state</code>、<code>option_id</code>、<code>pid</code>、<code>uptime_s</code>、<code>exit_code</code>、日志尾部</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/log</code></td>
+<td><code>?tail=200</code></td>
+<td>纯文本返回相机日志尾部</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/sysinfo</code></td>
+<td>—</td>
+<td>CPU / 内存 / 温度 / 负载 / 磁盘与进程组占用</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/logs</code></td>
+<td>—</td>
+<td>日志文件快照</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/logs/clear</code></td>
+<td><code>{"ros":false,"boot":true}</code></td>
+<td>清理日志</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/calib</code></td>
+<td><code>?option=ID</code></td>
+<td>标定文件路径、元信息与内容</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/calib/download</code></td>
+<td><code>?option=ID</code></td>
+<td>下载标定文件原始字节</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/calib</code></td>
+<td><code>{"option":"ID","content":"..."}</code></td>
+<td>保存标定文件（先备份 <code>.bak</code>）</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/calib/revert</code></td>
+<td><code>{"option":"ID"}</code></td>
+<td>用 <code>.bak</code> 恢复</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/script</code></td>
+<td><code>?option=ID</code></td>
+<td>启动脚本路径、元信息与内容</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/script/download</code></td>
+<td><code>?option=ID</code></td>
+<td>下载启动脚本原始字节</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/script</code></td>
+<td><code>{"option":"ID","content":"..."}</code></td>
+<td>保存脚本（强制 LF、保留可执行位、备份 <code>.bak</code>）</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/script/revert</code></td>
+<td><code>{"option":"ID"}</code></td>
+<td>用 <code>.bak</code> 恢复</td>
+</tr>
+</tbody>
+</table>
+<h3 id="相机控制">相机控制<a class="headerlink" href="#相机控制" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>请求体</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/start</code></td>
+<td><code>{"id":"可选"}</code></td>
+<td>启动指定项（若已有在跑则先停）</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/stop</code></td>
+<td>—</td>
+<td>停止当前相机进程组</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/restart</code></td>
+<td><code>{"id":"可选"}</code></td>
+<td>重启当前 / 指定项</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/default</code></td>
+<td>—</td>
+<td>清除记住的选择，按 <code>camera_options.json</code> 的 <code>default</code> 启动</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/boot_default</code></td>
+<td><code>{"id":"..."}</code></td>
+<td>设为开机默认项（改写 JSON 的 <code>default</code>）</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/enhance</code></td>
+<td><code>{"on":true\|false}</code></td>
+<td>运行时热切换图像增强（不传 <code>on</code> 则取反）</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/reboot</code></td>
+<td>—</td>
+<td>先停相机再重启板子</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/deploy</code></td>
+<td>—</td>
+<td>执行 <code>deploy_www.sh</code> 同步前端并部署 nginx</td>
+</tr>
+</tbody>
+</table>
+<h3 id="附加服务点云查看器--网页标定">附加服务（点云查看器 / 网页标定）<a class="headerlink" href="#附加服务点云查看器--网页标定" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>请求体</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/viewer</code></td>
+<td>—</td>
+<td>点云查看器状态（端口 8081）</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/apps</code></td>
+<td>—</td>
+<td>全部附加服务状态</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/viewer/start</code> / <code>/api/viewer/stop</code></td>
+<td>—</td>
+<td>启停点云查看器</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/app/start</code> / <code>/api/app/stop</code></td>
+<td><code>{"id":"calib"}</code></td>
+<td>启停网页标定（端口 5000）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="网络与身份">网络与身份<a class="headerlink" href="#网络与身份" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>请求体</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/net</code></td>
+<td>—</td>
+<td>网卡、地址、网关、DNS、身份后缀、待确认状态</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/net/apply</code></td>
+<td><code>{"iface","mode":"static\|dhcp","address","prefix","gateway","dns"}</code></td>
+<td>异步下发网络配置，90 秒未确认自动回滚</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/net/confirm</code></td>
+<td>—</td>
+<td>确认保留新配置</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/net/rollback</code></td>
+<td>—</td>
+<td>立即回滚</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/identity</code></td>
+<td><code>{"suffix":"13"}</code> 或 <code>{"suffix":null}</code></td>
+<td>固定身份后缀 / 恢复自动探测</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/wifi</code></td>
+<td>—</td>
+<td>WiFi 开关、当前连接、已扫描热点</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/wifi/toggle</code></td>
+<td><code>{"on":true\|false}</code></td>
+<td>开关射频（不传则取反）</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/wifi/scan</code></td>
+<td>—</td>
+<td>重新扫描热点</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/wifi/connect</code></td>
+<td><code>{"ssid","password","hidden"}</code></td>
+<td>连接热点</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/wifi/disconnect</code></td>
+<td>—</td>
+<td>断开当前 WiFi</td>
+</tr>
+</tbody>
+</table>
+<h3 id="网页标定程序接口">网页标定程序接口<a class="headerlink" href="#网页标定程序接口" title="Permanent link">#</a></h3>
+<p><code>calib_web.py</code>（端口 5000）自带一组简洁的 HTTP 接口：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/</code></td>
+<td>标定页面</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/video_feed</code></td>
+<td>MJPEG 实时画面</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/status</code></td>
+<td>分辨率、帧数、已捕获数量</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/start</code></td>
+<td>开始标定（激活捕获）</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/capture</code></td>
+<td>保存当前帧为 PNG（页面回车键）</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/reset</code></td>
+<td>清空已捕获列表</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/download</code></td>
+<td>打包 zip 下载，下载后自动结束标定</td>
+</tr>
+</tbody>
+</table>
+<h2 id="标定文件格式">标定文件格式<a class="headerlink" href="#标定文件格式" title="Permanent link">#</a></h2>
+<p>StereoNet 使用 Kalibr 风格的双目 YAML（<code>stereo_calib_file_path</code> 指向的文件），示例：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="err">%</span><span class="l l-Scalar l-Scalar-Plain">YAML:1.0</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="l l-Scalar l-Scalar-Plain">stereo0</span><span class="p p-Indicator">:</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">cam0</span><span class="p">:</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">camera_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pinhole</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">distortion_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equidistant</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">intrinsics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">fx</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">fy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">cx</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">cy</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">distortion_coeffs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">k1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">k2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">k3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">k4</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="nt">resolution</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1280</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">704</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">  </span><span class="nt">cam1</span><span class="p">:</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="nt">camera_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pinhole</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">    </span><span class="nt">distortion_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">equidistant</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="nt">intrinsics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">fx</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">fy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">cx</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">cy</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">    </span><span class="nt">distortion_coeffs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">k1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">k2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">k3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">k4</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="nt">resolution</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1280</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">704</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">    </span><span class="nt">T_cn_cnm1</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="nv">r00</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">r01</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">r02</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">tx</span><span class="p p-Indicator">],</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">                </span><span class="p p-Indicator">[</span><span class="nv">r10</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">r11</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">r12</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ty</span><span class="p p-Indicator">],</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">                </span><span class="p p-Indicator">[</span><span class="nv">r20</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">r21</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">r22</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">tz</span><span class="p p-Indicator">],</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">                </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1</span><span class="p p-Indicator">]]</span>
+</code></pre></div>
+<p>标定文件与启动项一一对应，例如 <code>config/x5/imx219_1280x704_stereonet.yaml</code>、<code>imx219_640x352_stereonet.yaml</code>、<code>sc123gs_1280_704_G.yaml</code>。可在控制台「标定文件」里在线查看与编辑，修改后需重启相机生效。标定流程见 <a href="../calibration/">相机标定</a>。</p>
+<h2 id="相关页面">相关页面<a class="headerlink" href="#相关页面" title="Permanent link">#</a></h2>
+<ul>
+<li>控制台功能说明：<a href="../web-console/">网页控制台</a></li>
+<li>深度算法、模型版本与输出文件：<a href="../depth/">深度感知与点云</a></li>
+<li>启动项与脚本参数：<a href="../camera-options/">启动项与运行模式</a></li>
+<li>多板 DDS 隔离：<a href="../multi-board/">多板隔离与网络</a></li>
+<li>同步诊断：<a href="../diagnostics/">时间同步与诊断</a></li>
+</ul><div id="lm-md-source" data-md="IyBBUEkg5Y+C6ICDCgrmnKzpobXmsYfmgLvngbXnnLggM0Qg5a6e6ZmF5a+55aSW5o+Q5L6b55qE57yW56iL5o6l5Y+j77yM5YaF5a655LiO6ZqP6LSnIGB+L2xpbmdzX3dzYCDlt6XkvZznqbrpl7TmupDnoIHkuIDoh7TvvJoKCnwg5o6l5Y+j5bGCIHwg5YWl5Y+jIHwg5YW45Z6L55So6YCUIHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IFJPUyAyIOivnemimCB8IGBtaXBpX2NhbWAgLyBgaG9ib3Rfc3RlcmVvbmV0YCDoioLngrkgfCDorqLpmIXlm77lg4/jgIHmt7Hluqblm77jgIHngrnkupHvvIzmjqXlhaXoh6rlt7HnmoTnrpfms5UgfAp8IGxhdW5jaCDlj4LmlbAgfCBgc3JjL3J1bl9zdGVyZW9fKi5zaGAgfCDosIPmlbTliIbovqjnjofjgIHlkIzmraXjgIHmoIflrprjgIHkv53lrZjkuI7nvZHpobXpooTop4ggfAp8IOaOp+WItuWPsCBIVFRQIEFQSSB8IGBodHRwOi8vPOadv+WtkElQPi9hcGkvLi4uYCB8IOiEmuacrOWMluWQr+WBnOebuOacuuOAgeivu+WPlueKtuaAgeOAgeS/ruaUuemFjee9riB8Cnwg572R6aG15qCH5a6a5o6l5Y+jIHwgYGh0dHA6Ly885p2/5a2QSVA+OjUwMDAvLi4uYCB8IOaKk+WPluagh+WumuWbvuWvueW5tuaJk+WMheS4i+i9vSB8CgojIyBST1MgMiDmjqXlj6MKCiMjIyDoioLngrkKCnwg6IqC54K5IHwg5omA5bGe5YyFIHwg6K+05piOIHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGAvbWlwaV9jYW1gIHwgYG1pcGlfY2FtYCB8IOWPjOebrumHh+mbhumpseWKqO+8muWHuuW3puWPs+ebruWbvuWDj+OAgeaLvOaOpeWbvuOAgeWtkOeggea1geOAgUNhbWVyYUluZm8gfAp8IGAvU3RlcmVvTmV0Tm9kZXtOfWAgfCBgaG9ib3Rfc3RlcmVvbmV0YCB8IOa3seW6puaOqOeQhuiKgueCue+8muWHuua3seW6puWbvuOAgeeCueS6keOAgeWPr+inhuWMluS4juagoeato+WbviB8CnwgYGhvYm90X2NvZGVjXypgIHwgYGhvYm90X2NvZGVjYCB8IOe9kemhtemihOiniOeahCBOVjEyIOKGkiBKUEVHIOe8lueggSB8CnwgYHdlYnNvY2tldGAgfCBgd2Vic29ja2V0YCB8IOe9kemhtemihOiniOaOqOa1ge+8jOavj+mAmumBk+S4gOS4quWunuS+i++8jOerr+WPoyBgODA4MCArIOmAmumBk+WPtyDDlyAyYCB8CnwgYHBvaW50Y2xvdWRfd2ViX3ZpZXdlcmAgfCDmnKzku5PlupMgfCDngrnkupHnvZHpobXmn6XnnIvlmajvvIznq6/lj6MgYDgwODFgIHwKfCBgY2FsaWJfd2ViLnB5YCB8IOacrOS7k+W6kyB8IOe9kemhteagh+Wumueoi+W6j++8jOerr+WPoyBgNTAwMGAgfAoKYHtOfWAg5piv5pys5py6IElQIOacgOWQjuS4gOaute+8jOeUsSBgc3JjL2xpbmdzX2Vudi5zaGAg5rS+55Sf77yb5Y2V5p2/5pyq6K6+5ZCO57yA5pe26IqC54K55ZCN5bCx5pivIGBTdGVyZW9OZXROb2RlYOOAguivpuingSBb5aSa5p2/6ZqU56a75LiO572R57ucXShtdWx0aS1ib2FyZC5tZCnjgIIKCiMjIyDor53popgKCuS4i+ihqOS7peacrOacuuWQjue8gOS4uiBgMTJg77yISVAgYDE5Mi4xNjguMC4xMmDvvInkuLrkvovvvIzlrp7pmYXlkI3lrZfku6UgYGJhc2ggc3JjL2xpbmdzX2Vudi5zaCAtLXByaW50YCDkuLrlh4bjgIIKCnwg6K+d6aKYIHwg57G75Z6LIHwg5Y+R5biD6ICFIHwg6K+05piOIHwKfCAtLS0gfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGAvaW1hZ2VfY29tYmluZV9yYXcxMmAgfCBgc2Vuc29yX21zZ3MvSW1hZ2VgIHwgYG1pcGlfY2FtYCB8IOWPjOebruaLvOaOpeWbvu+8iGB2ZXJ0aWNhbGAg5pe25LiK5LiL5ou85o6l77yJ77yMU3RlcmVvTmV0IOi+k+WFpSB8CnwgYC9pbWFnZV9sZWZ0X3Jhd2DjgIFgL2ltYWdlX3JpZ2h0X3Jhd2AgfCBgc2Vuc29yX21zZ3MvSW1hZ2VgIHwgYG1pcGlfY2FtYCB8IOW3puWPs+ebruWOn+Wni+Wbvu+8iOi9r+S7tuWQjOatpeWQjuaXtumXtOaIs+S4gOiHtO+8iSB8CnwgYC9zdWJfaW1hZ2VfbGVmdF9yYXcxMmDjgIFgL3N1Yl9pbWFnZV9yaWdodF9yYXcxMmAgfCBgc2Vuc29yX21zZ3MvSW1hZ2VgIHwgYG1pcGlfY2FtYCB8IOWtkOeggea1geW3puWPs+ecvO+8jOS+m+e9kemhtemihOiniOeci+WOn+WbviB8CnwgYC9pbWFnZV9jb21iaW5lX3JhdzEyL2xlZnQvY2FtZXJhX2luZm9g44CBYC9yaWdodC9jYW1lcmFfaW5mb2AgfCBgc2Vuc29yX21zZ3MvQ2FtZXJhSW5mb2AgfCBgbWlwaV9jYW1gIHwg5qCH5a6a5paH5Lu26Kej5p6Q5Ye655qE5YaF5Y+CIHwKfCBgL1N0ZXJlb05ldE5vZGUxMi9zdGVyZW9uZXRfZGVwdGhgIHwgYHNlbnNvcl9tc2dzL0ltYWdlYO+8iGBtb25vMTZg77yJIHwgYGhvYm90X3N0ZXJlb25ldGAgfCDmt7Hluqblm77vvIzljZXkvY0gbW0gfAp8IGAvU3RlcmVvTmV0Tm9kZTEyL3N0ZXJlb25ldF9kZXB0aC9jYW1lcmFfaW5mb2AgfCBgc2Vuc29yX21zZ3MvQ2FtZXJhSW5mb2AgfCBgaG9ib3Rfc3RlcmVvbmV0YCB8IOa3seW6puWbvuWvueW6lOeahOWGheWPgiB8CnwgYC9TdGVyZW9OZXROb2RlMTIvc3RlcmVvbmV0X3BvaW50Y2xvdWQyYCB8IGBzZW5zb3JfbXNncy9Qb2ludENsb3VkMmAgfCBgaG9ib3Rfc3RlcmVvbmV0YCB8IOeCueS6ke+8jOWNleS9jSBt77yIYHB1Ymxpc2hfcGNkX2VuYWJsZWRgIOaOp+WItu+8iSB8CnwgYC9TdGVyZW9OZXROb2RlMTIvc3RlcmVvbmV0X3Zpc3VhbGAgfCBgc2Vuc29yX21zZ3MvSW1hZ2Vg77yIYGJncjhg77yJIHwgYGhvYm90X3N0ZXJlb25ldGAgfCDmt7HluqbkvKrlvanlj6/op4bljJblm77vvIhgcHVibGlzaF92aXN1YWxfZW5hYmxlZGAg5o6n5Yi277yJIHwKfCBgL1N0ZXJlb05ldE5vZGUxMi9yZWN0aWZ5X2xlZnRfaW1hZ2Vg44CBYHJlY3RpZnlfcmlnaHRfaW1hZ2VgIHwgYHNlbnNvcl9tc2dzL0ltYWdlYCB8IGBob2JvdF9zdGVyZW9uZXRgIHwg5p6B57q/5qCh5q2j5ZCO55qE5bem5Y+z5Zu+77yI6buY6K6kIGBudjEyYO+8jGBwdWJsaXNoX3JlY3RpZnlfYmdyYCDlj6/mlLkgYGJncjhg77yJIHwKfCBgL1N0ZXJlb05ldE5vZGUxMi9yZWN0aWZ5X2xlZnRfaW1hZ2UvY2FtZXJhX2luZm9g44CBYHJlY3RpZnlfcmlnaHRfaW1hZ2UvY2FtZXJhX2luZm9gIHwgYHNlbnNvcl9tc2dzL0NhbWVyYUluZm9gIHwgYGhvYm90X3N0ZXJlb25ldGAgfCDmoKHmraPlkI7nmoTlt6blj7Pnm67lhoXlj4IgfAp8IGAvU3RlcmVvTmV0Tm9kZTEyL29yaWdpbl9sZWZ0X2ltYWdlYOOAgWBvcmlnaW5fcmlnaHRfaW1hZ2VgIHwgYHNlbnNvcl9tc2dzL0ltYWdlYO+8iGBudjEyYO+8iSB8IGBob2JvdF9zdGVyZW9uZXRgIHwg5Li756CB5rWB5ouG5Ye655qE5bem5Y+z55y877yM5L6b572R6aG16YCa6YGTIDIvM++8iGBwdWJsaXNoX29yaWdpbl9lbmFibGVgIOaOp+WItu+8iSB8CnwgYC9pbWFnZV9yYXdfanBlZ2Ag562JIHwgYHNlbnNvcl9tc2dzL0ltYWdlYCB8IGBob2JvdF9jb2RlY2AgfCDnvJbnoIHlkI7nmoQgSlBFRyDlm77vvIx3ZWJzb2NrZXQg5o6o5rWB55SoIHwKCiEhISBub3RlICLlj5HluIPpl7jpl6giCiAgICBgbWlwaV9jYW1gIOWPquacieWcqOajgOa1i+WIsOiuoumYheiAhe+8iGBnZXRfc3Vic2NyaXB0aW9uX2NvdW50KCkgPiAwYO+8ieaXtuaJjeWPkeW4g+WbvuWDj++8m1N0ZXJlb05ldCDnmoQgYHJlY3RpZnlfKl9pbWFnZWAg5ZCM5qC35Y+q5Zyo5pyJ6K6i6ZiF6ICF5pe25Y+R5biD77yM54K55LqR44CB5Y+v6KeG5YyW5LiOIGBvcmlnaW5fKmAg5YiZ5YiG5Yir55SxIGBwdWJsaXNoX3BjZF9lbmFibGVkYOOAgWBwdWJsaXNoX3Zpc3VhbF9lbmFibGVkYOOAgWBwdWJsaXNoX29yaWdpbl9lbmFibGVgIOaOp+WItuOAguaOkuafpSLmnInoioLngrnmsqHlm77lg48i5pe25YWI56Gu6K6k6K6i6ZiF6ICF5pWw6YeP5LiOIFFvU++8jOingSBb5pe26Ze05ZCM5q2l5LiO6K+K5patXShkaWFnbm9zdGljcy5tZCnjgIIKCiMjIyDlnZDmoIfns7vkuI4gVEYKCnwg6aG555uuIHwg5YC8IHwKfCAtLS0gfCAtLS0gfAp8IOmdmeaAgSBURiB8IGBjYW1lcmFfbGlua2Ag4oaSIGBjYW1lcmFfb3B0aWNhbF9mcmFtZWDvvIjlhYnovbQgWiDlkJHliY3jgIFYIOWQkeWPs+OAgVkg5ZCR5LiL77yJIHwKfCDngrnkupEgYGZyYW1lX2lkYCB8IGBjYW1lcmFfbGlua2DvvIhgc3RlcmVvbmV0X2ZyYW1lX2lkYO+8iSB8Cnwg5rex5bqm5Zu+44CB5bem5qCh5q2j5Zu+IGBmcmFtZV9pZGAgfCBgY2FtZXJhX29wdGljYWxfZnJhbWVgIHwKfCDlj7PmoKHmraPlm74gLyDlj7Pljp/lm74gYGZyYW1lX2lkYCB8IGBjYW1lcmFfbGlua19yaWdodGDvvIhgc3RlcmVvbmV0X2ZyYW1lX2lkX3JpZ2h0YO+8iSB8Cnwg5Y+v6KeG5YyW5Zu+IGBmcmFtZV9pZGAgfCBgY2FtZXJhX2xpbmtgIHwKCiMjIyDluLjnlKjlkb3ku6QKCmBgYGJhc2gKIyDnu4jnq6/lv4XpobvlhYggc291cmNl77yM5omN6IO96L+b5YWl5LiO55u45py655u45ZCM55qEIEREUyDln58Kc291cmNlIH4vbGluZ3Nfd3Mvc3JjL2xpbmdzX2Vudi5zaAoKcm9zMiBub2RlIGxpc3QKcm9zMiB0b3BpYyBsaXN0CnJvczIgdG9waWMgaHogL2ltYWdlX2NvbWJpbmVfcmF3JHtMSU5HU19JUF9TVUZGSVh9CnJvczIgdG9waWMgZWNobyAvU3RlcmVvTmV0Tm9kZSR7TElOR1NfSVBfU1VGRklYfS9zdGVyZW9uZXRfZGVwdGggLS1vbmNlCmBgYAoKIyMgbGF1bmNoIOWPguaVsAoK5omA5pyJ5ZCv5Yqo6ISa5pys5pyA57uI6LCD55SoIGByb3MyIGxhdW5jaCBob2JvdF9zdGVyZW9uZXQgc3RlcmVvbmV0X21vZGVsX3dlYl92aXN1YWxfPOeJiOacrD4ubGF1bmNoLnB5YO+8jOWPguaVsOWIhuS4uuS7peS4i+WHoOe7hOOAguiEmuacrOmHjOeUqCBgLS3lj4LmlbDlkI0g5YC8YCDopobnm5bpu5jorqTlgLzjgIIKCiMjIyDmt7HluqboioLngrnkuI7or53popgKCnwg5Y+C5pWwIHwg6buY6K6k5YC8IHwg6K+05piOIHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGBzdGVyZW9uZXRfdmVyc2lvbmAgfCBgdjIuNF9pbnQxNl8xMjgwXzcwNGDvvIjpq5jliIbovqjnjofpobnvvIkgfCDmqKHlnovniYjmnKzvvIzlhrPlrprliqDovb3nmoQgbGF1bmNoIOaWh+S7tu+8m+WPr+mAieeJiOacrOingSBb5rex5bqm5oSf55+l5LiO54K55LqRIMK3IOaooeWei+eJiOacrF0oZGVwdGgubWQj5qih5Z6L54mI5pysKSB8CnwgYHN0ZXJlb25ldF9tb2RlbF9maWxlX3BhdGhgIHwg55Sx54mI5pysIGxhdW5jaCDmjIflrpogfCDmqKHlnovmlofku7bot6/lvoTvvIhgY29uZmlnL0RTdGVyZW8qLmJpbmDvvInvvIzkuIDoiKzml6DpnIDmiYvmlLkgfAp8IGBzdGVyZW9fbm9kZV9uYW1lYCB8IGBTdGVyZW9OZXROb2RlJHtMSU5HU19JUF9TVUZGSVh9YCB8IOiKgueCueWQje+8jOWQjOaXtuWGs+WumuengeacieivnemimOWRveWQjeepuumXtCB8CnwgYHN0ZXJlb19pbWFnZV90b3BpY2AgfCBgL2ltYWdlX2NvbWJpbmVfcmF3JHtMSU5HU19JUF9TVUZGSVh9YCB8IFN0ZXJlb05ldCDovpPlhaXnmoTmi7zmjqXlm77or53popggfAp8IGBjYW1lcmFfaW5mb190b3BpY2AgLyBgbGVmdF9jYW1lcmFfaW5mb190b3BpY2AgfCDmi7zmjqXlm77kuIvnmoQgYC9yaWdodC9jYW1lcmFfaW5mb2DjgIFgL2xlZnQvY2FtZXJhX2luZm9gIHwgYGNhbGliX21ldGhvZD1ub25lYCDml7blhoXlj4LmnaXmupAgfAp8IGBzdGVyZW9uZXRfZnJhbWVfaWRgIC8gYHN0ZXJlb25ldF9mcmFtZV9pZF9yaWdodGAgfCBgY2FtZXJhX2xpbmtgIC8gYGNhbWVyYV9saW5rX3JpZ2h0YCB8IOW3puWPs+ebruWdkOagh+ezu+WQjeensCB8CnwgYHVuY2VydGFpbnR5X3RoYCB8IGAtMC4xMGAgfCDkuI3noa7lrprmgKfov4fmu6TpmIjlgLzvvJvku4XmqKHlnovluKbkuI3noa7lrprmgKfovpPlh7rkuJQgPiAwIOaXtueUn+aViCB8CnwgYHJlbmRlcl90eXBlYCB8IGBkaXN0YW5jZWAgfCDkvKrlvanmuLLmn5PvvJpgaW5kb29yYCAvIGBvdXRkb29yYCAvIGBpbmRvb3ItcmV2ZXJzZWAgLyBgb3V0ZG9vci1yZXZlcnNlYCAvIGBkaXN0YW5jZWAgLyBgZGlzdGFuY2UtcmV2ZXJzZWAgfAp8IGByZW5kZXJfcGVyZmAgfCBgVHJ1ZWAgfCDmmK/lkKblhpkgYHBlcmZvcm1hbmNlXyoudHh0YCDmgKfog73nu5/orqEgfAp8IGByZW5kZXJfbWF4X2Rpc3BgIHwgYDgwYCB8IOWPr+inhuWMluacgOWkp+inhuW3riB8CnwgYHJlbmRlcl96X25lYXJgIC8gYHJlbmRlcl96X3JhbmdlYCB8IGAtMS4wYCAvIGAzLjBgIHwg5Lyq5b2p5pyA6L+R6Led56a777yIbe+8jGAtMWAg6Ieq5Yqo77yJLyDot6jluqbvvIht77yJIHwKfCBgZGVwdGhfZGVjaW1hbF9udW1gIHwgYDJgIHwg5Y+v6KeG5YyW5rex5bqm5qCH5rOo5bCP5pWw5L2N77yIMiA9IGNt77yMMyA9IG1t77yJIHwKfCBgcG9pbnRjbG91ZF9kb3duc2FtcGxlX3N0ZXBgIHwgYDJgIHwg54K55LqR6ZmN6YeH5qC35q2l6ZW/77yI5YOP57Sg77yJIHwKfCBgcG9pbnRjbG91ZF9oZWlnaHRfbWluYCAvIGBwb2ludGNsb3VkX2hlaWdodF9tYXhgIHwgYC01LjBgIC8gYDUuMGAgfCDngrnkupHpq5jluqboo4HliarojIPlm7TvvIht77yJIHwKfCBgcG9pbnRjbG91ZF9kZXB0aF9tYXhgIHwgYDUuMGAgfCDngrnkupHmnIDlpKfmt7HluqbvvIht77yJIHwKfCBgcHVibGlzaF9wY2RfZW5hYmxlZGAgfCBgVHJ1ZWAgfCDmmK/lkKblj5HluIPngrnkupEgfAp8IGBwdWJsaXNoX3Zpc3VhbF9lbmFibGVkYCB8IGBUcnVlYCB8IOaYr+WQpuWPkeW4g+WPr+inhuWMluWbviB8CnwgYHB1Ymxpc2hfb3JpZ2luX2VuYWJsZWAgfCBgVHJ1ZWAgfCDmmK/lkKblj5HluIPkuLvnoIHmtYHlt6blj7PnnLzvvIjnvZHpobXpgJrpgZMgMi8zIOS+nei1luWug++8iSB8CnwgYHB1Ymxpc2hfcmVjdGlmeV9iZ3JgIHwgYEZhbHNlYCB8IOagoeato+Wbvui+k+WHuiBgYmdyOGDvvIjlkKbliJkgYG52MTJg77yJIHwKfCBgcGNsX2ZpbHRlcl9lbmFibGVgIHwgYEZhbHNlYCB8IOeCueS6keS9k+e0oOemu+e+pOa7pOazouW8gOWFsyB8CnwgYGdyaWRfc2l6ZWAgfCBgMC4xYCB8IOS9k+e0oOi+uemVv++8iG3vvIkgfAp8IGBncmlkX21pbl9wb2ludF9jb3VudGAgfCBgNWAgfCDkvZPntKDlhoXmnIDlsJHngrnmlbAgfAp8IGBzcGVja2xlX2ZpbHRlcl9lbmFibGVgIHwgYEZhbHNlYCB8IOaWkeeCuea7pOazouW8gOWFsyB8CnwgYG1heF9zcGVja2xlX3NpemVgIC8gYG1heF9kaXNwX2RpZmZgIHwgYDEwMGAgLyBgMS4wYCB8IOaWkeeCuea7pOazouWFvOWuueWPguaVsO+8iOW9k+WJjeeJiOacrOWGhemDqOWbuuWumiAxMDAgLyAxLjDvvIkgfAp8IGBwb3N0X3ZlcnNpb25gIHwgYGF1dG9gIHwg5ZCO5aSE55CG54mI5pys77yM6Ieq5Yqo5oyJ5qih5Z6L6L6T5Ye65o6o5patIHwKfCBgaW5mZXJfdGhyZWFkX251bWAgfCBgMmAgfCDmjqjnkIbnur/nqIvmlbAgfAp8IGBzYXZlX3RocmVhZF9udW1gIC8gYG1heF9zYXZlX3Rhc2tgIHwgYDRgIC8gYDUwYCB8IOS/neWtmOe6v+eoi+aVsCAvIOS/neWtmOmYn+WIl+S4iumZkCB8CnwgYGxlZnRfaW1nX21hc2tfZW5hYmxlYCB8IGBGYWxzZWAgfCDlsY/olL3lt6blm77nuq/pu5HljLrln5/nmoTmt7HluqYgfAp8IGBjYW1lcmFfZnhgIC8gYGNhbWVyYV9meWAgLyBgY2FtZXJhX2N4YCAvIGBjYW1lcmFfY3lgIHwgYDAuMGAgfCDmiYvliqjmjIflrprlhoXlj4LvvIhgY2FsaWJfbWV0aG9kPW5vbmVgIOS4lOaXoCBDYW1lcmFJbmZvIOaXtu+8iSB8CnwgYGJhc2VsaW5lYCAvIGBkb2Zmc2AgfCBgMC4wYCAvIGAwLjBgIHwg5omL5Yqo5oyH5a6a5Z+657q/77yIbe+8iS8g6KeG5beu5YGP56e7IHwKCiMjIyDmnoHnur/moKHmraPjgIHmtYvot53kuI7lnLDpnaLop5LluqYKCnwg5Y+C5pWwIHwg6buY6K6k5YC8IHwg6K+05piOIHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGBlcGlwb2xhcl9tb2RlYCB8IGBGYWxzZWAgfCDlvIDlkK/lkI7mlLnkuLrlj5HluIPmnoHnur/lr7npvZDmo4Dmn6Xlm77vvIjmmoLlgZzlj5HluIMgYHN0ZXJlb25ldF92aXN1YWxg77yJIHwKfCBgZXBpcG9sYXJfaW1nYCB8IGByZWN0YCB8IOajgOafpeWfuuS6juagoeato+WQjueahOWbvuWDjyB8CnwgYGZlYXR1cmVfZXBpcG9sYXJfbW9kZWAgfCBgRmFsc2VgIHwg55So54m55b6B5Yy56YWN5pa55byP55Sf5oiQ5a+56b2Q5qOA5p+l5Zu+IHwKfCBgY2hlc3Nib2FyZF9wZXJfcm93c2AgLyBgY2hlc3Nib2FyZF9wZXJfY29sc2AgfCBgMjBgIC8gYDExYCB8IOaji+ebmOagvOWGheinkueCueihjOWIl+aVsCB8CnwgYGNoZXNzYm9hcmRfc3F1YXJlX3NpemVgIHwgYDAuMDZgIHwg5qOL55uY5qC86L656ZW/77yIbe+8iSB8CnwgYG1lYXN1cmVfbW9kZWAgfCBgRmFsc2VgIHwg5Zyo5Y+v6KeG5YyW5Zu+5Lit5b+D54K55Y+g5YqgIFJPSSDmtYvot53nu5/orqEgfAp8IGByb2lfc2l6ZWAgfCBgMTBgIHwg5rWL6LedIFJPSSDlsLrlr7jvvIjlg4/ntKDvvIkgfAp8IGBndF9kZXB0aGAgfCBgMC4wYCB8IOecn+WAvOa3seW6pu+8iG3vvInvvIzmj5DkvpvlkI7orqHnrpfnm7jlr7nor6/lt64gfAp8IGBncm91bmRfYW5nbGVfZW5hYmxlYCB8IGBGYWxzZWAgfCDkvLDnrpflnLDpnaLkuI7nm7jmnLogWFog5bmz6Z2i55qE5aS56KeS5bm25Y+g5Yqg5Yiw5Y+v6KeG5YyW5Zu+IHwKfCBgZ3JvdW5kX3JvaV9jZW50ZXJfeGAgLyBgZ3JvdW5kX3JvaV9jZW50ZXJfeWAgfCBgLTFgIC8gYC0xYCB8IOWcsOmdoiBST0kg5Lit5b+D77ybYC0xYCDooajnpLrpu5jorqTvvIjmsLTlubPlsYXkuK3jgIHnlLvpnaLkuIvpg6jvvIkgfAp8IGBncm91bmRfcm9pX3dpZHRoYCAvIGBncm91bmRfcm9pX2hlaWdodGAgfCBgMTYwYCAvIGA4MGAgfCDlnLDpnaIgUk9JIOWuvemrmO+8iOWDj+e0oO+8iSB8CnwgYGdyb3VuZF9yb2lfbWluX3ZhbGlkX3BvaW50c2AgfCBgMTAwYCB8IOWcsOmdoiBST0kg5YaF5pyA5bCR5pyJ5pWI54K55pWwIHwKCiMjIyDph4fpm4bkuI7kvKDmhJ/lmagKCnwg5Y+C5pWwIHwg6buY6K6k5YC877yI6auY5YiG6L6o546H6aG577yJIHwg6K+05piOIHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGBtaXBpX2ltYWdlX3dpZHRoYCAvIGBtaXBpX2ltYWdlX2hlaWdodGAgfCBgMTI4MGAgLyBgNzA0YCB8IOS4u+eggea1geWIhui+qOeOhyB8CnwgYG1pcGlfaW1hZ2VfZnJhbWVyYXRlYCB8IGAzMC4wYCB8IOS4u+eggea1geW4p+eOhyB8CnwgYG1pcGlfY2hhbm5lbGAgLyBgbWlwaV9jaGFubmVsMmAgfCBgMGAgLyBgMmAgfCDlt6blj7Pnm64gTUlQSSDpgJrpgZMgfAp8IGBtaXBpX3JvdGF0aW9uYCAvIGBtaXBpX2NhbF9yb3RhdGlvbmAgfCBgMC4wYCAvIGAwLjBgIHwg5Zu+5YOP5peL6L2sIC8g5qCH5a6a5peL6L2s77yIU0MxMzJHUyDkuLogYDkwLjBg77yJIHwKfCBgbWlwaV9jb21iaW5lX2xheW91dGAgfCBgdmVydGljYWxgIHwg5ou85o6l5pa55ZCR77yaYHZlcnRpY2FsYCDkuIrkuIsgLyBgaG9yaXpvbnRhbGAg5bem5Y+zIHwKfCBgbWlwaV92aWRlb19kZXZpY2VgIHwgYGlteDIxOS0xNjMyeDEyMzItMzBmcHNgIHwgc2Vuc29yIOmFjee9ruWQje+8m+eVmeepuuaMiSBjaGlwLWlkIOiHquWKqOaOoua1iyB8CnwgYG1pcGlfc3ViX3N0cmVhbV9lbmFibGVgIHwgYFRydWVgIHwg5a2Q56CB5rWB5byA5YWzIHwKfCBgbWlwaV9zdWJfaW1hZ2Vfd2lkdGhgIC8gYG1pcGlfc3ViX2ltYWdlX2hlaWdodGAgfCBgMTYzMmAgLyBgMTIzMmAgfCDlrZDnoIHmtYHliIbovqjnjocgfAp8IGBtaXBpX2ltYWdlX3N1YmZyYW1lcmF0ZWAgfCBgMTAuMGAgfCDlrZDnoIHmtYHluKfnjocgfAp8IGBtaXBpX2ltYWdlX2VuaGFuY2VgIHwgYFRydWVgIHwg57uE5ZCI5Zu+5Zu+5YOP5aKe5by677yI6IOM5pmv5YiG56a7ICsg5YiG6YCa6YGTIENMQUhF77yJIHwKfCBgbWlwaV9mcmFtZV90c190eXBlYCB8IGByZWFsdGltZWAgfCDml7bpl7TmiLPnsbvlnosgfAp8IGBtaXBpX2dkY19lbmFibGVgIHwgYEZhbHNlYCB8IOeVuOWPmOagoeato++8iEdEQ++8ieW8gOWFsyB8CnwgYG1pcGlfY2FtZXJhX2NhbGlicmF0aW9uX2ZpbGVfcGF0aGAgfCDnqbogfCDpqbHliqjkvqfmoIflrprmlofku7bvvJvnlZnnqbrkuI3lj5HluIMgQ2FtZXJhSW5mbyB8CgojIyMg5ZCM5q2l5LiO5qCH5a6aCgp8IOWPguaVsCB8IOm7mOiupOWAvCB8IOivtOaYjiB8CnwgLS0tIHwgLS0tIHwgLS0tIHwKfCBgbWlwaV9scHdtX2VuYWJsZWAgfCBgRmFsc2Vg77yISU1YMjE577yJLyBgVHJ1ZWDvvIhTQzEzMkdTIOehrOS7tuWQjOatpemhue+8iSB8IOehrOS7tuWkluinpuWPkeWQjOatpSB8CnwgYG1pcGlfc3dfdHNfc3luY19lbmFibGVgIHwgYFRydWVg77yISU1YMjE577yJIHwg6L2v5Lu25pe26Ze05ZCM5q2l5oC75byA5YWzIHwKfCBgbWlwaV9kdWFsX3N0YXJ0X3BhcmFsbGVsYCB8IOi3n+maj+i9r+S7tuWQjOatpeW8gOWFsyB8IOS4pOi3ryB2ZmxvdyDlubblj5HlkK/liqggfAp8IGBtaXBpX2R1YWxfc3RhcnRfc3RhZ2dlcl9tc2AgfCBgMC4wYCB8IOS4pOi3r+WQr+WKqOmUmeebuOihpeWBv++8iG1z77yJIHwKfCBgbWlwaV9zd190c19zeW5jX3JlbG9ja19wZXJpb2RgIHwgYDEwMC4wYCB8IOWRqOacn+aApyByZWxvY2sg6Ze06ZqU77yIc++8ie+8jOKJpDAg5YWz6ZetIHwKfCBgbWlwaV9zd190c19zeW5jX3RzX29mZnNldGAgfCBgMC4wYCB8IOe7n+S4gOaXtumXtOaIs+mZhOWKoOWBj+enu++8iHPvvIkgfAp8IGBtaXBpX3N3X3RzX3N5bmNfcGFpcl90c19tb2RlYCB8IGAwYCB8IDAg5Y+W6L6D5pmaIC8gMSDlj5bovoPml6kgLyAyIOWPluW5s+WdhyB8CnwgYG1pcGlfc3dfdHNfc3luY19kZWJ1Z2AgfCBgRmFsc2VgIHwg5q+P56eS5omT5Y2wIGBbc3dfdHNfc3luY11gIOiviuaWrSB8CnwgYGNhbGliX21ldGhvZGAgfCBgY3VzdG9tYCB8IGBjdXN0b21gIOS9v+eUqOiHquWumuS5ieagh+WumuaWh+S7tiB8CnwgYHN0ZXJlb19jYWxpYl9maWxlX3BhdGhgIHwgYGNvbmZpZy94NS9pbXgyMTlfMTI4MHg3MDRfc3RlcmVvbmV0LnlhbWxgIHwgU3RlcmVvTmV0IOWPjOebruagh+WumuaWh+S7tiB8CgrlkIzmraXlj4LmlbDnmoTljp/nkIbkuI7pqozor4Hmlrnms5Xop4EgW+aXtumXtOWQjOatpeS4juiviuaWrV0oZGlhZ25vc3RpY3MubWQp44CCCgojIyMg5L+d5a2Y5LiO5Zue5pS+Cgp8IOWPguaVsCB8IOm7mOiupOWAvCB8IOivtOaYjiB8CnwgLS0tIHwgLS0tIHwgLS0tIHwKfCBgc2F2ZV9yZXN1bHRfZmxhZ2AgfCBgRmFsc2VgIHwg5piv5ZCm5L+d5a2Y57uT5p6c77yI5om56YeP77yJIHwKfCBgc2F2ZV9yZXN1bHRfb25jZWAgfCDigJQgfCDov5DooYzmnJ/orr7kuLogYHRydWVgIOS/neWtmOS4gOasoSB8CnwgYHNhdmVfZGlyYCB8IGAuL3Jlc3VsdGAgfCDovpPlh7rnm67lvZUgfAp8IGBzYXZlX3RvdGFsYCAvIGBzYXZlX2ZyZXFgIHwgYC0xYCAvIGAxYCB8IOS/neWtmOaAu+W4p+aVsCAvIOmXtOmalCB8CnwgYHNhdmVfc3RlcmVvX2ZsYWdg44CBYHNhdmVfb3JpZ2luX2ZsYWdg44CBYHNhdmVfZGlzcF9mbGFnYOOAgWBzYXZlX3VuY2VydF9mbGFnYOOAgWBzYXZlX2RlcHRoX2ZsYWdg44CBYHNhdmVfdmlzdWFsX2ZsYWdg44CBYHNhdmVfcGNkX2ZsYWdgIHwg6KeB5ZCv5Yqo6ISa5pysIHwg5ZCE57G76L6T5Ye65Y2V54us5byA5YWzIHwKfCBgdXNlX2xvY2FsX2ltYWdlX2ZsYWdgIC8gYGxvY2FsX2ltYWdlX2RpcmAgfCBgRmFsc2VgIC8gYC4vb2ZmbGluZWAgfCDnlKjmnKzlnLDlm77lg4/nprvnur/lm57mlL4gfAp8IGBpbWFnZV9zbGVlcGAgfCBgMGAgfCDnprvnur/lm57mlL7mr4/luKfpl7TpmpTvvIhtc++8iSB8Cgrkv53lrZjnmoTmlofku7blkb3lkI3kuI7moLzlvI/vvIhgTk5OTk5OX2RlcHRoLnBuZ2DjgIFgTk5OTk5OX2Rpc3AucGZtYOOAgWBOTk5OTk5fdmlzdWFsLmpwZ2DjgIFgTk5OTk5OX3BvaW50Y2xvdWQucGNkYCDnrYnvvInop4EgW+a3seW6puaEn+efpeS4jueCueS6kSDCtyDovpPlh7rmlofku7bkuI7lkb3lkI1dKGRlcHRoLm1kI+i+k+WHuuaWh+S7tuS4juWRveWQjSnjgIIKCiMjIyDnvZHpobXpooTop4gKCnwg5Y+C5pWwIHwg6buY6K6k5YC8IHwg6K+05piOIHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGBzdGVyZW9uZXRfcHViX3dlYmAgfCBgVHJ1ZWAgfCDmmK/lkKbotbfnvZHpobXpooTop4jvvIhjb2RlYyArIHdlYnNvY2tldO+8iSB8CnwgYHN1Yl9zdHJlYW1fZXllc2AgfCBgYm90aGAgfCDlrZDnoIHmtYHot6/mlbDvvJpgYm90aGAgLyBgbGVmdGAgfAp8IGBtYWluX3N0cmVhbV9leWVzYCB8IGBib3RoYCB8IOS4u+eggea1gei3r+aVsO+8mmBib3RoYCAvIGBsZWZ0YCAvIGBub25lYCB8CnwgYHdlYnNvY2tldF9jaGFubmVsYCB+IGB3ZWJzb2NrZXRfY2hhbm5lbDRgIHwgYDBgIH4gYDNgIHwg6YCa6YGT5Y+377yM56uv5Y+jID0gYDgwODAgKyDpgJrpgZPlj7cgw5cgMmAgfAoKIyMg5o6n5Yi25Y+wIEhUVFAgQVBJCgrmjqfliLbmnI3liqEgYHNyYy9jYW1lcmFfY29udHJvbF9zZXJ2aWNlLnB5YCDnm5HlkKwgYDAuMC4wLjA6ODA5MGDvvIxuZ2lueCDlnKggODAg56uv5Y+j5oqKIGAvYXBpL2Ag5Y+N5ZCR5Luj55CG5Yiw5a6D44CC6ZmkIGAvYXBpL2xvZ2luYOOAgWAvYXBpL2F1dGhgIOWklu+8jOaJgOacieaOpeWPo+mDvemcgOimgeivt+axguWktO+8mgoKYGBgaHR0cApBdXRob3JpemF0aW9uOiBCZWFyZXIgPHRva2VuPgpgYGAKCu+8iOS5n+aOpeWPlyBgWC1BdXRoLVRva2VuOiA8dG9rZW4+YO+8ieOAguacqueZu+W9leaIliB0b2tlbiDov4fmnJ/ov5Tlm54gYDQwMWDjgIIKCiMjIyDnmbvlvZXkuI7mjqLmtLsKCnwg5pa55rOVIHwg6Lev5b6EIHwg6K+35rGC5L2TIHwg6K+05piOIHwKfCAtLS0gfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGBQT1NUYCB8IGAvYXBpL2xvZ2luYCB8IGB7InBhc3N3b3JkIjoiLi4uIn1gIHwg55m75b2V77yM6L+U5ZueIGB0b2tlbmDjgIFgZXhwaXJlc19hdGDjgIFgdHRsYCB8CnwgYFBPU1RgIHwgYC9hcGkvbG9nb3V0YCB8IOKAlCB8IOmAgOWHuueZu+W9lSB8CnwgYEdFVGAgfCBgL2FwaS9hdXRoYCB8IOKAlCB8IOaOoua1i+W9k+WJjSB0b2tlbiDmmK/lkKbmnInmlYjvvIjlhazlvIDvvIkgfAoKYGBgYmFzaApUT0tFTj0kKGN1cmwgLXMgLVggUE9TVCBodHRwOi8vPOadv+WtkElQPi9hcGkvbG9naW4gXAogIC1IICdDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb24nIFwKICAtZCAneyJwYXNzd29yZCI6InJvb3QifScgfCBweXRob24zIC1jICdpbXBvcnQgc3lzLGpzb247cHJpbnQoanNvbi5sb2FkKHN5cy5zdGRpbilbInRva2VuIl0pJykKCmN1cmwgLXMgLUggIkF1dGhvcml6YXRpb246IEJlYXJlciAkVE9LRU4iIGh0dHA6Ly885p2/5a2QSVA+L2FwaS9zdGF0dXMKYGBgCgojIyMg54q25oCB5LiO6YWN572uCgp8IOaWueazlSB8IOi3r+W+hCB8IOivt+axguS9kyAvIOafpeivoiB8IOivtOaYjiB8CnwgLS0tIHwgLS0tIHwgLS0tIHwgLS0tIHwKfCBgR0VUYCB8IGAvYXBpL29wdGlvbnNgIHwg4oCUIHwg5ZCv5Yqo6aG55YiX6KGo44CB5byA5py66buY6K6k6aG544CB5b2T5YmN6YCJ5Lit6aG5IHwKfCBgR0VUYCB8IGAvYXBpL3N0YXR1c2AgfCBgP3RhaWw9TmAgfCDnm7jmnLrnirbmgIHvvJpgc3RhdGVg44CBYG9wdGlvbl9pZGDjgIFgcGlkYOOAgWB1cHRpbWVfc2DjgIFgZXhpdF9jb2RlYOOAgeaXpeW/l+WwvumDqCB8CnwgYEdFVGAgfCBgL2FwaS9sb2dgIHwgYD90YWlsPTIwMGAgfCDnuq/mlofmnKzov5Tlm57nm7jmnLrml6Xlv5flsL7pg6ggfAp8IGBHRVRgIHwgYC9hcGkvc3lzaW5mb2AgfCDigJQgfCBDUFUgLyDlhoXlrZggLyDmuKnluqYgLyDotJ/ovb0gLyDno4Hnm5jkuI7ov5vnqIvnu4TljaDnlKggfAp8IGBHRVRgIHwgYC9hcGkvbG9nc2AgfCDigJQgfCDml6Xlv5fmlofku7blv6vnhacgfAp8IGBQT1NUYCB8IGAvYXBpL2xvZ3MvY2xlYXJgIHwgYHsicm9zIjpmYWxzZSwiYm9vdCI6dHJ1ZX1gIHwg5riF55CG5pel5b+XIHwKfCBgR0VUYCB8IGAvYXBpL2NhbGliYCB8IGA/b3B0aW9uPUlEYCB8IOagh+WumuaWh+S7tui3r+W+hOOAgeWFg+S/oeaBr+S4juWGheWuuSB8CnwgYEdFVGAgfCBgL2FwaS9jYWxpYi9kb3dubG9hZGAgfCBgP29wdGlvbj1JRGAgfCDkuIvovb3moIflrprmlofku7bljp/lp4vlrZfoioIgfAp8IGBQT1NUYCB8IGAvYXBpL2NhbGliYCB8IGB7Im9wdGlvbiI6IklEIiwiY29udGVudCI6Ii4uLiJ9YCB8IOS/neWtmOagh+WumuaWh+S7tu+8iOWFiOWkh+S7vSBgLmJha2DvvIkgfAp8IGBQT1NUYCB8IGAvYXBpL2NhbGliL3JldmVydGAgfCBgeyJvcHRpb24iOiJJRCJ9YCB8IOeUqCBgLmJha2Ag5oGi5aSNIHwKfCBgR0VUYCB8IGAvYXBpL3NjcmlwdGAgfCBgP29wdGlvbj1JRGAgfCDlkK/liqjohJrmnKzot6/lvoTjgIHlhYPkv6Hmga/kuI7lhoXlrrkgfAp8IGBHRVRgIHwgYC9hcGkvc2NyaXB0L2Rvd25sb2FkYCB8IGA/b3B0aW9uPUlEYCB8IOS4i+i9veWQr+WKqOiEmuacrOWOn+Wni+Wtl+iKgiB8CnwgYFBPU1RgIHwgYC9hcGkvc2NyaXB0YCB8IGB7Im9wdGlvbiI6IklEIiwiY29udGVudCI6Ii4uLiJ9YCB8IOS/neWtmOiEmuacrO+8iOW8uuWItiBMRuOAgeS/neeVmeWPr+aJp+ihjOS9jeOAgeWkh+S7vSBgLmJha2DvvIkgfAp8IGBQT1NUYCB8IGAvYXBpL3NjcmlwdC9yZXZlcnRgIHwgYHsib3B0aW9uIjoiSUQifWAgfCDnlKggYC5iYWtgIOaBouWkjSB8CgojIyMg55u45py65o6n5Yi2Cgp8IOaWueazlSB8IOi3r+W+hCB8IOivt+axguS9kyB8IOivtOaYjiB8CnwgLS0tIHwgLS0tIHwgLS0tIHwgLS0tIHwKfCBgUE9TVGAgfCBgL2FwaS9zdGFydGAgfCBgeyJpZCI6IuWPr+mAiSJ9YCB8IOWQr+WKqOaMh+Wumumhue+8iOiLpeW3suacieWcqOi3keWImeWFiOWBnO+8iSB8CnwgYFBPU1RgIHwgYC9hcGkvc3RvcGAgfCDigJQgfCDlgZzmraLlvZPliY3nm7jmnLrov5vnqIvnu4QgfAp8IGBQT1NUYCB8IGAvYXBpL3Jlc3RhcnRgIHwgYHsiaWQiOiLlj6/pgIkifWAgfCDph43lkK/lvZPliY0gLyDmjIflrprpobkgfAp8IGBQT1NUYCB8IGAvYXBpL2RlZmF1bHRgIHwg4oCUIHwg5riF6Zmk6K6w5L2P55qE6YCJ5oup77yM5oyJIGBjYW1lcmFfb3B0aW9ucy5qc29uYCDnmoQgYGRlZmF1bHRgIOWQr+WKqCB8CnwgYFBPU1RgIHwgYC9hcGkvYm9vdF9kZWZhdWx0YCB8IGB7ImlkIjoiLi4uIn1gIHwg6K6+5Li65byA5py66buY6K6k6aG577yI5pS55YaZIEpTT04g55qEIGBkZWZhdWx0YO+8iSB8CnwgYFBPU1RgIHwgYC9hcGkvZW5oYW5jZWAgfCBgeyJvbiI6dHJ1ZVx8ZmFsc2V9YCB8IOi/kOihjOaXtueDreWIh+aNouWbvuWDj+WinuW8uu+8iOS4jeS8oCBgb25gIOWImeWPluWPje+8iSB8CnwgYFBPU1RgIHwgYC9hcGkvcmVib290YCB8IOKAlCB8IOWFiOWBnOebuOacuuWGjemHjeWQr+adv+WtkCB8CnwgYFBPU1RgIHwgYC9hcGkvZGVwbG95YCB8IOKAlCB8IOaJp+ihjCBgZGVwbG95X3d3dy5zaGAg5ZCM5q2l5YmN56uv5bm26YOo572yIG5naW54IHwKCiMjIyDpmYTliqDmnI3liqHvvIjngrnkupHmn6XnnIvlmaggLyDnvZHpobXmoIflrprvvIkKCnwg5pa55rOVIHwg6Lev5b6EIHwg6K+35rGC5L2TIHwg6K+05piOIHwKfCAtLS0gfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGBHRVRgIHwgYC9hcGkvdmlld2VyYCB8IOKAlCB8IOeCueS6keafpeeci+WZqOeKtuaAge+8iOerr+WPoyA4MDgx77yJIHwKfCBgR0VUYCB8IGAvYXBpL2FwcHNgIHwg4oCUIHwg5YWo6YOo6ZmE5Yqg5pyN5Yqh54q25oCBIHwKfCBgUE9TVGAgfCBgL2FwaS92aWV3ZXIvc3RhcnRgIC8gYC9hcGkvdmlld2VyL3N0b3BgIHwg4oCUIHwg5ZCv5YGc54K55LqR5p+l55yL5ZmoIHwKfCBgUE9TVGAgfCBgL2FwaS9hcHAvc3RhcnRgIC8gYC9hcGkvYXBwL3N0b3BgIHwgYHsiaWQiOiJjYWxpYiJ9YCB8IOWQr+WBnOe9kemhteagh+Wumu+8iOerr+WPoyA1MDAw77yJIHwKCiMjIyDnvZHnu5zkuI7ouqvku70KCnwg5pa55rOVIHwg6Lev5b6EIHwg6K+35rGC5L2TIHwg6K+05piOIHwKfCAtLS0gfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGBHRVRgIHwgYC9hcGkvbmV0YCB8IOKAlCB8IOe9keWNoeOAgeWcsOWdgOOAgee9keWFs+OAgUROU+OAgei6q+S7veWQjue8gOOAgeW+heehruiupOeKtuaAgSB8CnwgYFBPU1RgIHwgYC9hcGkvbmV0L2FwcGx5YCB8IGB7ImlmYWNlIiwibW9kZSI6InN0YXRpY1x8ZGhjcCIsImFkZHJlc3MiLCJwcmVmaXgiLCJnYXRld2F5IiwiZG5zIn1gIHwg5byC5q2l5LiL5Y+R572R57uc6YWN572u77yMOTAg56eS5pyq56Gu6K6k6Ieq5Yqo5Zue5ruaIHwKfCBgUE9TVGAgfCBgL2FwaS9uZXQvY29uZmlybWAgfCDigJQgfCDnoa7orqTkv53nlZnmlrDphY3nva4gfAp8IGBQT1NUYCB8IGAvYXBpL25ldC9yb2xsYmFja2AgfCDigJQgfCDnq4vljbPlm57mu5ogfAp8IGBQT1NUYCB8IGAvYXBpL2lkZW50aXR5YCB8IGB7InN1ZmZpeCI6IjEzIn1gIOaIliBgeyJzdWZmaXgiOm51bGx9YCB8IOWbuuWumui6q+S7veWQjue8gCAvIOaBouWkjeiHquWKqOaOoua1iyB8CnwgYEdFVGAgfCBgL2FwaS93aWZpYCB8IOKAlCB8IFdpRmkg5byA5YWz44CB5b2T5YmN6L+e5o6l44CB5bey5omr5o+P54Ot54K5IHwKfCBgUE9TVGAgfCBgL2FwaS93aWZpL3RvZ2dsZWAgfCBgeyJvbiI6dHJ1ZVx8ZmFsc2V9YCB8IOW8gOWFs+WwhOmike+8iOS4jeS8oOWImeWPluWPje+8iSB8CnwgYFBPU1RgIHwgYC9hcGkvd2lmaS9zY2FuYCB8IOKAlCB8IOmHjeaWsOaJq+aPj+eDreeCuSB8CnwgYFBPU1RgIHwgYC9hcGkvd2lmaS9jb25uZWN0YCB8IGB7InNzaWQiLCJwYXNzd29yZCIsImhpZGRlbiJ9YCB8IOi/nuaOpeeDreeCuSB8CnwgYFBPU1RgIHwgYC9hcGkvd2lmaS9kaXNjb25uZWN0YCB8IOKAlCB8IOaWreW8gOW9k+WJjSBXaUZpIHwKCiMjIyDnvZHpobXmoIflrprnqIvluo/mjqXlj6MKCmBjYWxpYl93ZWIucHlg77yI56uv5Y+jIDUwMDDvvInoh6rluKbkuIDnu4TnroDmtIHnmoQgSFRUUCDmjqXlj6PvvJoKCnwg5pa55rOVIHwg6Lev5b6EIHwg6K+05piOIHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGBHRVRgIHwgYC9gIHwg5qCH5a6a6aG16Z2iIHwKfCBgR0VUYCB8IGAvdmlkZW9fZmVlZGAgfCBNSlBFRyDlrp7ml7bnlLvpnaIgfAp8IGBHRVRgIHwgYC9zdGF0dXNgIHwg5YiG6L6o546H44CB5bin5pWw44CB5bey5o2V6I635pWw6YePIHwKfCBgUE9TVGAgfCBgL3N0YXJ0YCB8IOW8gOWni+agh+Wumu+8iOa/gOa0u+aNleiOt++8iSB8CnwgYFBPU1RgIHwgYC9jYXB0dXJlYCB8IOS/neWtmOW9k+WJjeW4p+S4uiBQTkfvvIjpobXpnaLlm57ovabplK7vvIkgfAp8IGBQT1NUYCB8IGAvcmVzZXRgIHwg5riF56m65bey5o2V6I635YiX6KGoIHwKfCBgR0VUYCB8IGAvZG93bmxvYWRgIHwg5omT5YyFIHppcCDkuIvovb3vvIzkuIvovb3lkI7oh6rliqjnu5PmnZ/moIflrpogfAoKIyMg5qCH5a6a5paH5Lu25qC85byPCgpTdGVyZW9OZXQg5L2/55SoIEthbGliciDpo47moLznmoTlj4znm64gWUFNTO+8iGBzdGVyZW9fY2FsaWJfZmlsZV9wYXRoYCDmjIflkJHnmoTmlofku7bvvInvvIznpLrkvovvvJoKCmBgYHlhbWwKJVlBTUw6MS4wCnN0ZXJlbzA6CiAgY2FtMDoKICAgIGNhbWVyYV9tb2RlbDogcGluaG9sZQogICAgZGlzdG9ydGlvbl9tb2RlbDogZXF1aWRpc3RhbnQKICAgIGludHJpbnNpY3M6IFtmeCwgZnksIGN4LCBjeV0KICAgIGRpc3RvcnRpb25fY29lZmZzOiBbazEsIGsyLCBrMywgazRdCiAgICByZXNvbHV0aW9uOiBbMTI4MCwgNzA0XQogIGNhbTE6CiAgICBjYW1lcmFfbW9kZWw6IHBpbmhvbGUKICAgIGRpc3RvcnRpb25fbW9kZWw6IGVxdWlkaXN0YW50CiAgICBpbnRyaW5zaWNzOiBbZngsIGZ5LCBjeCwgY3ldCiAgICBkaXN0b3J0aW9uX2NvZWZmczogW2sxLCBrMiwgazMsIGs0XQogICAgcmVzb2x1dGlvbjogWzEyODAsIDcwNF0KICAgIFRfY25fY25tMTogW1tyMDAsIHIwMSwgcjAyLCB0eF0sCiAgICAgICAgICAgICAgICBbcjEwLCByMTEsIHIxMiwgdHldLAogICAgICAgICAgICAgICAgW3IyMCwgcjIxLCByMjIsIHR6XSwKICAgICAgICAgICAgICAgIFswLCAwLCAwLCAxXV0KYGBgCgrmoIflrprmlofku7bkuI7lkK/liqjpobnkuIDkuIDlr7nlupTvvIzkvovlpoIgYGNvbmZpZy94NS9pbXgyMTlfMTI4MHg3MDRfc3RlcmVvbmV0LnlhbWxg44CBYGlteDIxOV82NDB4MzUyX3N0ZXJlb25ldC55YW1sYOOAgWBzYzEyM2dzXzEyODBfNzA0X0cueWFtbGDjgILlj6/lnKjmjqfliLblj7DjgIzmoIflrprmlofku7bjgI3ph4zlnKjnur/mn6XnnIvkuI7nvJbovpHvvIzkv67mlLnlkI7pnIDph43lkK/nm7jmnLrnlJ/mlYjjgILmoIflrprmtYHnqIvop4EgW+ebuOacuuagh+Wuml0oY2FsaWJyYXRpb24ubWQp44CCCgojIyDnm7jlhbPpobXpnaIKCi0g5o6n5Yi25Y+w5Yqf6IO96K+05piO77yaW+e9kemhteaOp+WItuWPsF0od2ViLWNvbnNvbGUubWQpCi0g5rex5bqm566X5rOV44CB5qih5Z6L54mI5pys5LiO6L6T5Ye65paH5Lu277yaW+a3seW6puaEn+efpeS4jueCueS6kV0oZGVwdGgubWQpCi0g5ZCv5Yqo6aG55LiO6ISa5pys5Y+C5pWw77yaW+WQr+WKqOmhueS4jui/kOihjOaooeW8j10oY2FtZXJhLW9wdGlvbnMubWQpCi0g5aSa5p2/IEREUyDpmpTnprvvvJpb5aSa5p2/6ZqU56a75LiO572R57ucXShtdWx0aS1ib2FyZC5tZCkKLSDlkIzmraXor4rmlq3vvJpb5pe26Ze05ZCM5q2l5LiO6K+K5patXShkaWFnbm9zdGljcy5tZCkK" hidden></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 广州灵鲛科技有限公司 · 灵眸 LingMou
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://www.lingjiao.com" target="_blank" rel="noopener" title="广州灵鲛科技有限公司官网" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:support@lingjiao.com" target="_blank" rel="noopener" title="技术支持邮箱" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.sections", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/lm-tools.js"></script>
+      
+    
+  </body>
+</html>

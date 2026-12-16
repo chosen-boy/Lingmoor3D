@@ -1,0 +1,414 @@
+/* ============================================================
+   灵眸文档站 · 品牌样式
+   品牌色：深海蓝 #0B3C5D  灵鲛青 #0E7C86  提示橙 #E8833A
+   ============================================================ */
+
+:root {
+  --lm-navy: #0b3c5d;
+  --lm-teal: #0e7c86;
+  --lm-teal-light: #17a2ad;
+  --lm-orange: #e8833a;
+}
+
+/* ---------- 主题色映射（浅色 / 深色共用） ---------- */
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--lm-navy);
+  --md-primary-fg-color--light: #16587f;
+  --md-primary-fg-color--dark: #072a42;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--lm-teal-light);
+  --md-accent-fg-color--transparent: #17a2ad1a;
+  --md-accent-bg-color: #ffffff;
+}
+
+/* ---------- 顶部标题栏 ---------- */
+.md-header {
+  background: linear-gradient(90deg, #0b3c5d 0%, #0e5f6e 100%);
+}
+
+/* ---------- 正文排版 ---------- */
+.md-typeset {
+  font-size: 0.78rem;
+  line-height: 1.75;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--lm-navy);
+  border-bottom: 3px solid var(--lm-teal);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h1 {
+  color: #8fd3da;
+}
+
+.md-typeset h2 {
+  font-weight: 600;
+  margin-top: 2rem;
+  padding-left: 0.6rem;
+  border-left: 4px solid var(--lm-teal);
+}
+
+.md-typeset h3 {
+  font-weight: 600;
+  color: var(--lm-teal);
+}
+
+/* ---------- 表格 ---------- */
+.md-typeset table:not([class]) {
+  font-size: 0.72rem;
+  border: 1px solid #d6dee8;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #eef4f8;
+  color: var(--lm-navy);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background-color: #1c2f3d;
+  color: #cfe7ee;
+}
+
+.md-typeset table:not([class]) td {
+  vertical-align: top;
+}
+
+/* ---------- 产品主图 ---------- */
+.md-typeset img.product-hero {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  margin: 1rem auto 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f7f9fc;
+}
+
+.md-typeset img.doc-figure {
+  display: block;
+  width: 100%;
+  margin: 1rem auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #f7f9fc;
+}
+
+/* ---------- 机械三视图 ---------- */
+.lm-dim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.9fr;
+  gap: 0.8rem;
+  align-items: center;
+  margin: 1rem 0 1.4rem;
+}
+
+.lm-dim-grid figure {
+  margin: 0;
+}
+
+.md-typeset .lm-dim-grid img {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.lm-dim-grid figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: #6b7a8a;
+  text-align: center;
+}
+
+[data-md-color-scheme="slate"] .lm-dim-grid img {
+  border-color: #2b4b57;
+}
+
+[data-md-color-scheme="slate"] .lm-dim-grid figcaption {
+  color: #9db2c0;
+}
+
+@media (max-width: 700px) {
+  .lm-dim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- “如果你在寻找” 引导块 ---------- */
+.lm-find {
+  border: 1px solid #cfe0e8;
+  border-left: 4px solid var(--lm-teal);
+  background: #f4fafb;
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  margin: 1.2rem 0;
+}
+
+[data-md-color-scheme="slate"] .lm-find {
+  background: #16262f;
+  border-color: #2b4b57;
+}
+
+.lm-find > p:first-child {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+/* ---------- “待确认” 标记 ---------- */
+.md-typeset .tbd {
+  display: inline-block;
+  padding: 0 0.35em;
+  border-radius: 3px;
+  background: #fff3e6;
+  color: #b85c11;
+  font-size: 0.9em;
+  border: 1px dashed #f0b27a;
+  white-space: nowrap;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .tbd {
+  background: #3a2a1c;
+  color: #f3c191;
+  border-color: #7a5330;
+}
+
+/* ---------- 文档反馈条 ---------- */
+.lm-feedback {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #d6dee8;
+  font-size: 0.7rem;
+  color: #6b7d8f;
+}
+
+.lm-feedback a {
+  font-weight: 600;
+}
+
+/* ---------- 首页型号卡片 ---------- */
+.lm-sku-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.lm-sku-card {
+  border: 1px solid #d6dee8;
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  background: #fbfdff;
+}
+
+[data-md-color-scheme="slate"] .lm-sku-card {
+  background: #17242d;
+  border-color: #2b3f4c;
+}
+
+.lm-sku-card .sku {
+  font-family: var(--md-code-font-family);
+  font-size: 0.68rem;
+  color: #6b7d8f;
+}
+
+.lm-sku-card .name {
+  font-weight: 700;
+  color: var(--lm-navy);
+  margin: 0.15rem 0 0.3rem;
+}
+
+[data-md-color-scheme="slate"] .lm-sku-card .name {
+  color: #9fd7de;
+}
+
+.lm-sku-card .desc {
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: #4a5b6b;
+}
+
+[data-md-color-scheme="slate"] .lm-sku-card .desc {
+  color: #a8bcc9;
+}
+
+/* ---------- 打印 ---------- */
+@media print {
+  .md-header,
+  .md-sidebar,
+  .md-footer {
+    display: none;
+  }
+}
+
+/* ============================================================
+   页面工具条：复制为 Markdown / 发给 AI
+   ============================================================ */
+.lm-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.9rem;
+  flex-wrap: wrap;
+}
+
+.md-typeset .lm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #0b5c66;
+  background: #f2fafb;
+  border: 1px solid #c5e0e4;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  white-space: nowrap;
+}
+
+.md-typeset .lm-btn:hover {
+  background: #e2f4f6;
+  border-color: #8fcbd2;
+}
+
+.md-typeset .lm-btn:active {
+  transform: translateY(1px);
+}
+
+.md-typeset .lm-btn--primary {
+  color: #ffffff;
+  background: linear-gradient(90deg, #0b3c5d 0%, #0e7c86 100%);
+  border-color: #0e7c86;
+}
+
+.md-typeset .lm-btn--primary:hover {
+  background: linear-gradient(90deg, #0a3350 0%, #0c6e77 100%);
+  border-color: #0b6a73;
+}
+
+.lm-ai {
+  position: relative;
+}
+
+.lm-ai-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 168px;
+  padding: 0.25rem;
+  background: #ffffff;
+  border: 1px solid #d6dee8;
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(11, 60, 93, 0.16);
+  display: none;
+  z-index: 60;
+}
+
+.lm-ai.open .lm-ai-menu {
+  display: block;
+}
+
+.md-typeset .lm-ai-menu button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.38rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-align: left;
+  color: #2c3e50;
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.md-typeset .lm-ai-menu button:hover {
+  background: #eef7f8;
+  color: #0b5c66;
+}
+
+.lm-ai-hint {
+  margin-top: 0.2rem;
+  padding: 0.3rem 0.6rem 0.25rem;
+  font-size: 0.58rem;
+  line-height: 1.5;
+  color: #8a97a3;
+  border-top: 1px solid #eef2f6;
+}
+
+#lm-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  transform: translateX(-50%) translateY(10px);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.7rem;
+  color: #ffffff;
+  background: rgba(11, 60, 93, 0.94);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(11, 60, 93, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 100;
+}
+
+#lm-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* 深色模式 */
+[data-md-color-scheme="slate"] .md-typeset .lm-btn {
+  color: #9fd7de;
+  background: #16262f;
+  border-color: #2b4b57;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .lm-btn:hover {
+  background: #1c323d;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .lm-btn--primary {
+  color: #ffffff;
+  background: linear-gradient(90deg, #0e5f6e 0%, #0e7c86 100%);
+  border-color: #0e7c86;
+}
+
+[data-md-color-scheme="slate"] .lm-ai-menu {
+  background: #17242d;
+  border-color: #2b3f4c;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .lm-ai-menu button {
+  color: #cfe0e8;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .lm-ai-menu button:hover {
+  background: #1f3340;
+  color: #ffffff;
+}
+
+[data-md-color-scheme="slate"] .lm-ai-hint {
+  color: #8fa3b5;
+  border-top-color: #24363f;
+}
